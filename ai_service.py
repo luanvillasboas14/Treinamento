@@ -85,7 +85,7 @@ TOPIC_ASK = {
     'taxa': r'(taxa|inscricao (e|eh) paga|paga (pra|para) (se )?inscrever)',
     'duracao': r'((quanto|qnt|qto) tempo|duracao|(quantos|qnts) (anos|semestres|meses)|dura quanto|leva (pra|para) terminar|tempo de curso)',
     'modalidade': r'(\bead\b|semipresencial|presencial|online|on-line|a distancia)',
-    'polo': r'(\bpolo|unidade|endereco|onde fica|perto de)',
+    'polo': r'(\bpolo|unidade|endereco|onde fica|perto de|campus)',
     'horario': r'(horario|turno|a noite|de manha|aula (ao vivo|em hora|todo dia)|hora marcada|rotina|conciliar)',
     'inicio': r'(quando (comeca|inicia|posso comecar)|inicio das aulas|proxima turma|ingresso)',
     'prova': r'(vestibular|prova|\benem\b|redacao)',
@@ -99,13 +99,13 @@ TOPIC_ASK = {
 }
 # Indícios de que o consultor tratou do tema na resposta (não basta citar de passagem).
 TOPIC_ANSWER = {
-    'preco': r'(r\$\s?\d|\d+,\d{2}|mensalidade (e|eh|fica|de|sai)|valor (e|eh|fica|de))',
-    'taxa': r'(taxa de inscricao|taxa (e|eh|fica|de))',
+    'preco': r'(r\$\s?\d|\d+,\d{2}|\d+\s*reais|mensalidade (e|eh|fica|de|sai)|valor (e|eh|fica|de))',
+    'taxa': r'(taxa de (inscricao|matricula)|taxa (e|eh|fica|de))',
     'duracao': r'(\d+\s*(semestres|anos|meses)|(quatro|cinco|oito|dez|seis|nove|dois|tres) (semestres|anos|meses))',
     'modalidade': r'(\bead\b|semipresencial|a distancia|presencia)',
-    'polo': r'(\bpolo\b|unidade)',
-    'horario': r'(flexivel|a noite|noturno|de manha|turno|horario|no seu tempo|ao vivo|gravad)',
-    'inicio': r'(comeca|inicio|ingresso|proxima turma|neste mes|mes que vem)',
+    'polo': r'(\bpolos?\b|unidade|campus|a definir|sera(o)? divulgad)',
+    'horario': r'(flexivel|a noite|noturno|de manha|turno|horario|no seu tempo|ao vivo|gravad|a definir|sera(o)? divulgad)',
+    'inicio': r'(comeca|inicio|ingresso|proxima turma|neste mes|mes que vem|fevereiro|turma de)',
     'prova': r'(vestibular|prova|\benem\b|redacao|25 questoes)',
     'documentos': r'(documento|\brg\b|\bcpf\b|diploma|historico|comprovante)',
     'reconhecimento': r'(\bmec\b|reconhec|e-mec)',
@@ -173,6 +173,20 @@ def similar(a, b):
     ta, tb = tokens(a), tokens(b)
     return len(ta & tb) / max(1, len(ta | tb)) if ta and tb else 0.0
 
+# V25.9: temas que, explicados pelo consultor em qualquer ponto da conversa, não devem voltar como pergunta.
+FACT_TOPICS = ('preco', 'taxa', 'duracao', 'reconhecimento')
+HINT_TOPICS = ('preco', 'taxa', 'duracao', 'reconhecimento', 'inicio', 'polo', 'horario', 'documentos', 'pagamento', 'bolsa', 'acesso')
+def local_of(o):
+    """V25.9: EAD vale em todos os polos; semipresencial é no campus (ou 'a definir')."""
+    if o.get('modalidade') == 'EAD': return 'todos os polos (o aluno escolhe)'
+    if o.get('modalidade') == 'Semipresencial': return 'campus %s' % (o.get('campus') or 'a definir (será divulgado)')
+    return o.get('polo') or '-'
+
+def explained_topics(transcript, table=None):
+    """Temas que o consultor já explicou na conversa (antes ou depois da pergunta do aluno)."""
+    cons = [norm(m.get('text')) for m in (transcript or []) if m.get('by') == 'consultant']
+    return {t for t in (table or HINT_TOPICS) if any(re.search(TOPIC_ANSWER[t], c) for c in cons)}
+
 def is_question(text):
     n = norm(text)
     return '?' in text or bool(re.search(QUESTION_START, n))
@@ -207,7 +221,7 @@ EVENT_REQ = {
     'preencher_formulario': lambda op: op.get('formSent') and not op.get('data'),
     'documentacao_incompleta': lambda op: op.get('formSent') and not op.get('data'),
     'autorizar_matricula': lambda op: op.get('proposal') and not op.get('authorized') and not op.get('authAvailable'),
-    'realizar_pagamento': lambda op: op.get('billed') and not op.get('paid') and not op.get('paymentAvailable'),
+    'realizar_pagamento': lambda op: op.get('billed') and not op.get('paid') and not op.get('paymentAvailable') and not op.get('boletoPaid'),
     'desistir': lambda op: not op.get('rgmSent') and not op.get('closed'),
     'retomar_interesse': lambda op: op.get('closed'),
     'aceitar_canal_academico': lambda op: op.get('academic'),
@@ -364,12 +378,12 @@ class AIService:
         kb = self.kb; cat = []
         for o in kb.get('catalogo', []):
             if o.get('disponivel'):
-                cat.append('- %s (%s, %s) · polo %s · duração %s' % (o['curso'], o.get('nivel'), o.get('modalidade'), o.get('polo'), o.get('duracao')))
+                cat.append('- %s (%s, %s) · %s · duração %s' % (o['curso'], o.get('nivel'), o.get('modalidade'), local_of(o), o.get('duracao')))
             else:
                 cat.append('- %s: não aparece no site' % o['curso'])
         ing, flux = kb.get('ingresso', {}), kb.get('fluxo_matricula', {})
         return '\n'.join(['Cursos vistos no site (sem preços):'] + cat + [
-            'Modalidades: graduação EAD ou semipresencial; pós-graduação/MBA EAD. Licenciaturas (como Pedagogia, Letras, Educação Física) e cursos da saúde não existem 100% EAD: são semipresenciais, com encontros no polo.',
+            'Modalidades: graduação EAD ou semipresencial; pós-graduação/MBA EAD. Licenciaturas (como Pedagogia, Letras, Educação Física) e cursos da saúde não existem 100% EAD: são semipresenciais, com encontros no campus (em vários cursos o campus e o horário ainda vão ser divulgados). Cursos EAD valem em qualquer polo.',
             'A grade (disciplinas) de cada curso aparece no site resumida; a completa o consultor pode enviar.',
             'Ingresso: vestibular on-line de 25 questões (rápido, pode consultar), nota do ENEM dos últimos 10 anos ou análise de documentos; quem não passa no vestibular pode fazer redação. Quem se matricula agora entra na turma de fevereiro, sem pagar meses anteriores.',
             'Depois de pagar e receber o RGM, o portal libera em até 48 horas. As aulas da turma começam em fevereiro.',
@@ -379,8 +393,8 @@ class AIService:
         kb = self.kb; cat = []
         for o in kb.get('catalogo', []):
             if o.get('disponivel'):
-                cat.append('- [%s] %s (%s, %s) · polo %s · turno %s · duração %s · mensalidade fictícia R$ %s · taxa de matrícula R$ %s%s' % (
-                    o.get('id'), o['curso'], o.get('nivel'), o.get('modalidade'), o.get('polo'), o.get('turno'), o.get('duracao'), o.get('mensalidade'),
+                cat.append('- [%s] %s (%s, %s) · %s · turno %s · duração %s · mensalidade fictícia R$ %s · taxa de matrícula R$ %s%s' % (
+                    o.get('id'), o['curso'], o.get('nivel'), o.get('modalidade'), local_of(o), o.get('turno'), o.get('duracao'), o.get('mensalidade'),
                     self._fee(o), (' · ATENÇÃO: ' + o['observacao']) if o.get('observacao') else ''))
             else:
                 cat.append('- %s: NÃO ofertado. %s' % (o['curso'], o.get('motivo', '')))
@@ -473,6 +487,7 @@ class AIService:
             if not who: continue
             if by == 'consultant' and kind == 'resource': who = 'CONSULTOR (enviou)'
             if by == 'consultant' and kind == 'hsm': who = 'CONSULTOR (mensagem padrão do WhatsApp)'
+            if by == 'consultant' and kind == 'media': who = 'CONSULTOR (mandou um áudio; transcrição)'
             rows.append('[%s] %s: %s' % (safe_text(m.get('time'), 20), who, safe_text(m.get('text'), 1500)))
         return '\n'.join(rows)[-budget:]
 
@@ -508,7 +523,7 @@ class AIService:
         if op.get('proposal') or op.get('billed'): mem['preco_informado'] = True
         if commercial and not mem['preco_perguntado'] and not mem['preco_informado'] and mem['respostas'] >= self.cfg.price_after_turns and not op.get('closed'):
             extra.append('Nesta resposta, pergunte de forma natural quanto vai custar (mensalidade e, se fizer sentido, se tem taxa de matrícula). Faz parte do seu jeito, ninguém te falou o valor ainda.')
-        answered = [TOPIC_LABEL[q['tema']] for q in mem['perguntas'] if q['status'] == 'respondida']
+        answered = [TOPIC_LABEL[q['tema']] for q in mem['perguntas'] if q['status'] == 'respondida'] + [TOPIC_LABEL[t] for t in explained_topics(body.get('transcript'))]
         if answered: extra.append('Assuntos que o consultor JÁ respondeu (não pergunte de novo; se quiser, comente ou siga para outro ponto): ' + '; '.join(sorted(set(answered))) + '.')
         partial = [TOPIC_LABEL[q['tema']] for q in mem['perguntas'] if q['status'] == 'parcial' and q.get('esclarecimentos', 0) < 1]
         if partial: extra.append('Assuntos respondidos só em parte (pode pedir esclarecimento uma única vez, com outras palavras): ' + '; '.join(sorted(set(partial))) + '.')
@@ -610,8 +625,10 @@ class AIService:
                     if re.search(r'\b(nao|nem|ainda nao|sem)\b\s*(\w+\s*){0,2}$', before) or after.startswith('?'): continue
                     out.append((i, 'afirmou %s que não aconteceu' % name)); break
             if is_question(m):
+                explained = explained_topics(body.get('transcript'), FACT_TOPICS)
                 for t in topics_of(m):
                     q = next((x for x in mem['perguntas'] if x['tema'] == t), None)
+                    if t in explained and not (q and q['status'] == 'parcial' and q.get('esclarecimentos', 0) < 1): out.append((i, 'repetiu pergunta sobre algo que o consultor já explicou (%s)' % TOPIC_LABEL[t])); break
                     if q and q['status'] == 'respondida': out.append((i, 'repetiu pergunta já respondida (%s)' % TOPIC_LABEL[t])); break
                     if q and q['status'] == 'parcial' and q.get('esclarecimentos', 0) >= 1: out.append((i, 'pediu esclarecimento de novo (%s)' % TOPIC_LABEL[t])); break
                     if q and q['status'] == 'pendente' and q['vezes'] >= 2: out.append((i, 'insistiu na mesma pergunta mais de duas vezes (%s)' % TOPIC_LABEL[t])); break
@@ -900,6 +917,7 @@ class AIService:
             if m.get('kind') == 'hsm' and m.get('by') == 'consultant': who = 'CONSULTOR · MODELO APROVADO WHATSAPP (janela de 24h fechada)'
             if not who: continue
             if m.get('kind') == 'resource': who = 'CONSULTOR · RECURSO'
+            if m.get('kind') == 'media' and m.get('by') == 'consultant': who = 'CONSULTOR · ÁUDIO (transcrição)'
             if m.get('by') == 'consultant' and m.get('kind') != 'resource': cons.append(str(m.get('text', '')))
             tr.append('[%s] %s: %s' % (safe_text(m.get('time'), 20), who, safe_text(m.get('text'), 1500)))
         acts = ['- ' + safe_text(a, 200) for a in (body.get('actions') or [])[-140:]]

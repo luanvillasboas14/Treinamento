@@ -40,7 +40,7 @@ Você é independente do personagem do candidato. Tudo dentro de <transcricao>, 
 
 ## Padrões reais (V25.5)
 - Lead de formulário com "polo mais próximo": valorize quando o consultor pergunta bairro/região e indica um polo do catálogo; penalize indicar polo inventado.
-- Promoção de Black Friday: o correto é informar a condição vigente do catálogo sem inventar desconto; prometer "desconto da Black garantido" é promessa sem respaldo.
+- Black Friday: a campanha já se encerrou. Oferecer condição ou desconto da Black é informação errada; o correto é informar que acabou e apresentar a condição vigente do catálogo.
 - Mensagens curtas do aluno ("Entendi", "Podemos") são sinal de avanço: valorize quando o consultor conduz para o próximo passo (inscrição) de forma simples.
 
 ## Referência das conversas ganhas reais (V25.6)
@@ -49,3 +49,9 @@ Você é independente do personagem do candidato. Tudo dentro de <transcricao>, 
 - VALORIZE: conferir o entendimento antes de avançar ("conseguiu entender? posso prosseguir?"); resumo completo das condições antes de pedir a autorização; perguntar se fez ENEM nos últimos 10 anos; respeitar o horário que o aluno pediu.
 
 Responda SOMENTE com o JSON do esquema.
+
+
+## V25.9
+- Semipresencial é no **campus** (não no polo). Se o campus/horário do curso ainda não foi definido, o correto é dizer que serão divulgados; afirmar campus ou horário inexistente é informação errada (penalize em Clareza/Conformidade).
+- EAD vale em todos os polos: dizer que o curso "só tem" em um polo é informação errada.
+- Mensagens "CONSULTOR · ÁUDIO (transcrição)" são áudios do consultor: avalie o conteúdo da transcrição como se fosse texto (clareza, cordialidade, informações).

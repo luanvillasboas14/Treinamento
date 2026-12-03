@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.3",
+  "versao": "KB-V25-1.4",
   "aviso": "Base editável de treinamento. Mensalidades, taxas, bolsas, convênios, endereços de polos e grades são FICTÍCIOS e servem apenas para simulação. O campo 'confirmacao' de cada curso diz o que foi conferido em fonte pública e o que ainda está a confirmar com a operação. Para alterar, edite este arquivo e reinicie o servidor. Mantenha os campos 'id' do catálogo: eles são referenciados pelos cenários da Avaliação 03 (ids 0 a 15 vêm da V24).",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -27,9 +27,9 @@
     "pos_graduacao_e_mba": [
       "EAD"
     ],
-    "observacao": "Graduação é comercializada em EAD e semipresencial, respeitando o Decreto 12.456/2025: licenciaturas (Pedagogia, Letras, Educação Física) e cursos da área da saúde (Nutrição, Biomedicina, Serviço Social, Gestão Hospitalar) SOMENTE semipresencial. Pós-graduação e MBA apenas EAD, com 6 a 12 meses conforme a oferta. Atividades presenciais, encontros e práticas dependem da oferta e do polo: consulte antes de afirmar frequência.",
+    "observacao": "Graduação é comercializada em EAD e semipresencial, respeitando o Decreto 12.456/2025: licenciaturas (Pedagogia, Letras, Educação Física) e cursos da área da saúde (Nutrição, Biomedicina, Serviço Social, Gestão Hospitalar) SOMENTE semipresencial. Pós-graduação e MBA apenas EAD, com 6 a 12 meses conforme a oferta. Atividades presenciais, encontros e práticas dependem do curso e do campus: consulte antes de afirmar frequência.",
     "funcionamento_ead": "Cada disciplina dura um mês na plataforma: 6 unidades com videoaulas, leitura e atividades (até 4 pontos); a prova acontece no mês seguinte (até 6 pontos). O aluno estuda no horário que quiser; as aulas ficam gravadas.",
-    "funcionamento_semipresencial": "O aluno tem um polo de apoio (atendimento e provas) e, nos cursos com prática, encontros presenciais em campus/polo de prática; em vários cursos eles começam a partir do 3º semestre, 1 a 2 vezes por semana, conforme o calendário."
+    "funcionamento_semipresencial": "A maior parte do curso é on-line; os encontros presenciais e as práticas acontecem no CAMPUS (não no polo). Em vários cursos o campus e o horário ainda não foram definidos e serão divulgados; nos cursos com modelo \"/<curso> 4.0\" eles já estão definidos."
   },
   "polos": [
     {
@@ -201,8 +201,7 @@
       "nivel": "Graduação",
       "grau": "Licenciatura",
       "modalidade": "Semipresencial",
-      "polo": "Vila Mariana",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres",
       "mensalidade": 349,
       "disponivel": true,
@@ -277,7 +276,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 1,
@@ -285,7 +285,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "EAD",
-      "polo": "Barra Funda",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "8 semestres",
       "mensalidade": 129,
@@ -366,8 +366,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "Santana",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres",
       "mensalidade": 203,
       "disponivel": true,
@@ -440,7 +439,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 3,
@@ -448,8 +448,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "Vila Prudente 2",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "10 semestres",
       "mensalidade": 220,
       "disponivel": true,
@@ -540,7 +539,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Prudente 2, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Prudente 2, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 4,
@@ -548,7 +548,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "EAD",
-      "polo": "Morumbi",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
       "mensalidade": 129,
@@ -599,7 +599,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "EAD",
-      "polo": "Santana",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "5 semestres",
       "mensalidade": 189,
@@ -659,8 +659,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "Semipresencial",
-      "polo": "Vila Mariana",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "5 semestres",
       "mensalidade": 271,
       "disponivel": true,
@@ -712,7 +711,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 7,
@@ -720,7 +720,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "EAD",
-      "polo": "Taboão Centro",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "8 semestres",
       "mensalidade": 169,
@@ -799,7 +799,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "EAD",
-      "polo": "Vila Prudente 2",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
       "mensalidade": 139,
@@ -850,7 +850,7 @@
       "nivel": "Pós-graduação",
       "grau": "Especialização",
       "modalidade": "EAD",
-      "polo": "Barra Funda",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "6 meses",
       "mensalidade": 322,
@@ -890,7 +890,7 @@
       "nivel": "Pós-graduação",
       "grau": "Especialização",
       "modalidade": "EAD",
-      "polo": "Vila Mariana",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "9 meses",
       "mensalidade": 339,
@@ -935,8 +935,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "Morumbi",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "10 semestres",
       "mensalidade": 356,
       "disponivel": true,
@@ -1022,23 +1021,24 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Morumbi, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Morumbi, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 12,
       "curso": "Radiologia",
       "nivel": "Graduação",
       "modalidade": "Semipresencial",
-      "polo": "Vila Mariana",
       "disponivel": false,
-      "motivo": "Não ofertado pela operação."
+      "motivo": "Não ofertado pela operação.",
+      "campus": null
     },
     {
       "id": 13,
       "curso": "Zootecnia",
       "nivel": "Graduação",
       "modalidade": "EAD",
-      "polo": "Morumbi",
+      "polo": "Todos os polos (o aluno escolhe)",
       "disponivel": false,
       "motivo": "Não ofertado pela operação."
     },
@@ -1047,7 +1047,7 @@
       "curso": "CST Gestão do Agronegócio",
       "nivel": "Graduação",
       "modalidade": "EAD",
-      "polo": "Morumbi",
+      "polo": "Todos os polos (o aluno escolhe)",
       "disponivel": false,
       "motivo": "Não ofertado pela operação. Agronomia (semipresencial) é ofertada."
     },
@@ -1057,8 +1057,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "Semipresencial",
-      "polo": "Barra Funda",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "6 semestres",
       "mensalidade": 424,
       "disponivel": true,
@@ -1112,7 +1111,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 16,
@@ -1120,8 +1120,7 @@
       "nivel": "Graduação",
       "grau": "Licenciatura",
       "modalidade": "Semipresencial",
-      "polo": "Santana",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres",
       "mensalidade": 349,
       "disponivel": true,
@@ -1196,7 +1195,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 17,
@@ -1204,8 +1204,7 @@
       "nivel": "Graduação",
       "grau": "Licenciatura",
       "modalidade": "Semipresencial",
-      "polo": "Vila Mariana",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres",
       "mensalidade": 209,
       "disponivel": true,
@@ -1278,7 +1277,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 18,
@@ -1286,8 +1286,7 @@
       "nivel": "Graduação",
       "grau": "Licenciatura (a confirmar)",
       "modalidade": "Semipresencial",
-      "polo": "Tatuapé",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres",
       "mensalidade": 229,
       "disponivel": true,
@@ -1360,7 +1359,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Tatuapé, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Tatuapé, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 19,
@@ -1368,8 +1368,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "Santo Amaro",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres (a confirmar)",
       "mensalidade": 299,
       "disponivel": true,
@@ -1440,7 +1439,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Santo Amaro, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Santo Amaro, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 20,
@@ -1448,8 +1448,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "Pinheiros",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres (a confirmar)",
       "mensalidade": 419,
       "disponivel": true,
@@ -1521,7 +1520,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Pinheiros, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Pinheiros, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 21,
@@ -1529,8 +1529,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "Barra Funda",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "10 semestres",
       "mensalidade": 389,
       "disponivel": true,
@@ -1615,7 +1614,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 22,
@@ -1623,7 +1623,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "EAD",
-      "polo": "Guarulhos Centro",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
       "mensalidade": 179,
@@ -1674,7 +1674,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "EAD",
-      "polo": "Santo André",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
       "mensalidade": 179,
@@ -1725,7 +1725,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "EAD",
-      "polo": "Osasco",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
       "mensalidade": 189,
@@ -1776,8 +1776,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "São Bernardo do Campo",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres",
       "mensalidade": 289,
       "disponivel": true,
@@ -1848,7 +1847,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo São Bernardo do Campo, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo São Bernardo do Campo, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 26,
@@ -1856,7 +1856,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "EAD",
-      "polo": "Mogi das Cruzes",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
       "mensalidade": 179,
@@ -1907,7 +1907,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "EAD",
-      "polo": "Tatuapé",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "8 semestres",
       "mensalidade": 129,
@@ -1988,8 +1988,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "Santo André",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres",
       "mensalidade": 239,
       "disponivel": true,
@@ -2060,7 +2059,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Santo André, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Santo André, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 29,
@@ -2068,7 +2068,7 @@
       "nivel": "Pós-graduação",
       "grau": "MBA",
       "modalidade": "EAD",
-      "polo": "Pinheiros",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "9 meses (a confirmar)",
       "mensalidade": 249,
@@ -2113,7 +2113,7 @@
       "nivel": "Pós-graduação",
       "grau": "Especialização",
       "modalidade": "EAD",
-      "polo": "Vila Mariana",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "9 meses (a confirmar)",
       "mensalidade": 259,
@@ -2158,7 +2158,7 @@
       "nivel": "Pós-graduação",
       "grau": "MBA",
       "modalidade": "EAD",
-      "polo": "Barra Funda",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "6 meses (a confirmar)",
       "mensalidade": 239,
@@ -2196,7 +2196,7 @@
       "nivel": "Pós-graduação",
       "grau": "Especialização",
       "modalidade": "EAD",
-      "polo": "Santana",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "6 meses (a confirmar)",
       "mensalidade": 219,
@@ -2264,8 +2264,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "Sapopemba",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "10 semestres (a confirmar)",
       "mensalidade": 419,
       "grade": [
@@ -2343,7 +2342,8 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Sapopemba, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Sapopemba, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 37,
@@ -2354,8 +2354,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "Ibirapuera",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres (a confirmar)",
       "mensalidade": 429,
       "grade": [
@@ -2422,7 +2421,8 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Ibirapuera, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Ibirapuera, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 38,
@@ -2433,8 +2433,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "polo": "Barra Funda",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "8 semestres (a confirmar)",
       "mensalidade": 419,
       "grade": [
@@ -2497,7 +2496,8 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 39,
@@ -2508,8 +2508,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "Semipresencial",
-      "polo": "Santana 2",
-      "turno": "Noite",
+      "turno": "a definir (será divulgado)",
       "duracao": "6 semestres (a confirmar)",
       "mensalidade": 349,
       "grade": [
@@ -2558,7 +2557,8 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana 2, conforme o calendário da oferta."
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana 2, conforme o calendário da oferta.",
+      "campus": null
     },
     {
       "id": 40,
@@ -2569,7 +2569,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "EAD",
-      "polo": "Vila Ema",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
       "mensalidade": 159,
@@ -2615,7 +2615,7 @@
       "nivel": "Pós-graduação",
       "grau": "Especialização",
       "modalidade": "EAD",
-      "polo": "Freguesia do Ó",
+      "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "12 meses (a confirmar)",
       "mensalidade": 289,
@@ -2768,9 +2768,12 @@
       "resultado_vestibular": 60,
       "aluno_faz_redacao": 45,
       "correcao_redacao": 90,
-      "analise_enem": 120,
-      "analise_documental": 180,
-      "suporte": 60
+      "analise_enem": 90,
+      "analise_documental": 120,
+      "suporte": 60,
+      "aluno_preenche_formulario": 30,
+      "aluno_paga": 45,
+      "compensacao_boleto": 180
     },
     "reprovacao_percentual": 15,
     "cenarios_sempre_reprovados": [
@@ -2893,7 +2896,7 @@
       "Fisioterapia"
     ],
     "ritmo": "A matrícula costuma fechar entre 1 e 3 dias depois do primeiro contato (mediana ~2 dias): retomar no dia seguinte é normal.",
-    "campanha": "Em novembro/dezembro há campanha de Black Friday; alunos perguntam se a promoção ainda vale. O consultor não pode inventar desconto: informa a condição vigente do catálogo.",
+    "campanha": "A campanha de Black Friday já se encerrou: as condições da Black não valem mais. Se o aluno perguntar, o consultor informa que a campanha acabou e apresenta a condição vigente do catálogo, sem inventar desconto.",
     "pendencias_comuns": "Cerca de 6% tiveram erro na inscrição e precisaram de ajuda (suporte).",
     "jeito_de_falar": "Respostas curtas e diretas no WhatsApp: \"Entendi\", \"Gostei\", \"Podemos\", \"Como fazemos?\", \"Eu trabalho em dia de semana\".",
     "fluxo_real": "Nas conversas ganhas o caminho é: apresentar o curso (card com grade) → tirar dúvidas, muitas vezes por áudio, conferindo \"conseguiu entender? posso prosseguir?\" → formulário (8 campos) + foto do RG/CNH → link da prova → \"Então, ficou assim:\" com curso, duração, turma, mensalidade, taxa, bolsa e vencimentos → autorização → taxa por Pix/cartão → RGM.",
@@ -2921,10 +2924,11 @@
       "Vestibular on-line: 25 questões de múltipla escolha, aprova com cerca de 5 a 6 acertos, pode consultar, leva 10 a 15 minutos; link expira em 30 min.",
       "ENEM dos últimos 10 anos pode ser usado no lugar do vestibular.",
       "EAD: cada disciplina dura um mês (6 unidades, atividades até 4 pontos) e a prova é no mês seguinte (até 6 pontos); aulas gravadas.",
-      "Semipresencial: polo de apoio para atendimento e provas; encontros práticos conforme o calendário (em vários cursos, a partir do 3º semestre).",
       "Licenciaturas e cursos da saúde são semipresenciais, nunca 100% EAD.",
       "Para a matrícula: formulário + foto do RG ou CNH (pode ser o documento digital).",
-      "Ingresso fora do início do semestre não gera cobrança retroativa."
+      "Ingresso fora do início do semestre não gera cobrança retroativa.",
+      "EAD: o curso vale em todos os polos; o aluno escolhe o polo mais perto.",
+      "Semipresencial: encontros práticos no CAMPUS (não no polo); em vários cursos (ex.: Pedagogia) campus e horário ainda serão divulgados."
     ],
     "erradas": [
       "Dizer que a mensalidade nunca muda ou que não tem reajuste.",
@@ -2936,7 +2940,14 @@
       "Pedir dados de cartão ou senha pelo chat.",
       "Prometer aprovação no vestibular.",
       "Insistir repetidamente depois que o aluno pediu para deixar para depois.",
-      "Ofertar Enfermagem, Psicologia ou Direito (somente presenciais)."
+      "Ofertar Enfermagem, Psicologia ou Direito (somente presenciais).",
+      "Afirmar campus ou horário de semipresencial que ainda não foi definido.",
+      "Oferecer condição ou desconto da Black Friday (campanha já encerrada)."
     ]
+  },
+  "locais": {
+    "ead": "O curso EAD vale para todos os polos: o aluno escolhe o polo mais conveniente.",
+    "semipresencial": "Os encontros presenciais do semipresencial acontecem no CAMPUS, não no polo. Em vários cursos (ex.: Pedagogia) o campus e o horário ainda não foram definidos: o consultor informa que serão divulgados, sem inventar.",
+    "cursos_com_local_definido": "Os cursos com campus e horário definidos têm o modelo \"/<curso> 4.0\" no Bwipo (ex.: \"/fisioterapia 4.0\"). Lista pendente de conferência no Bwipo."
   }
 }

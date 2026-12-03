@@ -1,5 +1,5 @@
 {
-  "versao": "EX-V25-1.2",
+  "versao": "EX-V25-1.3",
   "origem": "ficticio_aguardando_conversas_reais",
   "aviso": "Exemplos ESCRITOS PARA O TREINAMENTO, sem dados reais. Substitua por trechos anonimizados de atendimentos reais (ganhos e perdidos) quando forem fornecidos: remova nomes, telefones, e-mails, CPF, RG, endereços, RGM e protocolos. Campos: situacao, perfil (arquétipo de perfis_candidatos.json), resultado (ganho/perdido), trechos [{papel: aluno|consultor, texto}], boa_pratica, ma_pratica, ficticio.",
   "exemplos": [
@@ -276,29 +276,6 @@
       ],
       "boa_pratica": "Respondeu à rotina com informação concreta e fez uma pergunta de avanço simples.",
       "ma_pratica": ""
-    },
-    {
-      "id": "r03",
-      "ficticio": true,
-      "situacao": "campanha de Black Friday",
-      "perfil": "resistente_preco",
-      "resultado": "ganho",
-      "trechos": [
-        {
-          "papel": "aluno",
-          "texto": "oi ainda ta valendo a promoção da black?"
-        },
-        {
-          "papel": "consultor",
-          "texto": "Oi! A condição que tenho hoje no catálogo para Ciências Contábeis EAD é R$ 169 por mês, mais a taxa de inscrição. Não consigo prometer outro desconto, mas te passo tudo certinho antes de você decidir."
-        },
-        {
-          "papel": "aluno",
-          "texto": "blz, me manda"
-        }
-      ],
-      "boa_pratica": "Não inventou desconto: informou a condição vigente com transparência.",
-      "ma_pratica": "Prometer \"desconto da Black garantido\" sem respaldo."
     },
     {
       "id": "r04",
