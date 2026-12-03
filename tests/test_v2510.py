@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import ai_service
 
 DEFINED = {'Fisioterapia', 'Nutrição', 'Farmácia', 'Biomedicina', 'Fonoaudiologia', 'Estética e Cosmética',
-           'Engenharia Civil', 'Engenharia de Produção', 'Agronomia'}
+           'Engenharia Civil', 'Engenharia de Produção', 'Agronomia', 'Radiologia', 'Zootecnia'}  # V25.11: Radiologia e Zootecnia
 
 
 class TestCampus40(unittest.TestCase):

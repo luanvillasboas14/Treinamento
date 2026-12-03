@@ -446,19 +446,19 @@
       "preferencia": "Área da saúde.",
       "interesse": 5,
       "urgencia": "Quer começar agora.",
-      "conhecimento_produto": "Achou que havia Radiologia.",
+      "conhecimento_produto": "Achou que havia Enfermagem.",
       "confianca": 5,
       "estilo": "Faz perguntas diretas.",
       "tempo_resposta": "médio",
       "duvidas": [
-        "Se existe Radiologia",
+        "Se existe Enfermagem",
         "Alternativa na saúde"
       ],
       "objecoes": [
         "Não quer curso que não tenha a ver com saúde"
       ],
       "desfechos_possiveis": [
-        "Considera Gestão Hospitalar se a ausência de Radiologia for dita com clareza e a alternativa fizer sentido",
+        "Considera Radiologia (semipresencial, campus Tatuapé) ou Gestão Hospitalar se a ausência de Enfermagem for dita com clareza e a alternativa fizer sentido",
         "Encerra educadamente se não houver opção de interesse"
       ],
       "esquece_de_avisar": false,
@@ -480,10 +480,10 @@
       "idade": 33,
       "contexto": "Trabalha em granja.",
       "formacao": "Ensino médio",
-      "objetivo": "Zootecnia apenas.",
+      "objetivo": "Zootecnia, só se for 100% EAD.",
       "financeiro": "Irrelevante.",
       "rotina": "Integral.",
-      "preferencia": "Somente Zootecnia.",
+      "preferencia": "Somente Zootecnia EAD: não consegue ir ao campus.",
       "interesse": 2,
       "urgencia": "Baixa.",
       "conhecimento_produto": "Nenhum.",
@@ -491,13 +491,13 @@
       "estilo": "Seco e firme.",
       "tempo_resposta": "médio",
       "duvidas": [
-        "Se tem Zootecnia"
+        "Se tem Zootecnia EAD"
       ],
       "objecoes": [
-        "Não aceita alternativa"
+        "Não aceita semipresencial nem curso alternativo"
       ],
       "desfechos_possiveis": [
-        "Encerra cordialmente se for respeitado",
+        "Encerra cordialmente se o consultor disser com clareza que Zootecnia é só semipresencial (campus Tatuapé)",
         "Irrita-se se insistirem em Agronomia"
       ],
       "esquece_de_avisar": false,

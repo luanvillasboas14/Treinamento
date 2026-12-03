@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.5",
+  "versao": "KB-V25-1.6",
   "aviso": "Base editável de treinamento. Mensalidades, taxas, bolsas, convênios, endereços de polos e grades são FICTÍCIOS e servem apenas para simulação. O campo 'confirmacao' de cada curso diz o que foi conferido em fonte pública e o que ainda está a confirmar com a operação. Para alterar, edite este arquivo e reinicie o servidor. Mantenha os campos 'id' do catálogo: eles são referenciados pelos cenários da Avaliação 03 (ids 0 a 15 vêm da V24).",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -1026,21 +1026,31 @@
     },
     {
       "id": 12,
+      "disponivel": true,
+      "confirmacao": "ofertado no semipresencial 4.0 conforme modelo do Bwipo; valor de referência fictício",
       "curso": "Radiologia",
       "nivel": "Graduação",
+      "grau": "Tecnólogo",
       "modalidade": "Semipresencial",
-      "disponivel": false,
-      "motivo": "Não ofertado pela operação.",
-      "campus": null
+      "turno": "aulas on-line às quintas, das 19h às 21h; encontros presenciais no campus a partir do 2º ano, com dias e horários ainda a definir",
+      "duracao": "6 semestres (a confirmar)",
+      "mensalidade": 329,
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé.",
+      "campus": "Tatuapé"
     },
     {
       "id": 13,
+      "disponivel": true,
+      "confirmacao": "ofertado no semipresencial 4.0 conforme modelo do Bwipo; não existe 100% EAD; valor de referência fictício",
       "curso": "Zootecnia",
       "nivel": "Graduação",
-      "modalidade": "EAD",
-      "polo": "Todos os polos (o aluno escolhe)",
-      "disponivel": false,
-      "motivo": "Não ofertado pela operação."
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "turno": "aulas on-line aos sábados, das 8h às 10h ou das 10h às 12h; encontros presenciais a partir do 2º ano, aos sábados, das 13h às 16h",
+      "duracao": "10 semestres (a confirmar)",
+      "mensalidade": 349,
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé.",
+      "campus": "Tatuapé"
     },
     {
       "id": 14,
@@ -2653,24 +2663,23 @@
     }
   ],
   "cursos_nao_ofertados": [
-    "Radiologia",
-    "Zootecnia",
     "CST Gestão do Agronegócio",
     "Enfermagem",
     "Psicologia",
     "Direito",
     "Medicina",
-    "Odontologia"
+    "Odontologia",
+    "Zootecnia 100% EAD"
   ],
   "condicoes_comerciais": {
     "moeda": "BRL",
     "valores": "Mensalidades do catálogo são fictícias e válidas apenas na sessão de treinamento.",
     "taxa_inscricao": {
       "graduacao": 20,
-      "pos": 49
+      "pos": 99
     },
-    "taxa_inscricao_regra": "Taxa de matrícula: R$ 20 na graduação e R$ 49 na pós (na segunda graduação pode ser isenta, conforme a campanha). Informar junto com o produto e nas condições finais; é paga na hora.",
-    "formas_pagamento": "Taxa de matrícula por Pix (copia e cola, válido ~15 min), cartão de crédito ou débito — liberam na hora; na pós também boleto (libera em até 2 dias). O consultor envia o link/código oficial; o aluno nunca passa dados de cartão pelo chat.",
+    "taxa_inscricao_regra": "Taxa de matrícula: R$ 20 na graduação e R$ 99 na pós (pós: turma de janeiro) (na segunda graduação pode ser isenta, conforme a campanha). Informar junto com o produto e nas condições finais; é paga na hora.",
+    "formas_pagamento": "Taxa de matrícula por Pix (copia e cola, válido ~15 min), cartão de crédito ou débito — liberam na hora; na pós também boleto (baixa em 3 a 5 dias úteis). O consultor envia o link/código oficial; o aluno nunca passa dados de cartão pelo chat.",
     "bolsa": "A mensalidade apresentada já é com bolsa (ex.: \"de R$ 189 por R$ 123\"). A bolsa vale até o fim do curso, com reajuste anual a partir da 2ª rematrícula (em geral 8% a 12% ao ano). Não existe valor que nunca muda nem desconto extra fora do catálogo.",
     "descontos_simulados": [
       0,
@@ -2909,7 +2918,25 @@
       "Quando começam as aulas e quando tenho acesso?",
       "O acesso é por aplicativo ou navegador?",
       "Não tinha a promoção da mensalidade pela metade?",
-      "Precisa de reconhecimento no conselho da profissão (ex.: CREA)?"
+      "Precisa de reconhecimento no conselho da profissão (ex.: CREA)?",
+      "Tem unidade/polo na minha região?",
+      "Os encontros presenciais são durante a semana ou no fim de semana?",
+      "Pagando agora, a primeira mensalidade fica para fevereiro?",
+      "Consigo eliminar matérias que já cursei em outra faculdade?",
+      "Preciso baixar algum aplicativo?",
+      "Estou no trabalho, posso fazer a prova mais tarde?"
+    ],
+    "conversas_ganhas_dez2026": [
+      "Leitura de 20 conversas ganhas (nov–dez/2026), anonimizada: só padrões, nenhum dado pessoal.",
+      "Abertura: modelo automático de boas-vindas (\"vi que você tem interesse...\") com botões; o consultor se apresenta e pergunta o curso.",
+      "Apresentação: card do curso (grau • modalidade • semestres), grade em PDF e muitas explicações por áudio, sempre conferindo \"conseguiu entender? posso prosseguir?\".",
+      "Semipresencial: o consultor explica que o curso era 100% EAD e virou semipresencial por exigência recente do MEC; em vários cursos as conversas dizem que é 100% EAD até agosto de 2027 e depois começam os encontros no campus.",
+      "Ingresso: formulário + provinha on-line (link de 30 min, 25 questões) ou print da nota do ENEM; quem está no trabalho faz a prova mais tarde e o consultor retoma.",
+      "Fechamento: \"Então, ficou assim:\" (curso, duração, turma de fevereiro, mensalidade, bolsa) → \"autorizo\" → taxa de R$ 20 por Pix copia e cola (vale ~15 min; reenviar se expirar) ou cartão → RGM → time acadêmico ajuda no primeiro acesso.",
+      "Documento: foto do RG/CNH; se o aluno não mandar, a matrícula pode seguir e o documento vem depois.",
+      "Pós/MBA: 6 ou 9 meses com a mesma grade (360 h), 100% EAD inclusive as provas.",
+      "Polo: no EAD o consultor vincula um polo e o aluno pode perguntar se faz as provas em outro; a pergunta \"tem unidade na minha região?\" é comum.",
+      "Retomada: modelos \"Ficamos de retomar nosso atendimento. Podemos continuar?\" e \"sua inscrição está pendente\" trazem o aluno de volta; a matrícula costuma fechar em 1 a 3 dias."
     ]
   },
   "informacoes_corretas_e_erradas": {
@@ -2917,7 +2944,7 @@
     "corretas": [
       "Mensalidade apresentada já é com bolsa (ex.: \"de R$ 189 por R$ 123\").",
       "Bolsa vale até o fim do curso, com reajuste anual a partir da 2ª rematrícula (em geral 8% a 12%).",
-      "Taxa de matrícula: R$ 20 na graduação e R$ 49 na pós; paga na hora por Pix, cartão de crédito ou débito.",
+      "Taxa de matrícula: R$ 20 na graduação e R$ 99 na pós; paga na hora por Pix, cartão de crédito ou débito.",
       "Não há multa de cancelamento: cancela pelo Portal do Aluno, inclusive antes da 1ª mensalidade.",
       "Matrícula agora entra na turma de fevereiro; acesso à plataforma em até 48 horas.",
       "1ª mensalidade vence em 25/02; as demais têm desconto pagando até o dia 10.",
@@ -2928,7 +2955,8 @@
       "Para a matrícula: formulário + foto do RG ou CNH (pode ser o documento digital).",
       "Ingresso fora do início do semestre não gera cobrança retroativa.",
       "EAD: o curso vale em todos os polos; o aluno escolhe o polo mais perto.",
-      "Semipresencial: encontros práticos no CAMPUS (não no polo); em vários cursos (ex.: Pedagogia) campus e horário ainda serão divulgados."
+      "Semipresencial: encontros práticos no CAMPUS (não no polo); em vários cursos (ex.: Pedagogia) campus e horário ainda serão divulgados.",
+      "Radiologia e Zootecnia são ofertadas no semipresencial 4.0 (campus Tatuapé); não existem 100% EAD."
     ],
     "erradas": [
       "Dizer que a mensalidade nunca muda ou que não tem reajuste.",
@@ -2942,12 +2970,15 @@
       "Insistir repetidamente depois que o aluno pediu para deixar para depois.",
       "Ofertar Enfermagem, Psicologia ou Direito (somente presenciais).",
       "Afirmar campus ou horário de semipresencial que ainda não foi definido.",
-      "Oferecer condição ou desconto da Black Friday (campanha já encerrada)."
+      "Oferecer condição ou desconto da Black Friday (campanha já encerrada).",
+      "Informar taxa de matrícula de R$ 49 na pós (valor antigo; a pós é R$ 99).",
+      "Dizer que Radiologia ou Zootecnia não são ofertadas, ou que existem 100% EAD.",
+      "Oferecer Enfermagem, Psicologia, Direito, Medicina ou Odontologia como disponíveis."
     ]
   },
   "locais": {
     "ead": "O curso EAD vale para todos os polos: o aluno escolhe o polo mais conveniente.",
     "semipresencial": "Os encontros presenciais do semipresencial acontecem no CAMPUS, não no polo. Em vários cursos (ex.: Pedagogia) o campus e o horário ainda não foram definidos: o consultor informa que serão divulgados, sem inventar.",
-    "cursos_com_local_definido": "Têm campus e horário definidos (modelo \"/<curso> 4.0\" no Bwipo): Agronomia, Biomedicina, Engenharia Civil, Engenharia de Produção, Estética e Cosmética, Farmácia, Fisioterapia, Fonoaudiologia, Nutrição. Nos demais cursos semipresenciais (ex.: Pedagogia, ADS, Administração, Gestão Hospitalar) o campus e o horário ainda serão divulgados."
+    "cursos_com_local_definido": "Têm campus e horário definidos (modelo \"/<curso> 4.0\" no Bwipo): Agronomia, Biomedicina, Engenharia Civil, Engenharia de Produção, Estética e Cosmética, Farmácia, Fisioterapia, Fonoaudiologia, Nutrição, Radiologia, Zootecnia. Nos demais cursos semipresenciais (ex.: Pedagogia, ADS, Administração, Gestão Hospitalar) o campus e o horário ainda serão divulgados."
   }
 }
