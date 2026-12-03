@@ -132,7 +132,10 @@ const stamp=t=>{const d=simDate(t);return `${p2(d.getDate())}/${p2(d.getMonth()+
 function dayLabel(t){const d=simDate(t),z=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),diff=Math.round((z(d)-z(simDate(0)))/864e5);if(diff===0)return "Hoje";if(diff===1)return "Amanhã";if(diff===-1)return "Ontem";const w=d.toLocaleDateString("pt-BR",{weekday:"long"});return `${w.charAt(0).toUpperCase()+w.slice(1)}, ${p2(d.getDate())}/${p2(d.getMonth()+1)}`;}
 const clockLabel=t=>`${dayLabel(t)} · ${hhmm(t)}`;
 function centralPayload(a){const prev=stampBase;stampBase=a.startedAt||(a.id?new Date(a.id).toISOString():null);try{return centralPayload_inner(a);}finally{stampBase=prev;}}
-const send=(l,t,by,text)=>l.msgs.push({by,text,t});
+const send=(l,t,by,text)=>{l.msgs.push({by,text,t});if(by==='client')autoReopen(l,t);};
+// V25.8: como no Bwipo, quando o aluno responde, o negócio sai de "Aguardando Resposta" e volta para "Em Atendimento" sozinho.
+// Não entra no histórico de movimentações do consultor (l.queue); só na timeline.
+function autoReopen(l,t){const AG=stages.indexOf('Aguardando Resposta'),EA=stages.indexOf('Em Atendimento');if(l.stage!==AG)return;l.stage=EA;l.autoMoves=(l.autoMoves||0)+1;log(l,t,'Fila: Aguardando Resposta → Em Atendimento (automático: o aluno respondeu).');}
 function queueResult(l,stage=l.stage){return stage===l.expected?"Correta":l.partial.includes(stage)?"Parcialmente correta":"Incorreta";}
 function move(l,t,stage){
  const from=l.stage;l.stage=stage;
@@ -654,7 +657,7 @@ function expectedOf(l){const o=l.ops||{},s=l.s,c=lastChat(l)?.by==='client';
  if(s.id===37&&!o.registered)return c?[4,[],'a última mensagem é do candidato']:[8,[],'aguardando a análise do ENEM'];
  return c?[4,[],'a última mensagem é do candidato: o consultor precisa responder']:[5,[],'o consultor respondeu e aguarda retorno, sem pendência específica'];}
 function refreshExpected(l){const [e,p,r]=expectedOf(l);l.expected=e;l.partial=p;l.expectedReason=r;qtTrack(l);}
-// V25: o retorno do candidato não move mais o card sozinho; quem move a fila é o consultor (e isso é avaliado).
+// V25: quem move a fila é o consultor (e isso é avaliado). Exceção V25.8: resposta do aluno tira o card de "Aguardando Resposta" (autoReopen).
 function uniqueClient(l,t,text){if(!text||l.msgs.some(m=>m.by==='client'&&norm(m.text)===norm(text)))return false;send(l,t,'client',text);return true;}
 function eventLog(l,t,text){send(l,t,'event',text);log(l,t,text);}
 function emit(session,l,text,delay=0){if(delay){l.responses??=[];if(!l.responses.some(r=>r.text===text)&&!l.msgs.some(m=>m.by==='client'&&norm(m.text)===norm(text)))l.responses.push({at:session.clock+delay,text});}else uniqueClient(l,session.clock,text);refreshExpected(l);}
@@ -837,7 +840,7 @@ function examFails(s,l){if((simCfg.neverFail||[]).includes(l.s.id))return false;
 const MEDIA_ICON={audio:"🎤",foto:"📷",documento:"📄",figurinha:"🏷️"},MEDIA_NAME={audio:"Áudio",foto:"Foto",documento:"Documento",figurinha:"Figurinha"};
 function msgText(m){if(m?.kind==="media"&&m.media)return `[${(MEDIA_NAME[m.media.tipo]||"Anexo").toLowerCase()}] ${m.media.conteudo||""}`.trim();return m?.text||"";}
 function mediaHtml(m){const x=m.media||{},nm=MEDIA_NAME[x.tipo]||"Anexo",sec=Math.max(3,Math.round(String(x.conteudo||"").split(/\s+/).length/2.4)),dur=x.tipo==="audio"?` · 0:${p2(Math.min(59,sec))}`:"";return `<details class="media"><summary>${MEDIA_ICON[x.tipo]||"📎"} ${nm}${dur} <small>${x.tipo==="audio"?"ouvir (transcrição)":"abrir"}</small></summary><p>${esc(x.conteudo||"")}</p></details>`;}
-function aiMedia(l,t,a){if(!a||!MEDIA_NAME[a.tipo]||!a.conteudo)return false;if(l.msgs.some(m=>m.kind==="media"&&m.media?.conteudo===a.conteudo))return false;l.msgs.push({by:"client",text:msgText({kind:"media",media:a}),t,kind:"media",media:{tipo:a.tipo,conteudo:String(a.conteudo).slice(0,500)}});return true;}
+function aiMedia(l,t,a){if(!a||!MEDIA_NAME[a.tipo]||!a.conteudo)return false;if(l.msgs.some(m=>m.kind==="media"&&m.media?.conteudo===a.conteudo))return false;l.msgs.push({by:"client",text:msgText({kind:"media",media:a}),t,kind:"media",media:{tipo:a.tipo,conteudo:String(a.conteudo).slice(0,500)}});autoReopen(l,t);return true;}
 // Janela de atendimento do WhatsApp Business: 24h desde a última mensagem do aluno.
 const WINDOW_MIN=1440;
 function lastClientAt(l){const c=[...l.msgs].reverse().find(m=>m.by==="client");return c?c.t:null;}
