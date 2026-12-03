@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.7",
+  "versao": "KB-V25-1.8",
   "aviso": "Base editável de treinamento. Mensalidades, taxas, bolsas, convênios, endereços de polos e grades são FICTÍCIOS e servem apenas para simulação. O campo 'confirmacao' de cada curso diz o que foi conferido em fonte pública e o que ainda está a confirmar com a operação. Para alterar, edite este arquivo e reinicie o servidor. Mantenha os campos 'id' do catálogo: eles são referenciados pelos cenários da Avaliação 03 (ids 0 a 15 vêm da V24).",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -35,134 +35,15 @@
     {
       "nome": "Vila Mariana",
       "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 100",
+      "endereco": "Endereço fictício para treinamento",
       "turnos": [
-        "Manhã",
         "Noite"
       ]
     },
     {
       "nome": "Barra Funda",
       "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Av. Exemplo, 200",
-      "turnos": [
-        "Noite"
-      ]
-    },
-    {
-      "nome": "Santana",
-      "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 300",
-      "turnos": [
-        "Noite",
-        "Sábado"
-      ]
-    },
-    {
-      "nome": "Vila Prudente 2",
-      "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Av. Exemplo, 400",
-      "turnos": [
-        "Noite"
-      ]
-    },
-    {
-      "nome": "Morumbi",
-      "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 500",
-      "turnos": [
-        "Noite"
-      ]
-    },
-    {
-      "nome": "Taboão Centro",
-      "cidade": "Taboão da Serra",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 600",
-      "turnos": [
-        "Noite",
-        "Sábado"
-      ]
-    },
-    {
-      "nome": "Santo Amaro",
-      "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Av. Exemplo, 700",
-      "turnos": [
-        "Manhã",
-        "Noite"
-      ]
-    },
-    {
-      "nome": "Pinheiros",
-      "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 800",
-      "turnos": [
-        "Noite"
-      ]
-    },
-    {
-      "nome": "Tatuapé",
-      "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 900",
-      "turnos": [
-        "Noite",
-        "Sábado"
-      ]
-    },
-    {
-      "nome": "Guarulhos Centro",
-      "cidade": "Guarulhos",
-      "endereco": "Endereço fictício para treinamento — Av. Exemplo, 1000",
-      "turnos": [
-        "Noite"
-      ]
-    },
-    {
-      "nome": "Osasco",
-      "cidade": "Osasco",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1100",
-      "turnos": [
-        "Noite"
-      ]
-    },
-    {
-      "nome": "Santo André",
-      "cidade": "Santo André",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1200",
-      "turnos": [
-        "Noite",
-        "Sábado"
-      ]
-    },
-    {
-      "nome": "São Bernardo do Campo",
-      "cidade": "São Bernardo do Campo",
-      "endereco": "Endereço fictício para treinamento — Av. Exemplo, 1300",
-      "turnos": [
-        "Noite"
-      ]
-    },
-    {
-      "nome": "Mogi das Cruzes",
-      "cidade": "Mogi das Cruzes",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1400",
-      "turnos": [
-        "Noite"
-      ]
-    },
-    {
-      "nome": "Sapopemba",
-      "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1500",
-      "turnos": [
-        "Noite",
-        "Sábado"
-      ]
-    },
-    {
-      "nome": "Ibirapuera",
-      "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1600",
+      "endereco": "Endereço fictício para treinamento",
       "turnos": [
         "Noite"
       ]
@@ -170,27 +51,115 @@
     {
       "nome": "Santana 2",
       "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1700",
-      "turnos": [
-        "Noite",
-        "Sábado"
-      ]
-    },
-    {
-      "nome": "Vila Ema",
-      "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1800",
+      "endereco": "Endereço fictício para treinamento",
       "turnos": [
         "Noite"
       ]
     },
     {
+      "codigo": "1823",
+      "nome": "Taboão da Serra, Jd. Mituzi",
+      "cidade": "Taboão da Serra",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "codigo": "1876",
+      "nome": "Sapopemba",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "codigo": "2257",
       "nome": "Freguesia do Ó",
       "cidade": "São Paulo",
-      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1900",
+      "endereco": "Endereço fictício para treinamento",
       "turnos": [
-        "Noite",
-        "Sábado"
+        "Noite"
+      ]
+    },
+    {
+      "codigo": "2841",
+      "nome": "Vila Prudente 2",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "codigo": "3135",
+      "nome": "Campinas",
+      "cidade": "Campinas",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "codigo": "3136",
+      "nome": "Capivari",
+      "cidade": "Capivari",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "codigo": "3137",
+      "nome": "Itapira",
+      "cidade": "Itapira",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "codigo": "3146",
+      "nome": "Taboão da Serra, Centro",
+      "cidade": "Taboão da Serra",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "codigo": "8932",
+      "nome": "Ibirapuera",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "codigo": "45",
+      "nome": "Morumbi",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Cupecê",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Vila Gustavo",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
       ]
     }
   ],
@@ -2737,7 +2706,8 @@
     "regras": [
       "Solicitar apenas o necessário e por canais autorizados.",
       "Antes de pedir novamente um documento, verificar histórico, validade e necessidade.",
-      "Nunca solicitar senha do candidato."
+      "Nunca solicitar senha do candidato.",
+      "O RGM só é gerado com o documento de identificação (RG ou CNH, frente e verso) anexado no Portal de Matrícula; o comprovante de conclusão pode ser enviado depois da matrícula."
     ]
   },
   "fluxo_matricula": {
