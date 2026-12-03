@@ -1,0 +1,9 @@
+dados/
+tests/
+.env
+*.sqlite3
+*.sqlite3-*
+__pycache__/
+*.zip
+python/
+tools/

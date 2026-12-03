@@ -1,0 +1,45 @@
+V25 — Avaliação 03 com IA: realismo do candidato, relógio, processo seletivo e devolutiva
+Base: pasta em uso "Treinamento Comercial" (V24, idêntica ao pacote V24 + inicialização automática local).
+Versões de correção: AV3-IA-4.0 (IA) e AV3-carteira-3.0 (offline). Resultados V24 (AV3-IA-3.0 / AV3-carteira-2.1) não são recalculados e continuam abrindo.
+
+CANDIDATO (IA)
+1. Ritmo realista: atraso de resposta por perfil (rápido 1–5, médio 5–20, lento 20–90 min simulados), com variação; vale também na carteira estática. "digitando…" só aparece até 2 min simulados antes da entrega.
+2. Preço: todo candidato comercial é induzido a perguntar valor/taxa depois de 2 respostas, se o consultor ainda não informou (configurável: AI_PRECO_APOS_RESPOSTAS). Acadêmicos e cursos não ofertados ficam de fora.
+3. Perguntas repetidas: memória estruturada no servidor (tema, status pendente/parcial/respondida, vezes). Tema tratado pelo consultor = respondido, mesmo com outras palavras. Repetição de pergunta respondida, segundo esclarecimento ou 3ª insistência são barrados e regenerados.
+4. Insistência: a objeção principal pode voltar no máximo 2 vezes; depois o candidato decide (seguir, adiar ou desistir).
+5. Sem conhecimento interno: referência pública separada (sem preços, sem regras de fila/condutas); guarda de vocabulário (CRM, Bwipo, fila, lead, pipeline, card, "Aguardando Resposta", "marcado como perdido", automação…) com regeneração; caso 18 reescrito ("não recebi nada por mensagem nem por e-mail"); "fatos" internos dos cenários não vão mais para a IA do candidato.
+6. Aviso das ações: aluno avisa quando preenche, faz a prova/redação, autoriza, paga, recebe RGM. Prova e redação concluídas pelo relógio também geram aviso (eventos concluir_prova / concluir_redacao). Perfis 2, 23, 26, 35 e 40 "esquecem de avisar": a ação só fica disponível ao motor depois de confirmarem, após contato do consultor.
+7. Follow-up real: perfis 6 e 13 (após 1 resposta) e 10 e 21 (após 2) somem; só voltam com follow-up personalizado. Follow-up genérico/insistente é ignorado. Sem nenhum follow-up dentro do prazo (6–8 h simuladas), a oportunidade é perdida (fila esperada Perdido).
+8. Linguagem coloquial de WhatsApp (prompt + biblioteca de exemplos de estilo).
+
+RELÓGIO E PROCESSOS
+9. Relógio automático (padrão 1 min real = 5 min simulados; SIM_MINUTOS_POR_MINUTO_REAL), pausa durante a correção, com a aba oculta e fora do pipeline; +30 min e +2 h mantidos; relógio visível no pipeline e na conversa.
+10. Prazos: aluno faz a prova (40), resultado do vestibular (60), redação (45), correção (90), análise ENEM (120), documental (180), suporte (60) — em minutos simulados, editáveis em regras_simulacao da base. "Consultar resultado"/"Consultar suporte" antes do prazo informam que está em análise.
+11. Reprovação: sorteio controlado (15%) + cenário 4 sempre reprovado; cenário 19 nunca. Recurso "Enviar redação" (/enviar-redacao); fila esperada Processo Seletivo durante a redação.
+
+PRODUTO
+12. +17 cursos (licenciaturas e saúde em semipresencial, conforme o Decreto 12.456/2025; Enfermagem, Psicologia e Direito como não ofertados por serem só presenciais). Campo "confirmacao" indica o que veio do site oficial e o que está a confirmar. Pedagogia EAD (id 0) marcada como conflito regulatório (mantida por causa dos cenários; proposta em PENDENCIAS_V25.md).
+13. 14 polos (8 novos), com endereços fictícios e turnos.
+14. Recurso "Enviar grade" (/grade) com a grade resumida da base; a IA reage ao conteúdo.
+15. Taxa de inscrição fictícia (R$ 49,90 graduação; R$ 79,90 pós) no cartão do produto, no "Enviar produto", nas condições finais, no modelo "Apresentar produto" e no total (com 1º pagamento estimado).
+16. 12 comandos "/" novos (10 modelos: /taxa, /duracao, /reconhecimento, /documentos, /polos, /prazo-resultado, /redacao-reprovacao, /follow-up-sumiu, /valor, /formas-pagamento; 2 recursos: /grade, /enviar-redacao), preenchidos com o produto vinculado. Os 39 anteriores foram preservados (o /redacao existente continua como modelo). Busca do menu prioriza o nome do comando (/form aparece antes de /curso).
+
+AVALIAÇÃO
+17. Filas avaliadas durante todo o atendimento: a partir da primeira ação do consultor, o sistema registra o tempo em cada fila × fila esperada (parcial vale metade; carência de 10 min simulados após cada mudança da fila esperada). Filas (25%) = 50% fila final + 50% proporção do tempo na fila correta. O retorno do aluno NÃO move mais o card sozinho (antes movia de Aguardando Resposta para Em Atendimento e isso contava como acerto do consultor).
+18. Devolutiva de fila precisa: diz se a fila final está errada (com o motivo) ou, se estiver certa, qual período intermediário ficou errado, com horário e motivo. Acabou o "Revise a fila de destino" genérico.
+19. Mensagens a melhorar: a IA avaliadora lista até 6 mensagens do consultor com trecho, problema, critério e reescrita sugerida, e até 3 exemplares (verifica se o trecho existe de fato).
+20. Devolutiva para o consultor na tela de conclusão (nota, composição, casos, critérios, filas, mensagens a melhorar). FEEDBACK_CONSULTOR=imediata (padrão) ou liberada (o supervisor libera na Central, botão "Liberar devolutiva ao consultor").
+
+SERVIDOR E CENTRAL
+- /api/config, /api/results/released, /api/supervisor/release (com senha); tabela feedback_releases.
+- Central: selo IA/Offline mantido; tempo na fila correta e períodos errados; mensagens a melhorar/exemplares; botão de liberação.
+- Sessões V24 abertas no navegador continuam: aviso ao consultor e acompanhamento de filas a partir da abertura na V25 (marcado no resultado: migratedFromV24).
+- Exemplos de conversa (conhecimento/exemplos_conversas.json): FICTÍCIOS até a chegada dos atendimentos reais.
+
+NÃO ALTERADOS: 01, 02, 04, results.js (conferido por hash). Layout, 17 filas, 42 cenários, modos IA/offline, carteira/jornada, túnel e atalhos preservados.
+
+V25.1 (correções após a implantação)
+- Pedagogia (id 0, usada pelos cenários antigos) e Gestão Hospitalar (id 15) passaram a SEMIPRESENCIAL. Nenhuma licenciatura ou curso da saúde aparece como EAD no catálogo, nos produtos, nos modelos "/" ou na referência das IAs. Os cenários continuam iguais: alunos que perguntam "tem EAD?" agora precisam ouvir que o curso é semipresencial.
+- Grade curricular completa (fictícia, identificada como referência do treinamento) para os 30 cursos ofertados: semestres na graduação e módulos na pós, com TCC/estágio e a observação dos encontros presenciais no semipresencial. Aparece no produto vinculado (aba Produto → "Grade curricular") e é enviada inteira por "Enviar grade" (botão em cada produto, ação operacional ou /grade).
+- IA do candidato: sabe que licenciaturas e saúde não são 100% EAD e estranha se o consultor disser o contrário. IA avaliadora: penaliza modalidade errada e disciplina inventada; valoriza explicar o semipresencial e enviar a grade.
+- Base de conhecimento KB-V25-1.1.

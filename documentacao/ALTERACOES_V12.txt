@@ -1,0 +1,18 @@
+V12 — Atualização visual da Avaliação 03
+
+Alterações exclusivamente de apresentação:
+- Cabeçalho claro, marca, indicação de módulo e ambiente de treinamento.
+- Barra lateral de navegação visual com módulo ativo; não adiciona atalhos fictícios.
+- Lista de conversas com cartões compactos, estado do caso e indicador de progresso.
+- Chat com cabeçalho do candidato, indicação de WhatsApp, histórico e balões diferenciados.
+- Rodapé de composição redesenhado: mensagem, atalhos existentes e bloco de operações do negócio.
+- Fila, ação e nota interna agrupadas visualmente; botões, IDs e comportamento preservados.
+- Ficha do negócio com identificação, curso, responsável, última fila, condições, status e RGM.
+- Tipografia, cores, espaçamentos, bordas, estados de foco e adaptação a telas menores.
+- Rótulos associados aos campos para acessibilidade.
+
+Preservado: três casos, perguntas, respostas, regras de progressão, ações internas e de envio, filas, pontuação, validação de RGM, API local, exportação JSON, central e avaliações 01/02. Código executável fora dos templates e manipuladores de eventos idêntico à V11.
+
+Referência: estrutura conceitual conhecida do Bwipo. Não foi localizada captura da tela real de atendimento; este é um espelhamento aproximado, não uma reprodução pixel a pixel.
+
+Validação: Chromium em 1440×900 e 390×844; envio de mensagem, ação interna independente, preservação de rascunho, fila e nota, bloqueio de RGM antecipado; sem erro JavaScript observado. Não foi repetido o percurso integral de certificação nesta revisão visual.

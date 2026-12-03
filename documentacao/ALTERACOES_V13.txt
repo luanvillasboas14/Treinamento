@@ -1,0 +1,8 @@
+V13 — Avaliação complementar 04: Gestão de filas
+36 casos fictícios, 2 por cada uma das 18 etapas do Pipeline Principal confirmadas no CRM em 01/12/2026. Em Processo é o nome real de Processos.
+Decisão operacional 70%, fila 30%; justificativa opcional para revisão humana. Nota de referência 8,0.
+A avaliação 04 não altera a média original das avaliações 01/02/03.
+Arquivos modificados: index.html, supervisor.html, server.py. Arquivo novo: 04_gestao_de_filas.html. As avaliações 01/02/03 e results.js são idênticas à V12.
+Modo offline: exportar JSON e importar na Central. Modo hospedado: enviar automaticamente pelo servidor.
+Testes: Chromium com conteúdo HTML carregado diretamente (navegação file:// bloqueada); progressão, bloqueio de conclusão incompleta, pontuação de tentativa mista, exportação e importação, detalhes por fila, responsividade básica.
+As rotinas específicas das automações devem ser validadas pela liderança; nenhuma ação é enviada ao CRM real.

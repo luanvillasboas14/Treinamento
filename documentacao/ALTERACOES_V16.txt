@@ -1,0 +1,1 @@
+V16 — Central: recupera enunciado, instrução e peso da Avaliação 02 por ID em resultados antigos, sinalizando referência do banco atual. Novos resultados guardam o enunciado, instrução e peso efetivamente apresentados. Exportação TXT da central inclui estes dados via relatório existente. Sem mudança no gabarito, notas, motor de correção ou demais avaliações.

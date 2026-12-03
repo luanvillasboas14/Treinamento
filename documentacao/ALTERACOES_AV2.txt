@@ -1,0 +1,21 @@
+AVALIAÇÃO 02 — V9.0
+Case 1: Em Atendimento — Verificar modalidade e preço vigentes; entender a necessidade e retornar ao candidato.
+Case 2: Aguardando Resposta — Respeitar o prazo e combinar um retorno; não pressionar.
+Case 3: Aguardando Inscrição — Aguardar os dados, orientar envio pelo canal adequado e programar acompanhamento.
+Case 4: Inscrição — Executar a inscrição já pronta; verificar o resultado e orientar o próximo passo.
+Case 5: Processos — Manter em Processos até a correção; acompanhar o chamado e só retornar a Processo Seletivo quando a prova estiver disponível.
+Case 6: Aprovado/Reprovado — Revisar as condições já enviadas e obter autorização expressa; não efetivar sem confirmação.
+Case 7: Aprovado/Reprovado — Permanecer em Aprovado/Reprovado até concluir e enviar o RGM; então mover para Aceite. Não enviar acesso antes da confirmação.
+Case 8: Processo Seletivo — Aguardar realização da prova em Processo Seletivo e acompanhar o horário combinado.
+Case 9: Encaminhar ao Acadêmico / fora da base comercial — Encaminhar ao Acadêmico; não contabilizar como oportunidade comercial.
+Case 10: Perdido — Encerrar respeitosamente como Perdido, registrar o motivo e excluir da base elegível.
+Case 11: Em Atendimento — Consultar frequência e polo específicos; entender a rotina sem prometer calendário.
+Case 12: Processos — Manter em Processos enquanto aguarda validação; não garantir aprovação.
+Case 13: Processos — Processos até correção; conferir se houve registro, evitar duplicidade e não enviar acesso sem confirmação.
+Case 14: Boleto Enviado — Aguardar pagamento em Boleto Enviado; conferir vencimento e baixa antes de efetivar.
+Case 15: Processos — Manter em Processos até a correção externa; confirmar cadastro e oferta antes de inscrever.
+Case 16: Aguardando Inscrição — Conferir o negócio existente, evitar criar outro e aguardar os dados faltantes.
+
+Pesos preservados: 320 pontos; fila 2/10, precisão 2,5/10, condução 2,5/10, clareza 1,5/10, humanização 1,5/10. Correção aberta provisória: sinônimos, dois campos, crédito parcial provisório de 50% por objetivo não reconhecido quando há outro indicador pertinente (sem crédito de conteúdo/condução se não houver nenhum indicador), sem penalidade automática por saudação ou extensão. Sinalizar revisão humana. Resultados anteriores não são recalculados. As avaliações 01 e 03 não foram modificadas.
+
+V9.0: peso da fila reduzido de 40% para 20%. Os demais pesos foram redistribuídos proporcionalmente ao novo desenho: precisão e condução 25% cada; clareza e humanização 15% cada. Gabarito, pesos dos cases e regra Processos preservados. Central exibe a nova rubrica por case; tentativas anteriores não são recalculadas.

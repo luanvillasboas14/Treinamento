@@ -1,0 +1,14 @@
+AVALIAÇÃO 03 — V10 (AV3-10.0)
+
+1. Retirado encerramento após cinco interações sem progresso e limite de 30 interações.
+2. Separadas as ações Concluir matrícula (gera RGM fictício) e Enviar RGM (envia o número ao candidato).
+3. Envio de RGM bloqueado enquanto matrícula, pagamento e número não estiverem confirmados.
+4. O número gerado é exibido no painel e inserido automaticamente na mensagem enviada. A simples menção ao RGM ou ao portal não finaliza o caso.
+5. O próximo atendimento só é liberado após envio efetivo do RGM. A avaliação só é corrigida após os três casos concluídos.
+6. Mensagens repetidas do candidato são suprimidas; quando necessário, o simulador indica internamente que o candidato aguarda, sem encerrar ou simular fatos divergentes.
+7. Aceite só após envio do RGM. Antes disso, matrícula autorizada permanece em Aprovado/Reprovado, respeitando Boleto Enviado e Pagamento Confirmado. Falha de prova pendente fica em Processos.
+8. O envio do RGM integra a nota de fechamento; orientação de portal em até 48h integra Atenção aos detalhes, sem ser gatilho de encerramento.
+9. Central identifica versão AV3-10.0 e exibe RGM fictício enviado. Resultados anteriores permanecem inalterados.
+10. Avaliações 01 e 02 preservadas integralmente. Continua sem IA, com correção estimativa por regras. Envio automático à central requer hospedagem.
+
+Testes do motor: três casos completos; 49 interações em Mariana; tentativa prematura de enviar RGM; texto sem ação; matrícula gerada sem envio; conclusão após envio; nenhuma mensagem idêntica nos fluxos testados; resultado final com RGM dos três casos.

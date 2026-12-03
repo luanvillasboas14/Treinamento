@@ -1,0 +1,117 @@
+"""Central Bwipo — biblioteca padrão Python. Use HTTPS em rede externa.
+
+V24: rotas /api/ai/* para a Avaliação 03 com IA (OpenAI somente pelo servidor).
+V25: /api/config (relógio, prazos, reprovação, modo da devolutiva), /api/results/released e /api/supervisor/release.
+Sem OPENAI_API_KEY (ou com AI_PROVIDER=off) a plataforma funciona como antes, em modo offline.
+"""
+import os, sqlite3, json, hmac, base64, re, datetime, sys
+from pathlib import Path
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+ROOT=Path(__file__).resolve().parent
+DB=Path(os.getenv('BWIPO_DB',str(ROOT/'dados'/'resultados.sqlite3')))
+AI_DB=Path(os.getenv('BWIPO_AI_DB',str(DB.parent/'ia.sqlite3')))
+PASSWORD=os.getenv('SUPERVISOR_PASSWORD','')
+TRUST_PROXY=os.getenv('TRUST_PROXY','0')=='1'
+# Sites autorizados a exibir a plataforma em quadro (iframe), ex.: ALLOW_FRAME_FROM="https://cockpit.exemplo.com.br".
+# Vazio = só o próprio endereço (padrão seguro). "*" = qualquer site (não recomendado).
+FRAME_FROM=' '.join(x for x in os.getenv('ALLOW_FRAME_FROM','').replace(',',' ').split() if x=='*' or re.fullmatch(r'https?://[A-Za-z0-9.:-]+',x))
+if not PASSWORD: raise SystemExit('Defina SUPERVISOR_PASSWORD antes de iniciar.')
+DB.parent.mkdir(parents=True,exist_ok=True); AI_DB.parent.mkdir(parents=True,exist_ok=True)
+with sqlite3.connect(DB) as db:
+    db.execute('CREATE TABLE IF NOT EXISTS attempts (id TEXT PRIMARY KEY, data TEXT NOT NULL, received TEXT NOT NULL)')
+    db.execute('CREATE TABLE IF NOT EXISTS feedback_releases (attempt_id TEXT PRIMARY KEY, released_at TEXT NOT NULL)')
+def sim_config():
+    """Regras da simulação (relógio, prazos, reprovação, devolutiva). Base: conhecimento/base_conhecimento.json; variáveis de ambiente têm prioridade."""
+    try: r=json.loads((ROOT/'conhecimento'/'base_conhecimento.json').read_text(encoding='utf-8')).get('regras_simulacao',{})
+    except Exception: r={}
+    mode=os.getenv('FEEDBACK_CONSULTOR',r.get('devolutiva_consultor','imediata')).strip().lower()
+    try: ratio=float(os.getenv('SIM_MINUTOS_POR_MINUTO_REAL',r.get('minutos_simulados_por_minuto_real',5)))
+    except ValueError: ratio=5.0
+    return {'feedbackMode':'liberada' if mode.startswith('liber') else 'imediata','clockRatio':max(0.0,min(60.0,ratio)),'times':r.get('tempos_minutos',{}),
+            'failPct':r.get('reprovacao_percentual',15),'alwaysFail':r.get('cenarios_sempre_reprovados',[]),'neverFail':r.get('cenarios_nunca_reprovados',[]),'queueGrace':r.get('carencia_fila_minutos',10)}
+def released(aid):
+    with sqlite3.connect(DB) as db: return db.execute('SELECT 1 FROM feedback_releases WHERE attempt_id=?',(aid,)).fetchone() is not None
+try:
+    if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
+    import ai_service
+    AI=ai_service.AIService(AI_DB)
+    st=AI.status(); print(f"IA: provedor={st['provider']} modelo={st['model']} base={st['knowledgeVersion']}",flush=True)
+except Exception as e:  # a plataforma continua disponível no modo offline
+    AI=None; print(f'IA indisponível ({type(e).__name__}: {e}). Avaliação 03 seguirá apenas no modo offline.',file=sys.stderr,flush=True)
+PUBLIC={'/':'index.html','/index.html':'index.html','/01_conhecimentos_gerais.html':'01_conhecimentos_gerais.html','/02_situacoes_e_filas.html':'02_situacoes_e_filas.html','/03_simulacoes_completas.html':'03_simulacoes_completas.html','/04_gestao_de_filas.html':'04_gestao_de_filas.html','/results.js':'results.js'}
+class Handler(BaseHTTPRequestHandler):
+    server_version='Bwipo'; sys_version=''
+    def log_message(self, fmt, *args):  # não registra corpo nem cabeçalhos
+        sys.stderr.write('%s - %s\n'%(self.address_string(),fmt%args))
+    def client_ip(self):
+        if TRUST_PROXY:
+            fwd=self.headers.get('X-Forwarded-For','').split(',')[0].strip()
+            if fwd: return fwd
+        return self.client_address[0]
+    def reply(self, status, data, content='application/json; charset=utf-8'):
+        if not isinstance(data,bytes): data=json.dumps(data,ensure_ascii=False).encode()
+        self.send_response(status); self.send_header('Content-Type',content); self.send_header('Content-Length',str(len(data))); self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Referrer-Policy','same-origin')
+        if FRAME_FROM: self.send_header('Content-Security-Policy',"frame-ancestors 'self' "+FRAME_FROM)
+        else: self.send_header('X-Frame-Options','SAMEORIGIN')
+        self.end_headers(); self.wfile.write(data)
+    def authorized(self):
+        try:
+            raw=self.headers.get('Authorization',''); supplied=base64.b64decode(raw.split(' ',1)[1],validate=True).decode(); ok=raw.startswith('Basic ') and hmac.compare_digest(supplied.encode(),('supervisor:'+PASSWORD).encode())
+        except Exception: ok=False
+        if not ok:
+            self.send_response(401); self.send_header('WWW-Authenticate','Basic realm="Bwipo Supervisor", charset="UTF-8"'); self.send_header('Cache-Control','no-store'); self.end_headers()
+        return ok
+    def ai(self, method, path, body=b''):
+        if AI is None: return self.reply(503 if path!='/api/ai/status' else 200,{'available':False,'provider':'off','ok':False,'error':'IA indisponível neste servidor.','code':'ia_desativada'})
+        status,data=AI.handle(method,path,body,self.client_ip()); return self.reply(status,data)
+    def do_GET(self):
+        path=self.path.split('?',1)[0]
+        if path.startswith('/api/ai/'): return self.ai('GET',path)
+        if path in PUBLIC:
+            f=ROOT/PUBLIC[path]; return self.reply(200,f.read_bytes(),'application/javascript; charset=utf-8' if f.suffix=='.js' else 'text/html; charset=utf-8')
+        if path in ('/supervisor.html','/api/supervisor/results'):
+            if not self.authorized():return
+            if path.endswith('.html'):return self.reply(200,(ROOT/'supervisor.html').read_bytes(),'text/html; charset=utf-8')
+            with sqlite3.connect(DB) as db:
+                rel={x[0] for x in db.execute('SELECT attempt_id FROM feedback_releases')}
+                rows=[json.loads(x[0]) for x in db.execute('SELECT data FROM attempts ORDER BY received DESC')]
+            for r in rows: r['feedbackReleased']=r.get('attemptId') in rel
+            return self.reply(200,rows)
+        if path=='/api/config': return self.reply(200,sim_config())
+        if path=='/api/results/released':
+            q=dict(x.split('=',1) for x in (self.path.split('?',1)[1] if '?' in self.path else '').split('&') if '=' in x)
+            aid=q.get('attemptId','')
+            if not re.fullmatch(r'[A-Za-z0-9_-]{1,200}',aid): return self.reply(400,{'error':'Tentativa inválida'})
+            cfg=sim_config(); return self.reply(200,{'mode':cfg['feedbackMode'],'released':cfg['feedbackMode']=='imediata' or released(aid)})
+        if path=='/health': return self.reply(200,{'ok':True,'ai':bool(AI and AI.status()['available'])})
+        self.reply(404,{'error':'Não encontrado'})
+    def do_POST(self):
+        path=self.path.split('?',1)[0]
+        if path.startswith('/api/ai/'):
+            try: size=int(self.headers.get('Content-Length','0'))
+            except ValueError: size=0
+            if not 0<size<=600_000: return self.reply(413,{'ok':False,'error':'Tamanho inválido','code':'tamanho'})
+            return self.ai('POST',path,self.rfile.read(size))
+        if path=='/api/supervisor/release':
+            if not self.authorized():return
+            try:
+                size=int(self.headers.get('Content-Length','0')); assert 0<size<=10_000
+                b=json.loads(self.rfile.read(size)); aid=b['attemptId']; assert isinstance(aid,str) and re.fullmatch(r'[A-Za-z0-9_-]{1,200}',aid)
+            except Exception: return self.reply(400,{'error':'Pedido inválido'})
+            with sqlite3.connect(DB) as db:
+                if b.get('released',True): db.execute('INSERT OR IGNORE INTO feedback_releases VALUES (?,?)',(aid,datetime.datetime.now(datetime.timezone.utc).isoformat()))
+                else: db.execute('DELETE FROM feedback_releases WHERE attempt_id=?',(aid,))
+            return self.reply(200,{'ok':True,'released':released(aid)})
+        if path not in ('/api/results','/api/supervisor/import'):return self.reply(404,{'error':'Não encontrado'})
+        if path.endswith('/import') and not self.authorized():return
+        try:
+            size=int(self.headers.get('Content-Length','0')); assert 0<size<=12_000_000
+            r=json.loads(self.rfile.read(size)); a=r['assessment']; name=r['name']; aid=r['attemptId']; grade=r['result']['grade']; date=r['completedAt'];
+            assert type(a) is int and a in (1,2,3,4) and isinstance(name,str) and 0<len(name.strip())<=100 and isinstance(aid,str) and 0<len(aid)<=200 and type(grade) in (int,float) and 0<=grade<=10
+            datetime.datetime.fromisoformat(date.replace('Z','+00:00')); r['name']=name.strip()
+        except Exception:return self.reply(400,{'error':'Resultado inválido'})
+        with sqlite3.connect(DB) as db:
+            cur=db.execute('INSERT OR IGNORE INTO attempts VALUES (?,?,?)',(aid,json.dumps(r,ensure_ascii=False),datetime.datetime.now(datetime.timezone.utc).isoformat()))
+        self.reply(200,{'ok':True,'inserted':bool(cur.rowcount)})
+if __name__=='__main__':
+    port=int(os.getenv('PORT','8080')); print(f'Central Bwipo disponível na porta {port}',flush=True); ThreadingHTTPServer((os.getenv('HOST','0.0.0.0'),port),Handler).serve_forever()

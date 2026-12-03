@@ -1,0 +1,11 @@
+V20 — Substituição da Avaliação 03 pelo HTML enviado pelo usuário.
+- Exportação de um JSON por sessão (assessment: 3), com identificador estável, consultor, data, nota e todos os casos, incluindo os não trabalhados (nota zero).
+- Preservados os 40 cenários, carteiras, motor de respostas, catálogo e fórmula original de média simples por caso.
+- Sessões antigas que omitiram casos não trabalhados mantêm a média registrada e informam os casos ausentes.
+- Prática guiada identificada no JSON e excluída da média oficial na central V20.
+- Envio automático opcional ao servidor da plataforma e botão de reenvio; exportação offline disponível.
+- Central detalha ficha, transcrição, fila, histórico, produtos, critérios, feedback e alertas. Compatibilidade com resultados AV3 anteriores mantida.
+- Avaliações 01, 02 e 04 não modificadas.
+- A lógica de filas, respostas e correção do novo simulador não foi revisada nesta entrega; há divergências a corrigir em revisão posterior.
+
+Validação: teste Chromium com HTML carregado diretamente: carteira completa de 40 leads, 1 atendido, 39 não trabalhados e pontuados com zero, download JSON, ID estável, importação dos 40 casos e seus detalhes, bloqueio de duplicidade, prática guiada fora da média oficial. Navegação file:// bloqueada no ambiente; hospedagem e fluxo completo de todos os 40 casos não testados.

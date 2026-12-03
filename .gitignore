@@ -1,0 +1,25 @@
+# Segredos e configuração local — NUNCA enviar
+.env
+*.env
+!.env.example
+SENHA*.txt
+
+# Dados de consultores (resultados e histórico da IA)
+dados/*
+!dados/.gitkeep
+*.sqlite3
+*.sqlite3-*
+backups/
+
+# Executáveis e arquivos locais (Python portátil, túnel, link temporário)
+python/
+tools/
+LINK_PUBLICO.txt
+*.log
+
+# Python / sistema
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.zip

@@ -1,0 +1,4 @@
+V17 — Avaliação 04
+Removido painel lateral Pipeline Principal e menu visual; fluxo único vertical com cabeçalho, progresso, fila atual, histórico, mensagem, três alternativas, fila de destino e nota opcional. Casos embaralhados, navegação anterior/próximo, sem indicação prévia do gabarito.
+Reescritas as alternativas dos 36 casos para decisões plausíveis; preservados IDs, 18 filas, 36 situações, gabaritos de destino e pesos 7+3. Contextos pontuais esclarecem momento da decisão. Versão de correção AV4-v2.
+Avaliações 01–03, central e servidor preservados.

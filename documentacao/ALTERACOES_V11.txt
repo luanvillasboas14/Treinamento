@@ -1,0 +1,9 @@
+V11 — ALTERAÇÕES
+
+AV1: o gabarito já continha a alternativa solicitada na V10; confirmado na montagem das opções embaralhadas. Explicação da questão 20 revisada para diferenciar responsabilidade do consultor, candidato e Suporte/Cruzeiro. Versão da correção registrada.
+
+AV3: execução direta dos botões rápidos; botão Executar ação; botão Salvar fila / nota; preservação de rascunho em operações sem texto; registro interno separado da conversa; recursos enviados geram conteúdo simulado visível; ações inválidas não geram mensagens do candidato; bloqueio de recursos já enviados/concluídos, quando aplicável. Ações e mensagens podem ser combinadas pelo seletor e botão Enviar. Ação Enviar RGM com rascunho pede confirmação antes de descartar texto na finalização.
+Respostas mais coloquiais por candidato e etapa, reconhecimento de duração em palavras, tratamento de saudações e confirmações, perguntas já respondidas não são refeitas nos fluxos testados, ENEM anexado junto ao formulário no cenário correspondente, autorização explícita reconhecida após proposta. Sem limite fixo de mensagens e sem conclusão antes do envio efetivo de RGM.
+Correção separa texto escrito de ações e recursos automáticos; não penaliza ausência de mensagem em registro interno; avalia filas registradas, orientação do portal nas mensagens e marcos operacionais. Central diferencia registros internos e mostra versão de AV1 e AV3.
+AV2: arquivo preservado byte a byte.
+Testes: Chromium com HTML carregado diretamente (navegação file:// bloqueada pelo ambiente), gabarito da questão 20, três fluxos até RGM, rascunho preservado, ações internas sem resposta do candidato, tentativa antecipada de RGM bloqueada, sem mensagens idênticas por caso, correção final. Não foi realizado teste de hospedagem. Notas anteriores preservadas. Motor offline por regras, sem interpretação semântica integral.

@@ -1,0 +1,46 @@
+﻿TREINAMENTO COMERCIAL — COMO USAR
+=================================
+
+Tudo o que é necessário já está nesta pasta (Python, túnel de internet, avaliações e banco de resultados).
+Não é preciso instalar nada.
+
+1) LIGAR
+   Dê duplo clique em  iniciar_windows.bat  (ou no atalho "Treinamento Bwipo" da Área de Trabalho) e responda:
+   - Senha do supervisor ......... a sua senha (mínimo 12 caracteres)
+   - Chave da OpenAI ............. cole a chave (sk-...) para usar IA; Enter vazio = modo offline
+   - Simulador de teste .......... Enter (não)
+   - Código de acesso ............ opcional (recomendado quando usar a chave)
+   - Liberar acesso por outras redes ... Enter (sim)
+
+2) ENVIAR AOS CONSULTORES
+   A janela mostra o link público (https://....trycloudflare.com), também salvo em LINK_PUBLICO.txt.
+   Somente a Avaliação 03:   <link público>/03_simulacoes_completas.html
+   Todas as avaliações:      <link público>
+   Na mesma rede Wi-Fi também funciona:  http://<IP mostrado na janela>:8080
+
+3) VER RESULTADOS
+   <link>/supervisor.html  — usuário: supervisor  — senha: a que você digitou ao ligar.
+
+4) DESLIGAR
+   Feche a janela preta. O link público deixa de funcionar e muda na próxima vez que ligar.
+
+IMPORTANTE
+- Mantenha o computador ligado, com internet e a janela aberta durante as avaliações.
+- Os resultados ficam em  dados\  — faça cópia dessa pasta com frequência.
+- Não envie a chave da OpenAI a ninguém. Os consultores só precisam do link (e do código, se houver).
+- Para levar a outro computador Windows: copie esta pasta inteira e libere a porta 8080 no firewall
+  apenas se quiser acesso pela rede Wi-Fi (o link público funciona sem isso).
+- Editar cursos, valores e regras:  conhecimento\base_conhecimento.json  (reinicie depois).
+- Detalhes técnicos: LEIA-ME.txt e a pasta documentacao\.
+
+NOVIDADES DA V25
+- O relógio da simulação anda sozinho (1 minuto real = 5 minutos simulados). Os alunos demoram para responder,
+  a prova, a redação, as análises e o suporte levam um tempo para dar resultado. +30 min e +2 h continuam adiantando.
+- O aluno pergunta preço, avisa quando faz as coisas (alguns esquecem e precisam de follow-up), alguns somem e só
+  voltam com um follow-up bem feito. Quem reprova no vestibular pode fazer a redação (ação "Enviar redação").
+- Novos recursos: "Enviar grade", taxa de inscrição no produto e 12 comandos "/" novos (/valor, /taxa, /grade...).
+- O card não muda de fila sozinho: a fila é avaliada durante todo o atendimento.
+- Ao terminar, o consultor vê a própria devolutiva (nota, filas, critérios, mensagens a melhorar).
+  Para só mostrar depois da sua liberação, coloque FEEDBACK_CONSULTOR=liberada no arquivo .env e use o botão
+  "Liberar devolutiva ao consultor" na Central do Supervisor.
+- Cursos, polos, taxa, prazos e percentual de reprovação: conhecimento\base_conhecimento.json (regras_simulacao).

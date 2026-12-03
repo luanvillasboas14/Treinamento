@@ -1,0 +1,75 @@
+VERSÃO 18 — AVALIAÇÃO 04
+36 casos, 17 filas. Inscrição Automática removida da prova (cases 31 e 32), substituídos pelos cases 37 e 38, sem reutilizar os identificadores antigos.
+Regra: fila após ação, exceto quando explicitamente solicitado o momento anterior. Última mensagem do aluno que exige ação comercial: Em Atendimento, nunca Aguardando Resposta. Após resposta do consultor: Aguardando Resposta, salvo pendência específica.
+Demandas exclusivamente acadêmicas sem interesse comercial: Perdido com motivo adequado; encaminhar ao acadêmico. Matrícula já ganha: não cabe ao consultor; novo interesse separado entra Em Atendimento e, após resposta, Aguardando Resposta. Pagamento confirmado e autorização com RGM não gerado/enviado: Aprovado/Reprovado; falha institucional: Processos.
+Pontuação: 40% decisão, 60% fila; fila ideal 6, alternativa aceitável 3, incorreta 0. Peso fácil 1, médio 2, difícil 3; nota = 10 × pontos / máximo. Sem crédito parcial para erro crítico.
+Máximo: 750 pontos; dificuldade: 10 peso 1, 13 peso 2, 13 peso 3.
+
+CASOS ALTERADOS
+Case 01: Contato Inicial → Aguardando Resposta. Depois da primeira mensagem do consultor, sem pendência específica, a próxima ação é do candidato: Aguardando Resposta.
+Case 04: Em Atendimento → Aguardando Resposta. Na transferência, Em Atendimento; depois da resposta comercial, Aguardando Resposta, se não houver pendência específica.
+Case 05: Contato Inicial → Aguardando Resposta. O contato inicial ainda precisa ser realizado. Após a mensagem enviada, Aguardando Resposta.
+Case 06: Em Atendimento → Em Atendimento. A mensagem do candidato exige Em Atendimento. Depois de respondê-la, Aguardando Resposta, quando não houver pendência específica.
+Case 07: Sem Resposta → Aguardando Resposta. Antes da tentativa, Sem Resposta. Após a mensagem de recuperação, Aguardando Resposta, enquanto se espera o retorno.
+Case 08: Em Atendimento → Aguardando Resposta. Retorno espontâneo exige atendimento humano; após a resposta do consultor, Aguardando Resposta.
+Case 10: Em Processo → Perdido. Demanda exclusivamente acadêmica, sem interesse comercial: Perdido, com motivo adequado e orientação ao canal acadêmico. Não entra na conversão. Processos é para pendência de uma oportunidade comercial ativa.
+Case 11: Em Atendimento → Aguardando Resposta. Se o consultor enviou mensagem e aguarda o retorno, mantenha Aguardando Resposta. Quando o candidato voltar com uma dúvida, será Em Atendimento até a resposta.
+Case 12: Aguardando Inscrição → Aguardando Inscrição. Após enviar o formulário, Aguardando Inscrição: há uma pendência específica do candidato.
+Case 13: Inscrição → Inscrição. Dados completos e cadastro a iniciar: Inscrição. Em Atendimento recebe crédito parcial por reconhecer a ação pendente do consultor, sem identificar a etapa específica.
+Case 14: Aguardando Inscrição → Aguardando Inscrição. Depois de explicar a pendência documental, Aguardando Inscrição é a fila específica. Aguardando Resposta é uma classificação genérica, com crédito parcial.
+Case 15: Processo Seletivo → Processo Seletivo. Após enviar o link válido, Processo Seletivo é a fila específica. Aguardando Resposta recebe crédito parcial por reconhecer que o próximo passo depende do candidato.
+Case 17: Processo Seletivo → Processo Seletivo. Após orientar a prova, Processo Seletivo é a fila específica; Aguardando Resposta recebe crédito parcial pela dependência do candidato.
+Case 20: Aprovado/Reprovado → Aprovado/Reprovado. Após solução, aprovação e envio da proposta final, Aprovado/Reprovado é a fila específica para autorização. Aguardando Resposta recebe crédito parcial por identificar a dependência do candidato.
+Case 21: Aprovado/Reprovado → Aprovado/Reprovado. A proposta final está pendente de autorização. Aprovado/Reprovado é a fila específica; Aguardando Resposta é genérica, com crédito parcial.
+Case 22: Boleto Enviado → Boleto Enviado. Boleto de pós enviado e ainda não pago: Boleto Enviado. Aprovado/Reprovado não representa a cobrança pendente.
+Case 23: Boleto Enviado → Boleto Enviado. Após reenviar o boleto válido, Boleto Enviado é a fila específica. Aguardando Resposta recebe crédito parcial por identificar que o candidato precisa retornar, mas não identifica a cobrança.
+Case 24: Pagamento Confirmado → Aprovado/Reprovado. Pagamento confirmado e autorização obtida, mas RGM ainda não gerado: Aprovado/Reprovado. Pagamento Confirmado não é a fila correta neste momento.
+Case 25: Pagamento Confirmado → Aprovado/Reprovado. Pagamento e autorização já confirmados, sem erro de sistema: Aprovado/Reprovado até gerar e enviar o RGM. Se houver falha institucional, Processos.
+Case 33: Ganho → Ganho. Ganho não é atribuição do consultor. Demanda acadêmica após matrícula deve ser encaminhada ao canal responsável, preservando a venda concluída.
+Case 34: Ganho → Em Atendimento. Novo interesse ainda não respondido: Em Atendimento. A matrícula anterior permanece preservada em Ganho e não cabe à carteira do consultor.
+Case 36: Em Atendimento → Aguardando Resposta. Retomada: Em Atendimento enquanto aguarda o consultor; após a mensagem comercial enviada, Aguardando Resposta.
+Case 37: novo interesse após resposta → Aguardando Resposta.
+Case 38: RGM gerado mas ainda não enviado → Aprovado/Reprovado.
+
+Todos os casos receberam dificuldade e peso.
+Gabarito de filas e alternativas parciais:
+01 Fácil (peso 1) | Lead de Entrada → Aguardando Resposta | parciais: nenhuma
+02 Fácil (peso 1) | Lead de Entrada → Lead de Entrada | parciais: nenhuma
+03 Fácil (peso 1) | Atendimento IA → Atendimento IA | parciais: nenhuma
+04 Média (peso 2) | Atendimento IA → Aguardando Resposta | parciais: nenhuma
+05 Fácil (peso 1) | Contato Inicial → Aguardando Resposta | parciais: nenhuma
+06 Média (peso 2) | Contato Inicial → Em Atendimento | parciais: nenhuma
+07 Média (peso 2) | Sem Resposta → Aguardando Resposta | parciais: nenhuma
+08 Média (peso 2) | Sem Resposta → Aguardando Resposta | parciais: nenhuma
+09 Fácil (peso 1) | Em Atendimento → Aguardando Resposta | parciais: nenhuma
+10 Difícil (peso 3) | Em Atendimento → Perdido | parciais: nenhuma
+11 Média (peso 2) | Aguardando Resposta → Aguardando Resposta | parciais: nenhuma
+12 Média (peso 2) | Aguardando Resposta → Aguardando Inscrição | parciais: Aguardando Resposta
+13 Fácil (peso 1) | Aguardando Inscrição → Inscrição | parciais: Em Atendimento
+14 Média (peso 2) | Aguardando Inscrição → Aguardando Inscrição | parciais: Aguardando Resposta
+15 Média (peso 2) | Inscrição → Processo Seletivo | parciais: Aguardando Resposta
+16 Difícil (peso 3) | Inscrição → Em Processo | parciais: nenhuma
+17 Fácil (peso 1) | Processo Seletivo → Processo Seletivo | parciais: Aguardando Resposta
+18 Difícil (peso 3) | Processo Seletivo → Em Processo | parciais: nenhuma
+19 Difícil (peso 3) | Em Processo → Em Processo | parciais: nenhuma
+20 Difícil (peso 3) | Em Processo → Aprovado/Reprovado | parciais: Aguardando Resposta
+21 Média (peso 2) | Aprovado/Reprovado → Aprovado/Reprovado | parciais: Aguardando Resposta
+22 Média (peso 2) | Aprovado/Reprovado → Boleto Enviado | parciais: nenhuma
+23 Fácil (peso 1) | Boleto Enviado → Boleto Enviado | parciais: Aguardando Resposta
+24 Difícil (peso 3) | Boleto Enviado → Aprovado/Reprovado | parciais: nenhuma
+25 Difícil (peso 3) | Pagamento Confirmado → Aprovado/Reprovado | parciais: nenhuma
+26 Difícil (peso 3) | Pagamento Confirmado → Em Processo | parciais: nenhuma
+27 Média (peso 2) | Aceite → Aceite | parciais: nenhuma
+28 Difícil (peso 3) | Aceite → Em Processo | parciais: nenhuma
+29 Fácil (peso 1) | Robô → Robô | parciais: nenhuma
+30 Difícil (peso 3) | Robô → Em Processo | parciais: nenhuma
+33 Média (peso 2) | Ganho → Ganho | parciais: nenhuma
+34 Difícil (peso 3) | Ganho → Em Atendimento | parciais: nenhuma
+35 Fácil (peso 1) | Perdido → Perdido | parciais: nenhuma
+36 Média (peso 2) | Perdido → Aguardando Resposta | parciais: nenhuma
+37 Difícil (peso 3) | Ganho → Aguardando Resposta | parciais: nenhuma
+38 Difícil (peso 3) | Aprovado/Reprovado → Aprovado/Reprovado | parciais: nenhuma
+
+Central: exibição de pontos ponderados por caso e fila, dificuldade, pontuação parcial e versão AV4-v3; compatível com resultados antigos, sem recálculo. Portal: descrição atualizada. AV1, AV2 e AV3 preservadas.
+
+VALIDAÇÃO: Chromium, 36 respostas corretas, nota 10 (750/750), oito casos com alternativas parciais, cinco verificações de fila incorreta sem crédito parcial, exportação JSON, importação na central e leitura de resultado antigo. Sem erros JS. HTML carregado diretamente no navegador; hospedagem e envio remoto não testados nesta versão.

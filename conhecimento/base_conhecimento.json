@@ -1,0 +1,2435 @@
+{
+  "versao": "KB-V25-1.1",
+  "aviso": "Base editável de treinamento. Mensalidades, taxas, bolsas, convênios, endereços de polos e grades são FICTÍCIOS e servem apenas para simulação. O campo 'confirmacao' de cada curso diz o que foi conferido em fonte pública e o que ainda está a confirmar com a operação. Para alterar, edite este arquivo e reinicie o servidor. Mantenha os campos 'id' do catálogo: eles são referenciados pelos cenários da Avaliação 03 (ids 0 a 15 vêm da V24).",
+  "instituicao": {
+    "nome": "Cruzeiro do Sul",
+    "crm": "Bwipo — Pipeline Principal",
+    "canais_oficiais": {
+      "comercial": "Consultor responsável pelo negócio no Bwipo (WhatsApp corporativo simulado).",
+      "academico": "CAA / canal do aluno — demandas de aluno matriculado: portal, senha, rematrícula, certificado, trancamento, notas, documentos acadêmicos.",
+      "financeiro_aluno": "Canal financeiro do aluno — segunda via, acordos, vencimento de aluno já matriculado.",
+      "suporte": "Suporte / Cruzeiro do Sul — falhas institucionais de inscrição, vestibular, resultado, matrícula ou geração de RGM.",
+      "seguranca": "Orientar o candidato a confirmar a legitimidade pelos canais oficiais; nunca pedir senha."
+    }
+  },
+  "regulatorio": {
+    "fonte": "Decreto nº 12.456, de 19/05/2025 (Nova Política de EaD) e portarias do MEC. Conferir o texto vigente no Planalto antes de mudanças de portfólio.",
+    "resumo": "Medicina, Direito, Odontologia, Enfermagem e Psicologia: somente presencial (não comercializados por esta operação). Licenciaturas e demais cursos da área da saúde: não podem ser 100% EAD; apenas presencial ou semipresencial. Semipresencial: ao menos 30% de atividades presenciais e 20% presenciais ou síncronas mediadas. Demais cursos podem ser EAD, com parte das atividades presenciais ou síncronas conforme o decreto.",
+    "conflitos_pendentes": [
+      "Gestão Hospitalar (id 15) passou a semipresencial por precaução (eixo Ambiente e Saúde); confirmar com a operação."
+    ]
+  },
+  "modalidades": {
+    "graduacao": [
+      "EAD",
+      "Semipresencial"
+    ],
+    "pos_graduacao_e_mba": [
+      "EAD"
+    ],
+    "observacao": "Graduação é comercializada em EAD e semipresencial, respeitando o Decreto 12.456/2025: licenciaturas (Pedagogia, Letras, Educação Física) e cursos da área da saúde (Nutrição, Biomedicina, Serviço Social, Gestão Hospitalar) SOMENTE semipresencial. Pós-graduação e MBA apenas EAD, com 6 ou 9 meses conforme a oferta. Atividades presenciais, encontros e práticas dependem da oferta e do polo: consulte antes de afirmar frequência."
+  },
+  "polos": [
+    {
+      "nome": "Vila Mariana",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 100",
+      "turnos": [
+        "Manhã",
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Barra Funda",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Av. Exemplo, 200",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Santana",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 300",
+      "turnos": [
+        "Noite",
+        "Sábado"
+      ]
+    },
+    {
+      "nome": "Vila Prudente 2",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Av. Exemplo, 400",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Morumbi",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 500",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Taboão Centro",
+      "cidade": "Taboão da Serra",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 600",
+      "turnos": [
+        "Noite",
+        "Sábado"
+      ]
+    },
+    {
+      "nome": "Santo Amaro",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Av. Exemplo, 700",
+      "turnos": [
+        "Manhã",
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Pinheiros",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 800",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Tatuapé",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 900",
+      "turnos": [
+        "Noite",
+        "Sábado"
+      ]
+    },
+    {
+      "nome": "Guarulhos Centro",
+      "cidade": "Guarulhos",
+      "endereco": "Endereço fictício para treinamento — Av. Exemplo, 1000",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Osasco",
+      "cidade": "Osasco",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1100",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Santo André",
+      "cidade": "Santo André",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1200",
+      "turnos": [
+        "Noite",
+        "Sábado"
+      ]
+    },
+    {
+      "nome": "São Bernardo do Campo",
+      "cidade": "São Bernardo do Campo",
+      "endereco": "Endereço fictício para treinamento — Av. Exemplo, 1300",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Mogi das Cruzes",
+      "cidade": "Mogi das Cruzes",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1400",
+      "turnos": [
+        "Noite"
+      ]
+    }
+  ],
+  "catalogo": [
+    {
+      "id": 0,
+      "curso": "Pedagogia",
+      "nivel": "Graduação",
+      "grau": "Licenciatura",
+      "modalidade": "Semipresencial",
+      "polo": "Vila Mariana",
+      "turno": "Noite",
+      "duracao": "8 semestres",
+      "mensalidade": 169,
+      "disponivel": true,
+      "confirmacao": "semipresencial (licenciatura não pode ser 100% EAD — Decreto 12.456/2025); polo e valor fictícios",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos da Educação",
+            "História da Educação",
+            "Psicologia da Educação"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Filosofia da Educação",
+            "Sociologia da Educação",
+            "Didática"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Políticas Públicas e Legislação Educacional",
+            "Alfabetização e Letramento",
+            "Educação Infantil"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Ensino de Língua Portuguesa",
+            "Ensino de Matemática",
+            "Ensino de Ciências"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Ensino de História e Geografia",
+            "Educação Inclusiva e Libras"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Gestão Escolar",
+            "Avaliação da Aprendizagem"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Tecnologias na Educação",
+            "Educação de Jovens e Adultos",
+            "TCC I",
+            "Estágio Supervisionado I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Literatura Infantil",
+            "Currículo e Planejamento",
+            "TCC II",
+            "Estágio Supervisionado II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta."
+    },
+    {
+      "id": 1,
+      "curso": "Administração",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "EAD",
+      "polo": "Barra Funda",
+      "turno": "Flexível",
+      "duracao": "8 semestres",
+      "mensalidade": 186,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Teoria Geral da Administração",
+            "Matemática Aplicada",
+            "Economia"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Contabilidade Geral",
+            "Estatística",
+            "Direito Empresarial"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Comportamento Organizacional",
+            "Marketing",
+            "Gestão de Pessoas"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Matemática Financeira",
+            "Administração Financeira",
+            "Logística e Cadeia de Suprimentos"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Gestão de Operações",
+            "Planejamento Estratégico"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Empreendedorismo",
+            "Gestão de Projetos"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Sistemas de Informação Gerencial",
+            "Negociação",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Gestão da Qualidade",
+            "Responsabilidade Socioambiental",
+            "TCC II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 2,
+      "curso": "Administração",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "Santana",
+      "turno": "Noite",
+      "duracao": "8 semestres",
+      "mensalidade": 203,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Teoria Geral da Administração",
+            "Matemática Aplicada",
+            "Economia"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Contabilidade Geral",
+            "Estatística",
+            "Direito Empresarial"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Comportamento Organizacional",
+            "Marketing",
+            "Gestão de Pessoas"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Matemática Financeira",
+            "Administração Financeira",
+            "Logística e Cadeia de Suprimentos"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Gestão de Operações",
+            "Planejamento Estratégico"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Empreendedorismo",
+            "Gestão de Projetos"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Sistemas de Informação Gerencial",
+            "Negociação",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Gestão da Qualidade",
+            "Responsabilidade Socioambiental",
+            "TCC II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana, conforme o calendário da oferta."
+    },
+    {
+      "id": 3,
+      "curso": "Agronomia",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "Vila Prudente 2",
+      "turno": "Noite",
+      "duracao": "10 semestres",
+      "mensalidade": 220,
+      "disponivel": true,
+      "confirmacao": "ofertada (regra do treinamento)",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Química Geral",
+            "Biologia Celular",
+            "Cálculo"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Botânica",
+            "Zoologia Geral",
+            "Física Aplicada"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Ciência do Solo",
+            "Agrometeorologia",
+            "Bioquímica"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Genética",
+            "Fisiologia Vegetal",
+            "Topografia"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Fertilidade do Solo",
+            "Entomologia",
+            "Fitopatologia"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Irrigação e Drenagem",
+            "Mecanização Agrícola",
+            "Grandes Culturas"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Olericultura",
+            "Fruticultura",
+            "Plantas Daninhas"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Extensão Rural",
+            "Economia Rural",
+            "Silvicultura"
+          ]
+        },
+        {
+          "periodo": "9º semestre",
+          "disciplinas": [
+            "Melhoramento Vegetal",
+            "Tecnologia de Sementes",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "10º semestre",
+          "disciplinas": [
+            "Gestão do Agronegócio",
+            "Práticas de campo no polo",
+            "TCC II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Prudente 2, conforme o calendário da oferta."
+    },
+    {
+      "id": 4,
+      "curso": "Gestão Comercial",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "EAD",
+      "polo": "Morumbi",
+      "turno": "Flexível",
+      "duracao": "4 semestres",
+      "mensalidade": 237,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos de Administração",
+            "Técnicas de Vendas",
+            "Comportamento do Consumidor"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Matemática Comercial",
+            "Marketing de Relacionamento",
+            "Negociação"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Gestão de Equipes Comerciais",
+            "Pesquisa de Mercado",
+            "Varejo e Trade Marketing"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "E-commerce",
+            "Indicadores Comerciais",
+            "Projeto Integrador Final"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 5,
+      "curso": "Análise e Desenvolvimento de Sistemas",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "EAD",
+      "polo": "Santana",
+      "turno": "Flexível",
+      "duracao": "5 semestres",
+      "mensalidade": 254,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Lógica de Programação",
+            "Arquitetura de Computadores",
+            "Algoritmos e Estruturas de Dados"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Banco de Dados",
+            "Programação Orientada a Objetos",
+            "Engenharia de Software"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Redes de Computadores",
+            "Desenvolvimento Web",
+            "Sistemas Operacionais"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Análise de Requisitos",
+            "Desenvolvimento Mobile",
+            "Segurança da Informação"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Computação em Nuvem",
+            "Testes de Software",
+            "Gestão de Projetos de TI",
+            "Projeto Integrador Final"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 6,
+      "curso": "Análise e Desenvolvimento de Sistemas",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "Semipresencial",
+      "polo": "Vila Mariana",
+      "turno": "Noite",
+      "duracao": "5 semestres",
+      "mensalidade": 271,
+      "disponivel": true,
+      "confirmacao": "semipresencial listado no site oficial",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Lógica de Programação",
+            "Arquitetura de Computadores",
+            "Algoritmos e Estruturas de Dados"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Banco de Dados",
+            "Programação Orientada a Objetos",
+            "Engenharia de Software"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Redes de Computadores",
+            "Desenvolvimento Web",
+            "Sistemas Operacionais"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Análise de Requisitos",
+            "Desenvolvimento Mobile",
+            "Segurança da Informação"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Computação em Nuvem",
+            "Testes de Software",
+            "Gestão de Projetos de TI",
+            "Projeto Integrador Final"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta."
+    },
+    {
+      "id": 7,
+      "curso": "Ciências Contábeis",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "EAD",
+      "polo": "Taboão Centro",
+      "turno": "Flexível",
+      "duracao": "8 semestres",
+      "mensalidade": 288,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Contabilidade Introdutória",
+            "Matemática Financeira",
+            "Economia"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Direito Empresarial",
+            "Contabilidade Intermediária",
+            "Estatística"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Direito Tributário",
+            "Contabilidade de Custos"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Legislação Trabalhista",
+            "Contabilidade Avançada"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Análise das Demonstrações Contábeis",
+            "Contabilidade Tributária"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Contabilidade Pública",
+            "Auditoria"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Perícia Contábil",
+            "Controladoria",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Contabilidade Gerencial",
+            "Ética Profissional",
+            "TCC II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 8,
+      "curso": "Gestão de RH",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "EAD",
+      "polo": "Vila Prudente 2",
+      "turno": "Flexível",
+      "duracao": "4 semestres",
+      "mensalidade": 305,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos de Gestão de Pessoas",
+            "Recrutamento e Seleção",
+            "Legislação Trabalhista"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Comportamento Organizacional",
+            "Treinamento e Desenvolvimento",
+            "Cargos e Salários"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Avaliação de Desempenho",
+            "Qualidade de Vida no Trabalho",
+            "Departamento Pessoal"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Indicadores de RH",
+            "Liderança",
+            "Projeto Integrador Final"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 9,
+      "curso": "Marketing Digital",
+      "nivel": "Pós-graduação",
+      "grau": "Especialização",
+      "modalidade": "EAD",
+      "polo": "Barra Funda",
+      "turno": "Flexível",
+      "duracao": "6 meses",
+      "mensalidade": 322,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "requisito": "Graduação concluída com colação de grau",
+      "grade": [
+        {
+          "periodo": "Módulo 1",
+          "disciplinas": [
+            "Estratégia Digital",
+            "SEO e Conteúdo",
+            "Mídia Paga"
+          ]
+        },
+        {
+          "periodo": "Módulo 2",
+          "disciplinas": [
+            "Redes Sociais",
+            "Métricas e Analytics",
+            "Inbound Marketing"
+          ]
+        },
+        {
+          "periodo": "Módulo 3",
+          "disciplinas": [
+            "E-mail Marketing",
+            "Projeto Aplicado"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 10,
+      "curso": "Gestão Escolar",
+      "nivel": "Pós-graduação",
+      "grau": "Especialização",
+      "modalidade": "EAD",
+      "polo": "Vila Mariana",
+      "turno": "Flexível",
+      "duracao": "9 meses",
+      "mensalidade": 339,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "requisito": "Graduação concluída com colação de grau",
+      "grade": [
+        {
+          "periodo": "Módulo 1",
+          "disciplinas": [
+            "Gestão Democrática",
+            "Legislação Educacional"
+          ]
+        },
+        {
+          "periodo": "Módulo 2",
+          "disciplinas": [
+            "Projeto Político-Pedagógico",
+            "Gestão de Pessoas na Escola"
+          ]
+        },
+        {
+          "periodo": "Módulo 3",
+          "disciplinas": [
+            "Gestão Financeira Escolar",
+            "Avaliação Institucional"
+          ]
+        },
+        {
+          "periodo": "Módulo 4",
+          "disciplinas": [
+            "Currículo",
+            "Projeto Aplicado"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 11,
+      "curso": "Engenharia de Produção",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "Morumbi",
+      "turno": "Noite",
+      "duracao": "10 semestres",
+      "mensalidade": 356,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Cálculo I",
+            "Física I",
+            "Química"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Desenho Técnico",
+            "Cálculo II",
+            "Física II"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Álgebra Linear",
+            "Estatística",
+            "Mecânica"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Ciência dos Materiais",
+            "Processos de Fabricação"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Pesquisa Operacional",
+            "Ergonomia"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Engenharia Econômica",
+            "Planejamento e Controle da Produção"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Gestão da Qualidade",
+            "Logística"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Engenharia de Métodos",
+            "Gestão de Projetos"
+          ]
+        },
+        {
+          "periodo": "9º semestre",
+          "disciplinas": [
+            "Segurança do Trabalho",
+            "Simulação de Sistemas",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "10º semestre",
+          "disciplinas": [
+            "Gestão Ambiental",
+            "Práticas de laboratório no polo",
+            "TCC II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Morumbi, conforme o calendário da oferta."
+    },
+    {
+      "id": 12,
+      "curso": "Radiologia",
+      "nivel": "Graduação",
+      "modalidade": "Semipresencial",
+      "polo": "Vila Mariana",
+      "disponivel": false,
+      "motivo": "Não ofertado pela operação."
+    },
+    {
+      "id": 13,
+      "curso": "Zootecnia",
+      "nivel": "Graduação",
+      "modalidade": "EAD",
+      "polo": "Morumbi",
+      "disponivel": false,
+      "motivo": "Não ofertado pela operação."
+    },
+    {
+      "id": 14,
+      "curso": "CST Gestão do Agronegócio",
+      "nivel": "Graduação",
+      "modalidade": "EAD",
+      "polo": "Morumbi",
+      "disponivel": false,
+      "motivo": "Não ofertado pela operação. Agronomia (semipresencial) é ofertada."
+    },
+    {
+      "id": 15,
+      "curso": "Gestão Hospitalar",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "Semipresencial",
+      "polo": "Barra Funda",
+      "turno": "Noite",
+      "duracao": "6 semestres",
+      "mensalidade": 424,
+      "disponivel": true,
+      "confirmacao": "semipresencial (CST do eixo Ambiente e Saúde tratado como área da saúde); confirmar com a operação",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos de Gestão em Saúde",
+            "Sistema Único de Saúde"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Políticas Públicas de Saúde",
+            "Gestão de Pessoas em Saúde"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Gestão Financeira Hospitalar",
+            "Faturamento Hospitalar"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Logística Hospitalar",
+            "Qualidade e Acreditação"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Epidemiologia",
+            "Legislação em Saúde",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Práticas no polo",
+            "TCC II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta."
+    },
+    {
+      "id": 16,
+      "curso": "Pedagogia",
+      "nivel": "Graduação",
+      "grau": "Licenciatura",
+      "modalidade": "Semipresencial",
+      "polo": "Santana",
+      "turno": "Noite",
+      "duracao": "8 semestres",
+      "mensalidade": 199,
+      "disponivel": true,
+      "confirmacao": "semipresencial listado no site oficial; polo e valor fictícios",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos da Educação",
+            "História da Educação",
+            "Psicologia da Educação"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Filosofia da Educação",
+            "Sociologia da Educação",
+            "Didática"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Políticas Públicas e Legislação Educacional",
+            "Alfabetização e Letramento",
+            "Educação Infantil"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Ensino de Língua Portuguesa",
+            "Ensino de Matemática",
+            "Ensino de Ciências"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Ensino de História e Geografia",
+            "Educação Inclusiva e Libras"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Gestão Escolar",
+            "Avaliação da Aprendizagem"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Tecnologias na Educação",
+            "Educação de Jovens e Adultos",
+            "TCC I",
+            "Estágio Supervisionado I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Literatura Infantil",
+            "Currículo e Planejamento",
+            "TCC II",
+            "Estágio Supervisionado II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana, conforme o calendário da oferta."
+    },
+    {
+      "id": 17,
+      "curso": "Letras – Português e Inglês",
+      "nivel": "Graduação",
+      "grau": "Licenciatura",
+      "modalidade": "Semipresencial",
+      "polo": "Vila Mariana",
+      "turno": "Noite",
+      "duracao": "8 semestres",
+      "mensalidade": 209,
+      "disponivel": true,
+      "confirmacao": "semipresencial e 8 semestres no site oficial; polo e valor fictícios",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Leitura e Produção de Textos",
+            "Linguística",
+            "Língua Inglesa I"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Teoria Literária",
+            "Fonética e Fonologia",
+            "Língua Inglesa II"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Morfologia",
+            "Literatura Portuguesa"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Sintaxe",
+            "Língua Inglesa III"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Literatura Brasileira",
+            "Semântica e Pragmática"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Literaturas de Língua Inglesa",
+            "Didática do Português"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Didática do Inglês",
+            "Libras",
+            "TCC I",
+            "Estágio Supervisionado I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Psicologia da Educação",
+            "Políticas Educacionais",
+            "TCC II",
+            "Estágio Supervisionado II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta."
+    },
+    {
+      "id": 18,
+      "curso": "Educação Física",
+      "nivel": "Graduação",
+      "grau": "Licenciatura (a confirmar)",
+      "modalidade": "Semipresencial",
+      "polo": "Tatuapé",
+      "turno": "Noite",
+      "duracao": "8 semestres",
+      "mensalidade": 229,
+      "disponivel": true,
+      "confirmacao": "semipresencial no site oficial; grau, duração, polo e valor a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Anatomia Humana",
+            "História da Educação Física",
+            "Fisiologia Humana"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Psicologia da Educação",
+            "Cinesiologia",
+            "Aprendizagem Motora"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Fisiologia do Exercício",
+            "Esportes Coletivos"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Esportes Individuais",
+            "Ginástica"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Dança e Expressão Corporal",
+            "Educação Física Escolar"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Educação Física Adaptada",
+            "Lutas"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Recreação e Lazer",
+            "Didática",
+            "TCC I",
+            "Estágio Supervisionado I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Libras",
+            "Práticas corporais no polo",
+            "TCC II",
+            "Estágio Supervisionado II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Tatuapé, conforme o calendário da oferta."
+    },
+    {
+      "id": 19,
+      "curso": "Nutrição",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "Santo Amaro",
+      "turno": "Noite",
+      "duracao": "8 semestres (a confirmar)",
+      "mensalidade": 289,
+      "disponivel": true,
+      "confirmacao": "semipresencial no site oficial; duração, polo e valor a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Anatomia Humana",
+            "Bioquímica"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Biologia Celular",
+            "Fisiologia Humana"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Microbiologia",
+            "Composição dos Alimentos"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Nutrição Humana",
+            "Técnica Dietética"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Avaliação Nutricional",
+            "Nutrição Materno-Infantil"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Dietoterapia",
+            "Nutrição em Saúde Pública"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Gestão de Unidades de Alimentação",
+            "Tecnologia de Alimentos",
+            "TCC I",
+            "Estágio Supervisionado I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Nutrição Esportiva",
+            "Práticas laboratoriais no polo",
+            "TCC II",
+            "Estágio Supervisionado II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Santo Amaro, conforme o calendário da oferta."
+    },
+    {
+      "id": 20,
+      "curso": "Biomedicina",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "Pinheiros",
+      "turno": "Noite",
+      "duracao": "8 semestres (a confirmar)",
+      "mensalidade": 319,
+      "disponivel": true,
+      "confirmacao": "semipresencial no site institucional; duração, polo e valor a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Biologia Celular",
+            "Anatomia Humana",
+            "Química Geral"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Bioquímica",
+            "Histologia"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Fisiologia",
+            "Microbiologia"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Imunologia",
+            "Parasitologia"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Genética",
+            "Hematologia"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Bioquímica Clínica",
+            "Citologia"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Análises Clínicas",
+            "Biologia Molecular",
+            "TCC I",
+            "Estágio Supervisionado I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Saúde Pública",
+            "Práticas laboratoriais no polo",
+            "TCC II",
+            "Estágio Supervisionado II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Pinheiros, conforme o calendário da oferta."
+    },
+    {
+      "id": 21,
+      "curso": "Engenharia Civil",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "Barra Funda",
+      "turno": "Noite",
+      "duracao": "10 semestres",
+      "mensalidade": 349,
+      "disponivel": true,
+      "confirmacao": "semipresencial e 5 anos no site oficial; polo e valor fictícios",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Cálculo I",
+            "Física I",
+            "Desenho Técnico"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Química",
+            "Cálculo II",
+            "Física II"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Topografia",
+            "Mecânica dos Sólidos"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Materiais de Construção",
+            "Resistência dos Materiais"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Hidráulica",
+            "Mecânica dos Solos"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Teoria das Estruturas",
+            "Concreto Armado"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Instalações Hidrossanitárias",
+            "Instalações Elétricas"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Estradas",
+            "Fundações"
+          ]
+        },
+        {
+          "periodo": "9º semestre",
+          "disciplinas": [
+            "Estruturas de Aço e Madeira",
+            "Planejamento de Obras",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "10º semestre",
+          "disciplinas": [
+            "Saneamento",
+            "Práticas de laboratório no polo",
+            "TCC II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta."
+    },
+    {
+      "id": 22,
+      "curso": "Logística",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "EAD",
+      "polo": "Guarulhos Centro",
+      "turno": "Flexível",
+      "duracao": "4 semestres",
+      "mensalidade": 179,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos de Logística",
+            "Gestão da Cadeia de Suprimentos",
+            "Gestão de Estoques"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Armazenagem",
+            "Transportes e Distribuição",
+            "Logística Internacional"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Custos Logísticos",
+            "Compras",
+            "Logística Reversa"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Tecnologia em Logística",
+            "Indicadores Logísticos",
+            "Projeto Integrador Final"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 23,
+      "curso": "Processos Gerenciais",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "EAD",
+      "polo": "Santo André",
+      "turno": "Flexível",
+      "duracao": "4 semestres",
+      "mensalidade": 179,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos de Gestão",
+            "Gestão de Processos",
+            "Matemática Financeira"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Contabilidade Gerencial",
+            "Gestão de Pessoas",
+            "Marketing"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Finanças",
+            "Liderança",
+            "Gestão de Projetos"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Planejamento Estratégico",
+            "Empreendedorismo",
+            "Projeto Integrador Final"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 24,
+      "curso": "Marketing",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "EAD",
+      "polo": "Osasco",
+      "turno": "Flexível",
+      "duracao": "4 semestres",
+      "mensalidade": 189,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos de Marketing",
+            "Comportamento do Consumidor",
+            "Pesquisa de Mercado"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Comunicação Integrada",
+            "Branding",
+            "Marketing Digital"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Mídias Sociais",
+            "Planejamento de Marketing",
+            "Precificação"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Trade Marketing",
+            "Métricas de Marketing",
+            "Projeto Integrador Final"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 25,
+      "curso": "Serviço Social",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "São Bernardo do Campo",
+      "turno": "Noite",
+      "duracao": "8 semestres",
+      "mensalidade": 219,
+      "disponivel": true,
+      "confirmacao": "a confirmar (profissão listada como área da saúde pelo CNS; por isso semipresencial)",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos do Serviço Social",
+            "Sociologia"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Antropologia",
+            "Psicologia Social"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Formação Social do Brasil",
+            "Política Social"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Ética Profissional",
+            "Seguridade Social"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Pesquisa em Serviço Social",
+            "Direitos Humanos"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Serviço Social e Família",
+            "Gestão Social"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Instrumentalidade",
+            "Movimentos Sociais",
+            "TCC I",
+            "Estágio Supervisionado I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Políticas da Criança e do Idoso",
+            "Práticas no polo",
+            "TCC II",
+            "Estágio Supervisionado II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo São Bernardo do Campo, conforme o calendário da oferta."
+    },
+    {
+      "id": 26,
+      "curso": "Gestão Financeira",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "EAD",
+      "polo": "Mogi das Cruzes",
+      "turno": "Flexível",
+      "duracao": "4 semestres",
+      "mensalidade": 179,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos de Finanças",
+            "Matemática Financeira",
+            "Contabilidade"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Estatística",
+            "Análise de Investimentos",
+            "Mercado Financeiro"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Orçamento Empresarial",
+            "Planejamento Financeiro",
+            "Gestão de Custos"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Tributos",
+            "Análise de Crédito",
+            "Projeto Integrador Final"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 27,
+      "curso": "Administração",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "EAD",
+      "polo": "Tatuapé",
+      "turno": "Flexível",
+      "duracao": "8 semestres",
+      "mensalidade": 186,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Teoria Geral da Administração",
+            "Matemática Aplicada",
+            "Economia"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Contabilidade Geral",
+            "Estatística",
+            "Direito Empresarial"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Comportamento Organizacional",
+            "Marketing",
+            "Gestão de Pessoas"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Matemática Financeira",
+            "Administração Financeira",
+            "Logística e Cadeia de Suprimentos"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Gestão de Operações",
+            "Planejamento Estratégico"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Empreendedorismo",
+            "Gestão de Projetos"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Sistemas de Informação Gerencial",
+            "Negociação",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Gestão da Qualidade",
+            "Responsabilidade Socioambiental",
+            "TCC II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 28,
+      "curso": "Ciências Contábeis",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "Santo André",
+      "turno": "Noite",
+      "duracao": "8 semestres",
+      "mensalidade": 239,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Contabilidade Introdutória",
+            "Matemática Financeira",
+            "Economia"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Direito Empresarial",
+            "Contabilidade Intermediária",
+            "Estatística"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Direito Tributário",
+            "Contabilidade de Custos"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Legislação Trabalhista",
+            "Contabilidade Avançada"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Análise das Demonstrações Contábeis",
+            "Contabilidade Tributária"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Contabilidade Pública",
+            "Auditoria"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Perícia Contábil",
+            "Controladoria",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Contabilidade Gerencial",
+            "Ética Profissional",
+            "TCC II"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Santo André, conforme o calendário da oferta."
+    },
+    {
+      "id": 29,
+      "curso": "MBA em Gestão de Projetos",
+      "nivel": "Pós-graduação",
+      "grau": "MBA",
+      "modalidade": "EAD",
+      "polo": "Pinheiros",
+      "turno": "Flexível",
+      "duracao": "9 meses (a confirmar)",
+      "mensalidade": 249,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "requisito": "Graduação concluída com colação de grau",
+      "grade": [
+        {
+          "periodo": "Módulo 1",
+          "disciplinas": [
+            "Fundamentos de Projetos",
+            "Escopo e Prazo"
+          ]
+        },
+        {
+          "periodo": "Módulo 2",
+          "disciplinas": [
+            "Custos e Aquisições",
+            "Riscos"
+          ]
+        },
+        {
+          "periodo": "Módulo 3",
+          "disciplinas": [
+            "Métodos Ágeis",
+            "Liderança de Equipes"
+          ]
+        },
+        {
+          "periodo": "Módulo 4",
+          "disciplinas": [
+            "Ferramentas de Gestão",
+            "Projeto Aplicado"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 30,
+      "curso": "Psicopedagogia",
+      "nivel": "Pós-graduação",
+      "grau": "Especialização",
+      "modalidade": "EAD",
+      "polo": "Vila Mariana",
+      "turno": "Flexível",
+      "duracao": "9 meses (a confirmar)",
+      "mensalidade": 259,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "requisito": "Graduação concluída com colação de grau",
+      "grade": [
+        {
+          "periodo": "Módulo 1",
+          "disciplinas": [
+            "Fundamentos da Psicopedagogia",
+            "Processos de Aprendizagem"
+          ]
+        },
+        {
+          "periodo": "Módulo 2",
+          "disciplinas": [
+            "Neurociência e Aprendizagem",
+            "Dificuldades de Aprendizagem"
+          ]
+        },
+        {
+          "periodo": "Módulo 3",
+          "disciplinas": [
+            "Avaliação Psicopedagógica",
+            "Intervenção Psicopedagógica"
+          ]
+        },
+        {
+          "periodo": "Módulo 4",
+          "disciplinas": [
+            "Psicopedagogia Institucional",
+            "Projeto Aplicado"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 31,
+      "curso": "MBA em Gestão de Pessoas",
+      "nivel": "Pós-graduação",
+      "grau": "MBA",
+      "modalidade": "EAD",
+      "polo": "Barra Funda",
+      "turno": "Flexível",
+      "duracao": "6 meses (a confirmar)",
+      "mensalidade": 239,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "requisito": "Graduação concluída com colação de grau",
+      "grade": [
+        {
+          "periodo": "Módulo 1",
+          "disciplinas": [
+            "Gestão Estratégica de Pessoas",
+            "Liderança"
+          ]
+        },
+        {
+          "periodo": "Módulo 2",
+          "disciplinas": [
+            "Gestão por Competências",
+            "Remuneração Estratégica"
+          ]
+        },
+        {
+          "periodo": "Módulo 3",
+          "disciplinas": [
+            "Indicadores de RH",
+            "Projeto Aplicado"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 32,
+      "curso": "Docência no Ensino Superior",
+      "nivel": "Pós-graduação",
+      "grau": "Especialização",
+      "modalidade": "EAD",
+      "polo": "Santana",
+      "turno": "Flexível",
+      "duracao": "6 meses (a confirmar)",
+      "mensalidade": 219,
+      "disponivel": true,
+      "confirmacao": "a confirmar",
+      "requisito": "Graduação concluída com colação de grau",
+      "grade": [
+        {
+          "periodo": "Módulo 1",
+          "disciplinas": [
+            "Didática no Ensino Superior",
+            "Planejamento de Ensino"
+          ]
+        },
+        {
+          "periodo": "Módulo 2",
+          "disciplinas": [
+            "Metodologias Ativas",
+            "Avaliação da Aprendizagem"
+          ]
+        },
+        {
+          "periodo": "Módulo 3",
+          "disciplinas": [
+            "Tecnologias Educacionais",
+            "Projeto Aplicado"
+          ]
+        }
+      ],
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+    },
+    {
+      "id": 33,
+      "curso": "Enfermagem",
+      "nivel": "Graduação",
+      "modalidade": "Presencial",
+      "polo": "—",
+      "disponivel": false,
+      "motivo": "Somente presencial pelo Decreto 12.456/2025; não comercializado por esta operação (EAD/semipresencial)."
+    },
+    {
+      "id": 34,
+      "curso": "Psicologia",
+      "nivel": "Graduação",
+      "modalidade": "Presencial",
+      "polo": "—",
+      "disponivel": false,
+      "motivo": "Somente presencial pelo Decreto 12.456/2025; não comercializado por esta operação (EAD/semipresencial)."
+    },
+    {
+      "id": 35,
+      "curso": "Direito",
+      "nivel": "Graduação",
+      "modalidade": "Presencial",
+      "polo": "—",
+      "disponivel": false,
+      "motivo": "Somente presencial pelo Decreto 12.456/2025; não comercializado por esta operação (EAD/semipresencial)."
+    }
+  ],
+  "cursos_nao_ofertados": [
+    "Radiologia",
+    "Zootecnia",
+    "CST Gestão do Agronegócio",
+    "Enfermagem",
+    "Psicologia",
+    "Direito",
+    "Medicina",
+    "Odontologia"
+  ],
+  "condicoes_comerciais": {
+    "moeda": "BRL",
+    "valores": "Mensalidades do catálogo são fictícias e válidas apenas na sessão de treinamento.",
+    "taxa_inscricao": {
+      "graduacao": 49.9,
+      "pos": 79.9
+    },
+    "taxa_inscricao_regra": "Taxa de inscrição FICTÍCIA (R$ 49,90 graduação; R$ 79,90 pós) — informar junto com o produto e nas condições finais. Valor oficial a confirmar com a operação.",
+    "formas_pagamento": "Boleto, Pix ou cartão (fictício; confirmar formas oficiais).",
+    "bolsa": "Bolsa fictícia sujeita à confirmação da oferta, do curso, da modalidade e do polo. Não existe bolsa garantida até o fim do curso nem promessa de valor que nunca muda.",
+    "descontos_simulados": [
+      0,
+      5,
+      10
+    ],
+    "convenios": "Convênios fictícios dependem de vínculo comprovado com empresa ou instituição conveniada e de validação antes de confirmar o valor.",
+    "validade": "Condições válidas até o fim da sessão de treinamento.",
+    "proibido": [
+      "Prometer bolsa garantida até o fim do curso",
+      "Prometer que a mensalidade nunca muda",
+      "Inventar desconto, convênio ou valor fora do catálogo",
+      "Prometer aprovação"
+    ]
+  },
+  "ingresso": {
+    "formas": [
+      "Vestibular on-line de múltipla escolha (25 questões)",
+      "Nota do ENEM (sujeita a validação/análise)",
+      "Análise documental / transferência com aproveitamento (sujeita a análise acadêmica)",
+      "Redação, quando o candidato não é aprovado no vestibular"
+    ],
+    "vestibular_questoes": 25,
+    "reprovacao": "Candidato reprovado no vestibular pode fazer a redação; após a correção sai novo resultado. Enquanto isso o negócio permanece em Processo Seletivo.",
+    "ingresso_mensal": "Ingresso mensal sem cobrança retroativa das mensalidades anteriores ao ingresso.",
+    "disciplinas_anteriores": "As disciplinas anteriores ao ingresso são incluídas ao longo do curso, não no semestre de ingresso.",
+    "aproveitamento": "Aproveitamento de disciplinas depende de análise acadêmica do histórico e das ementas; não prometer semestre de entrada antes da análise.",
+    "pos_requisito": "Pós-graduação e MBA exigem graduação concluída com colação de grau."
+  },
+  "documentacao": {
+    "inscricao": [
+      "Nome completo",
+      "CPF",
+      "Data de nascimento",
+      "E-mail",
+      "Telefone",
+      "Curso, modalidade e polo escolhidos"
+    ],
+    "matricula_graduacao": [
+      "Documento de identidade",
+      "CPF",
+      "Comprovante de conclusão do ensino médio",
+      "Comprovante de residência"
+    ],
+    "matricula_pos": [
+      "Documento de identidade",
+      "CPF",
+      "Diploma ou certificado de conclusão da graduação"
+    ],
+    "regras": [
+      "Solicitar apenas o necessário e por canais autorizados.",
+      "Antes de pedir novamente um documento, verificar histórico, validade e necessidade.",
+      "Nunca solicitar senha do candidato."
+    ]
+  },
+  "fluxo_matricula": {
+    "graduacao": [
+      "Formulário enviado",
+      "Dados completos",
+      "Inscrição realizada",
+      "Vestibular (ou redação, se reprovado) ou análise",
+      "Resultado aprovado",
+      "Condições finais enviadas",
+      "Autorização expressa",
+      "Link de pagamento enviado",
+      "Pagamento confirmado",
+      "Matrícula efetivada e RGM gerado",
+      "RGM enviado (Aceite)"
+    ],
+    "pos_graduacao": [
+      "Formulário enviado",
+      "Dados completos",
+      "Inscrição realizada",
+      "Análise documental",
+      "Aprovação",
+      "Condições finais enviadas",
+      "Autorização expressa",
+      "Boleto enviado",
+      "Boleto pago",
+      "Matrícula efetivada e RGM gerado",
+      "RGM enviado (Aceite)"
+    ],
+    "conclusao_comercial": "Só é considerada concluída após a geração e o envio efetivo do RGM.",
+    "portal": "Portal acadêmico disponível em até 48 horas após a matrícula/envio do RGM. Após esse prazo, orientar o canal adequado."
+  },
+  "regras_simulacao": {
+    "minutos_simulados_por_minuto_real": 5,
+    "tempos_minutos": {
+      "aluno_faz_prova": 40,
+      "resultado_vestibular": 60,
+      "aluno_faz_redacao": 45,
+      "correcao_redacao": 90,
+      "analise_enem": 120,
+      "analise_documental": 180,
+      "suporte": 60
+    },
+    "reprovacao_percentual": 15,
+    "cenarios_sempre_reprovados": [
+      4
+    ],
+    "cenarios_nunca_reprovados": [
+      19
+    ],
+    "carencia_fila_minutos": 10,
+    "devolutiva_consultor": "imediata"
+  },
+  "regras_filas": [
+    {
+      "situacao": "Consultor precisa responder ou executar uma ação comercial",
+      "fila": "Em Atendimento"
+    },
+    {
+      "situacao": "Consultor respondeu e aguarda retorno, sem pendência específica",
+      "fila": "Aguardando Resposta"
+    },
+    {
+      "situacao": "Última mensagem é do candidato",
+      "fila": "Nunca Aguardando Resposta"
+    },
+    {
+      "situacao": "Faltam dados para inscrição",
+      "fila": "Aguardando Inscrição"
+    },
+    {
+      "situacao": "Dados completos e inscrição pendente",
+      "fila": "Inscrição"
+    },
+    {
+      "situacao": "Candidato precisa realizar vestibular ou redação",
+      "fila": "Processo Seletivo"
+    },
+    {
+      "situacao": "Análise documental ou ENEM pendente",
+      "fila": "Processos"
+    },
+    {
+      "situacao": "Erro que depende do Suporte ou da Cruzeiro do Sul",
+      "fila": "Processos"
+    },
+    {
+      "situacao": "Proposta final enviada, aguardando autorização",
+      "fila": "Aprovado/Reprovado"
+    },
+    {
+      "situacao": "Boleto de pós enviado, aguardando pagamento",
+      "fila": "Boleto Enviado"
+    },
+    {
+      "situacao": "Candidato pagou e autorizou, mas ainda não possui RGM",
+      "fila": "Aprovado/Reprovado"
+    },
+    {
+      "situacao": "RGM gerado, mas ainda não enviado",
+      "fila": "Aprovado/Reprovado"
+    },
+    {
+      "situacao": "RGM gerado e enviado",
+      "fila": "Aceite"
+    },
+    {
+      "situacao": "Demanda exclusivamente acadêmica",
+      "fila": "Perdido"
+    },
+    {
+      "situacao": "Aluno matriculado demonstra novo interesse comercial",
+      "fila": "Em Atendimento"
+    },
+    {
+      "situacao": "Consultor responde sobre o novo interesse e aguarda retorno",
+      "fila": "Aguardando Resposta"
+    }
+  ],
+  "processos_academicos": {
+    "demandas_academicas": [
+      "Portal e senha",
+      "Rematrícula",
+      "Certificado",
+      "Trancamento",
+      "Notas",
+      "Segunda via e acordos de aluno matriculado"
+    ],
+    "conduta": "Demanda exclusivamente acadêmica: orientar o canal acadêmico/CAA, preservar credenciais, não prometer prazo sem confirmação e registrar como Perdido (não é oportunidade comercial).",
+    "trancamento": "Deixar de acessar o portal não formaliza trancamento nem interrompe cobrança.",
+    "reconhecimento": "Verificar a situação regulatória da oferta específica (consulta pública e-MEC); não generalizar reconhecimento de outro curso."
+  },
+  "metodo_consultivo": [
+    "Acolher",
+    "Investigar",
+    "Validar",
+    "Recomendar",
+    "Avançar"
+  ],
+  "criterios_qualidade": [
+    "Comunicação e oratória",
+    "Clareza nas explicações",
+    "Humanização dos atendimentos",
+    "Postura consultiva",
+    "Contorno de objeções",
+    "Follow-up e recuperação de leads",
+    "Atenção aos detalhes",
+    "Condução e fechamento de vendas"
+  ]
+}

@@ -1,0 +1,1 @@
+Central: importação TXT legado AV01, preservação dos dados e validação de integridade, mensagens de erro e prevenção de duplicidade; exportação TXT consolidada e individual. Avaliações 01–04 e servidor preservados.

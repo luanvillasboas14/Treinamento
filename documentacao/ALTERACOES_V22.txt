@@ -1,0 +1,6 @@
+V22 — Avaliação 03
+- Menu / com cinco modelos existentes, pesquisa, seleção por clique ou teclado e inserção editável no rascunho. Não envia automaticamente nem executa ações operacionais.
+- Retirada da supervisão interna, filtro por consultor e histórico de avaliações da interface do candidato.
+- Tela individual de conclusão com exportação JSON e envio ao servidor quando hospedado. A última conclusão permanece acessível ao recarregar até iniciar nova sessão.
+- Motor, critérios, casos, filas, produtos e ações preservados. Central separada e AV01, AV02, AV04 sem alterações.
+- Não é controle de acesso: arquivos offline e dados locais são inspecionáveis; distribuição e autenticação da central exigem servidor.

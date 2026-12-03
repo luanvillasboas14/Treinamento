@@ -1,0 +1,68 @@
+PLATAFORMA DE AVALIAÇÕES BWIPO — V20
+
+MODO OFFLINE: extraia todos os arquivos em uma pasta. Abra index.html no Chrome/Edge. Ao concluir cada avaliação, clique em Exportar resultado para o supervisor (JSON). O supervisor abre supervisor.html e importa todos os JSON recebidos. O painel agrupa por nome (ignorando acentos, caixa e espaços extras); nomes homônimos são agrupados, então use nome completo e padronizado. Exporte backup do histórico antes de trocar navegador ou limpar dados. O painel tenta manter o histórico no armazenamento local, mas alguns navegadores restringem file://. Não existe compartilhamento automático entre computadores no modo offline.
+
+MODO CENTRALIZADO SEM IA: Python 3.10+; no Linux/macOS, execute SUPERVISOR_PASSWORD='SUA_SENHA_FORTE' python3 server.py; no PowerShell, $env:SUPERVISOR_PASSWORD='SUA_SENHA_FORTE'; python server.py. Abra http://localhost:8080 e /supervisor.html (usuário supervisor e senha definida). Em outro computador, use o endereço do servidor na rede. Para EasyPanel, construa com o Dockerfile, defina SUPERVISOR_PASSWORD, porta 8080, volume persistente /app/dados e HTTPS. Não exponha o servidor à internet sem proteção adicional, HTTPS, controle de acesso à avaliação e rate limiting. As notas são calculadas no navegador, portanto não há mecanismo antifraude; o servidor recebe o resultado informado. Não há IA/API.
+
+As novas tentativas começam vazias e não excluem resultados já registrados. A AV03 pode retomar a sessão salva no navegador. A plataforma guarda tentativas concluídas e calcula média geral 20% / 30% / 50% a partir das últimas três avaliações (sugestão já adotada no projeto). Para atingir a referência, cada nota deve ser >=8. Dissertativas têm correção estimativa por regras: valide pelo supervisor. Use apenas nomes dos colaboradores e dados fictícios nos casos. O modo offline não tem autenticação; mantenha o painel e arquivos em área reservada.
+
+Avaliação 02 (AV2-9.0): fila 20%, precisão 25%, condução 25%, clareza 15%, humanização 15%. Total 320 pontos. A central preserva o resultado original de cada tentativa e identifica a versão de correção.
+
+AV3-11.0 (versões anteriores, substituídas na V20): matrícula e envio de RGM eram ações separadas.
+
+Avaliação 01 (AV1-11.0): questão original 20 tem como correta a resposta “Quando o consultor ainda precisa responder ou executar uma ação.”; explicação detalhada.
+Avaliação 03 anterior à V20: botões rápidos executavam recursos imediatamente; Executar ação realiza a seleção sem enviar o rascunho; Salvar fila / nota registra operação interna; Enviar permite combinar texto e ação selecionada. Ações internas não geram resposta do candidato. Recursos de envio produzem mensagem simulada. A correção separa texto escrito de ações operacionais.
+
+V13: Avaliação 04 — Gestão de filas, complementar à trilha original. Abra 04_gestao_de_filas.html ou acesse pelo portal. O servidor e painel aceitam resultados da AV04; média original preservada.
+
+V14: Avaliação 01 exporta exclusivamente em JSON pelo botão Exportar resultado (.json), compatível com o painel. A opção de impressão/PDF e a regra de pontuação AV1-11.0 permanecem.
+
+V15: central importa JSON e relatórios TXT ponderados antigos da AV01. Data TXT interpretada em horário de Brasília; gabaritos ausentes não são inventados. Exporta TXT consolidado ou por tentativa, além de CSV e JSON. TXT gerado pela central é para leitura; use JSON para backup/reimportação.
+
+V18: Avaliação 04 (AV4-v3) tem 36 casos em 17 filas (sem Inscrição Automática), pesos 1/2/3, 750 pontos máximos. Fila 60%, decisão 40%. Alternativas parciais específicas recebem 3 de 6 pontos da fila. A central exibe pontos ponderados e crédito parcial sem recalcular tentativas anteriores. Consulte ALTERACOES_V18.txt.
+
+V19: Avaliação 04 (AV4-v4). Crédito parcial restrito às etapas afetadas por falhas que dependem do Suporte/Cruzeiro, nos casos 16, 18, 26, 28 e 30. Pontuação e pesos mantidos. Resultados anteriores não recalculados. Consulte ALTERACOES_V19.txt.
+
+V20: nova Avaliação 03 — simulador de carteira criado pelo usuário, com 40 cenários selecionáveis. Clique Encerrar sessão, confirme, e Exportar resultado JSON na Supervisão interna. Importe o arquivo no supervisor.html V20. O modo Prática guiada é excluído da média oficial apenas na central atualizada. O arquivo inclui todos os casos selecionados; os não trabalhados recebem nota zero. A nota é a média simples dos casos; dificuldades não são pesos na nova AV03. Sessões antigas incompletas são identificadas sem inventar casos. O servidor pode receber automaticamente o JSON em modo Avaliação; caso falhe, exporte e importe manualmente. Os preços e candidatos são fictícios. Não houve correção do motor de conversa ou gabaritos nesta versão.
+Antes de trocar de pasta/versão, exporte o histórico JSON da central antiga e importe no novo painel para evitar perda de acesso a dados locais.
+
+
+V21: Avaliação 03 com layout escuro, 42 cenários, jornada opcional, novos pesos e regras. Veja ALTERACOES_V21.txt. Faça backup dos resultados da central anterior antes de substituir os arquivos.
+
+V22: na AV03, digite / no campo de mensagem (ou clique no botão /) para selecionar modelos. Ao encerrar a sessão, exporte o JSON na tela Sessão concluída. A supervisão interna foi retirada; utilize supervisor.html separadamente. Faça o backup da central antes de trocar de versão.
+
+
+V24 — AVALIAÇÃO 03 COM INTELIGÊNCIA ARTIFICIAL (veja ALTERACOES_V24.txt e RELATORIO_TESTES_V24.md)
+A AV03 pode funcionar em dois motores, escolhidos no início da sessão: "Candidatos com IA" (servidor com OpenAI) ou "Offline — respostas por regras" (comportamento da V23). A chave da OpenAI fica SOMENTE no servidor, em variável de ambiente; nada de credencial vai ao navegador. Sem chave, a plataforma funciona como antes (modo offline). As avaliações 01, 02 e 04 não foram alteradas.
+
+EXECUÇÃO LOCAL (Windows, Python 3.10+):
+  $env:SUPERVISOR_PASSWORD = "uma-senha-forte-com-12+"
+  $env:OPENAI_API_KEY = "<sua chave>"          # omita para usar só o modo offline
+  $env:OPENAI_MODEL = "gpt-4.1-mini"            # ou outro modelo com saída estruturada (JSON Schema)
+  python server.py
+Abra http://localhost:8080 . Para testar sem chave: $env:AI_PROVIDER = "mock" (simulador local, marcado como "IA simulada — sem valor oficial").
+Antes de uma avaliação oficial, rode o teste de fumaça com a chave real: python tests/smoke_openai.py  (consome poucos tokens).
+Testes automatizados (sem chave): python -m unittest discover -s tests -v
+
+EASYPANEL (não foi feito deploy):
+  1. Crie um App do tipo Dockerfile com esta pasta (ou repositório) como contexto; porta 8080.
+  2. Volume persistente montado em /app/dados (resultados.sqlite3 e ia.sqlite3).
+  3. Variáveis (Environment) a partir de .env.example: SUPERVISOR_PASSWORD, OPENAI_API_KEY, OPENAI_MODEL, TRUST_PROXY=1 e, recomendado, AI_ACCESS_CODE e AI_SESSION_COST_LIMIT_USD. Use o campo de variáveis/segredos do EasyPanel; não copie a chave para arquivos.
+  4. Domínio com HTTPS. Health check: /health.
+  5. Uma única réplica (SQLite). Faça backup do volume /app/dados.
+
+BASE DE CONHECIMENTO E PROMPTS (editáveis, sem mexer no código): conhecimento/base_conhecimento.json (cursos, modalidades, polos, durações, grades, valores fictícios, bolsas, ingresso, documentação, regras de filas e processos), conhecimento/perfis_candidatos.json (personalidade dos 42 candidatos), prompts/candidato.md e prompts/avaliador.md. Reinicie o servidor após editar. Valores, polos, grades e condições são FICTÍCIOS. Mantenha os "id" do catálogo.
+
+FALHAS DA IA: se a API ficar indisponível, a AV03 mostra "IA interrompida", mantém mensagens, ações e histórico (também ao recarregar a página) e permite "Tentar novamente". Na correção final, se a IA falhar, a sessão continua aberta; o consultor pode tentar de novo ou escolher explicitamente "Corrigir offline", que fica registrado como "Regras offline após falha da IA". A correção nunca troca IA por palavras-chave silenciosamente.
+
+COMPOSIÇÃO DA NOTA AV03 (inalterada): qualidade comercial 40% (IA, ou regras no offline), filas 25%, execução 15%, gestão da carteira 10%, follow-up 10%; pesos por dificuldade 1/2/3; não trabalhados = 0; leads da jornada ainda não distribuídos ficam fora da nota; referência 8,0.
+
+ATALHO WINDOWS (V24): com o Python instalado, dê duplo clique em iniciar_windows.bat. Ele pede a senha do supervisor e, opcionalmente, a chave da OpenAI (só para esta execução, não grava em arquivo), inicia o servidor e abre http://localhost:8080. Abra a AV03 por esse endereço, nunca pelo arquivo HTML direto. Feche a janela preta para desligar.
+
+ACESSO POR OUTRAS REDES (V24): se existir tools\cloudflared.exe (cliente oficial da Cloudflare, assinado digitalmente), o atalho pergunta "Liberar acesso por outras redes?" (Enter = sim) e cria um túnel gratuito, sem conta, com um link https://....trycloudflare.com, mostrado na janela e salvo em LINK_PUBLICO.txt. O link MUDA a cada vez que o servidor é iniciado: reenvie aos consultores. Nenhuma porta do roteador é aberta. Para baixar o cliente em outra máquina: https://github.com/cloudflare/cloudflared/releases (cloudflared-windows-amd64.exe, salvar como tools\cloudflared.exe). Com o link público, qualquer pessoa que o tenha acessa as avaliações: use senha forte no supervisor e, se usar chave da OpenAI, defina o código de acesso. Para um endereço fixo, use o EasyPanel ou um túnel nomeado da Cloudflare (exige conta e domínio).
+PORTAL: o link do painel do supervisor foi retirado da página inicial. O supervisor acessa diretamente /supervisor.html (usuário supervisor + senha).
+
+V25 — veja documentacao\ALTERACOES_V25.txt, documentacao\RELATORIO_TESTES_V25.md e documentacao\PENDENCIAS_V25.md.
+Relógio automático, prazos de resultado, redação após reprovação, grade e taxa de inscrição, 12 comandos "/" novos, candidato sem vocabulário interno e sem perguntas repetidas, filas avaliadas durante o atendimento, mensagens a melhorar e devolutiva ao consultor (FEEDBACK_CONSULTOR=imediata|liberada).
+ATUALIZAR A PASTA EM USO: feche as avaliações, rode  powershell -ExecutionPolicy Bypass -File .\ATUALIZAR_PARA_V25.ps1  a partir desta pasta. O script faz backup dos dados (método SQLite) e do código V24, para o servidor, copia a V25, reinicia a tarefa "Treinamento Bwipo (local)" e confere /api/config. Dados, .env, Python e túnel são preservados.
+Teste com a API real: python tests\smoke_openai_v25.py "caminho\.env"

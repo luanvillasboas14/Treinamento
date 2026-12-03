@@ -1,0 +1,60 @@
+V24 — Avaliação 03 com Inteligência Artificial
+Base: pacote V23 (Plataforma_Avaliacoes_Bwipo_V23.zip) + 03_simulacoes_completas.html mais recente (AV3-carteira-2.1).
+
+ARQUITETURA HÍBRIDA
+- IA do candidato (prompts/candidato.md): interpreta as mensagens, mantém personalidade, objeções e continuidade.
+- Motor operacional (inalterado no navegador: perform, refreshExpected, clock): estados, inscrição, vestibular, análise,
+  proposta, autorização, cobrança, pagamento, matrícula, RGM, suporte e filas. A IA só SOLICITA eventos; o servidor filtra
+  por pré-requisitos e o motor do navegador revalida antes de aplicar. Eventos recusados ficam registrados.
+- IA avaliadora (prompts/avaliador.md): instrução independente que corrige os 8 critérios com justificativa, evidência e
+  orientação de melhoria. Os outros 60% (filas, execução, gestão, follow-up) continuam calculados pelo motor.
+
+ARQUIVOS NOVOS
+- ai_service.py — integração OpenAI (Chat Completions + JSON Schema estrito), validação, guarda de personagem e de
+  afirmações falsas (pagamento, RGM, matrícula, formulário, cobrança, condições), filtro de eventos, memória por
+  sessão/negócio, deduplicação por turnId, trava por negócio, limites de tokens/chamadas/custo, limite por IP, código
+  de acesso opcional, tokens de sessão HMAC, persistência em SQLite (ia.sqlite3), simulador local "mock" para testes.
+- conhecimento/base_conhecimento.json — base editável (catálogo com ids, modalidades, polos, durações, grades fictícias,
+  condições, ingresso, documentação, fluxo de matrícula, regras de filas, processos acadêmicos, canais).
+- conhecimento/perfis_candidatos.json — 7 arquétipos e perfis individuais dos 42 cenários (idade, contexto, formação,
+  objetivo, orçamento, rotina, preferência, interesse, urgência, conhecimento, confiança, estilo, tempo de resposta,
+  dúvidas, objeções, desfechos possíveis). Nunca enviado ao navegador.
+- prompts/candidato.md, prompts/avaliador.md — prompts editáveis.
+- .env.example, .dockerignore, tests/test_ai_service.py (36 testes), tests/smoke_openai.py (teste com API real).
+
+ALTERAÇÕES
+- server.py: rotas /api/ai/status, /api/ai/knowledge (catálogo público), /api/ai/session, /api/ai/candidate,
+  /api/ai/evaluate, /api/ai/usage, /api/ai/memory e /health; limite de resultado ampliado para 12 MB (conversas
+  completas); cabeçalho X-Frame-Options; IP real atrás de proxy (TRUST_PROXY). Sem IA configurada, tudo segue offline.
+- 03_simulacoes_completas.html:
+  * Início: escolha do motor (IA / offline) e código de acesso quando exigido. Carteira estática e jornada preservadas.
+  * Mensagens, envio de produto, modelos "/", automações e recursos (formulário, vestibular, condições, cobrança, RGM)
+    disparam turnos assíncronos da IA; ações internas (notas, tarefas, filas, consultas) não geram mensagens.
+  * Indicador "digitando…" no cartão e no chat, aviso discreto de nova mensagem; o consultor continua trabalhando em
+    outros negócios. Re-renderização parcial preserva rascunhos e campos da ficha. Rascunhos persistem ao recarregar.
+  * Jornada: atraso de resposta sugerido pela IA e executado pelo relógio simulado; cobranças e desistência por falta de
+    retorno redigidas pela IA (o evento é decidido pelo sistema).
+  * Falha da API: aviso "IA interrompida", 2 novas tentativas automáticas, botão "Tentar novamente", retomada após
+    recarregar sem perder histórico.
+  * Encerramento com IA: correção dos 8 critérios por IA (3 em paralelo, com cache); se falhar, a sessão continua aberta
+    (tentar de novo, voltar ao pipeline ou corrigir offline de forma explícita e registrada).
+  * Leads da jornada ainda não distribuídos não bloqueiam mais o encerramento e ficam fora da nota (registrados).
+  * Proteção contra envio duplicado da mesma mensagem.
+  * Exportação/registro: método de correção (ia, ia-simulada, offline, offline-fallback), versão AV3-IA-3.0 (offline
+    mantém AV3-carteira-2.1), motor, modelos, consumo, início/duração/modalidade, critérios com evidência e melhoria,
+    evidências positivas/negativas, parecer, produtos apresentados, memória final do candidato, turnos da IA, eventos
+    recusados, eventos da jornada, erros operacionais, pesos da nota e leads não distribuídos.
+- supervisor.html: selo IA/Offline na coluna do Simulador, filtros "corrigido por IA/offline", método na exportação CSV,
+  bloco da sessão (modelos, consumo, duração, interrupções, eventos, erros) e critérios com justificativa, evidência e
+  melhoria. Resultados antigos continuam abrindo (aparecem como Offline).
+- index.html: descrição da AV03 atualizada. Dockerfile: usuário sem privilégios, health check, volume /app/dados.
+
+NÃO ALTERADOS: 01_conhecimentos_gerais.html, 02_situacoes_e_filas.html, 04_gestao_de_filas.html, results.js (conferido por hash).
+Preservados: layout Bwipo, Kanban/lista, 17 filas (sem Inscrição Automática), 42 cenários, ficha, produtos, cotas,
+tarefas/notas/timeline/chamadas/keeps, automações, 39 comandos "/", regras de filas, pesos e histórico de tentativas.
+
+AJUSTES POSTERIORES
+- index.html: removido o bloco 'Supervisor · Resultados' do portal (painel segue em /supervisor.html com senha).
+- iniciar_windows.bat: usa o Python portátil da pasta python\ quando existir; código de acesso opcional; mostra os links local, de rede e público; túnel Cloudflare opcional (tools\cloudflared.exe) com TRUST_PROXY ativado; encerra o túnel ao desligar.
+- Instalação local: regra de firewall 'Treinamento Bwipo (porta 8080, rede local)' restrita à sub-rede local; atalho 'Treinamento Bwipo' na Área de Trabalho.
+- python\ e tools\ ficam fora do zip e do Docker.

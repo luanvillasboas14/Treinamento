@@ -1,0 +1,5 @@
+V14 — Avaliação 01
+- Removido o download TXT.
+- Botão único de exportação JSON usa o mesmo registro, attemptId e schema da central.
+- Impressão/PDF, questões, gabaritos, notas e envio ao servidor preservados.
+- Demais avaliações, central e servidor inalterados.

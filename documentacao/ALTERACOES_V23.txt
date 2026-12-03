@@ -1,0 +1,48 @@
+V23 — Avaliação 03
+39 atalhos: 24 modelos editáveis (5 originais + 19 novos) e 15 recursos com confirmação explícita.
+Os recursos reutilizam perform() e seus pré-requisitos; /boleto e /pagamento respeitam o nível. /redacao, /convenio e /acesso são orientações, não operações autônomas. /rgm envia o RGM efetivo pela operação existente.
+Os nomes adicionais são modelos propostos a partir das avaliações anteriores e das regras de treinamento, não uma lista autenticada de atalhos do Bwipo.
+Sem alterações no motor de pontuação, nas filas, nos casos, na exportação ou na central. Supervisão interna continua removida.
+
+MODELOS
+/primeiro-contato — Primeiro contato
+/retorno — Retomar conversa
+/suporte — Orientar sobre suporte
+/produto — Apresentar produto
+/academico — Encaminhar ao acadêmico
+/curso — Informações do curso
+/ead — Como funciona o EAD
+/semipresencial — Como funciona o semipresencial
+/pos — Pós-graduação e MBA
+/convenio — Consultar possibilidade de convênio
+/bolsa — Condições de bolsa
+/dados — Solicitar dados da inscrição
+/enem — Orientação de ingresso pelo ENEM
+/redacao — Orientação sobre redação
+/transferencia — Transferência e aproveitamento
+/ingresso — Ingresso durante o semestre
+/objecao — Entender objeção de valor
+/autorizacao — Solicitar autorização expressa
+/comprovante — Orientar conferência de pagamento
+/acesso — Orientar primeiro acesso
+/oficial — Orientar canais oficiais
+/sem-oferta — Curso indisponível
+/encerramento — Encerrar cordialmente
+/retorno-agendado — Combinar próximo contato
+
+RECURSOS
+/form — Enviar formulário de inscrição
+/inscricao — Realizar inscrição
+/prova — Enviar vestibular
+/analise — Solicitar análise ENEM/documental
+/resultado — Consultar resultado
+/condicoes — Enviar condições finais
+/registrar-autorizacao — Registrar autorização
+/boleto — Enviar boleto de pós
+/pagamento — Enviar link de pagamento da graduação
+/consultar-pagamento — Consultar pagamento
+/confirmar — Confirmar pagamento
+/matricula — Efetivar matrícula e gerar RGM
+/rgm — Enviar RGM
+/chamado — Acionar suporte
+/consultar-suporte — Consultar suporte

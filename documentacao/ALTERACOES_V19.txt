@@ -1,0 +1,29 @@
+V19 — Avaliação 04: revisão das filas com crédito parcial
+
+Regra: Processos (Em Processo no CRM) vale 6/6 pontos de fila quando há dependência institucional. A etapa afetada prevista no gabarito vale 3/6; demais filas, 0/6. Decisão correta vale 4/4; pesos 1, 2, 3 e máximo 750 mantidos.
+
+CRÉDITOS RETIRADOS:
+Case 12: Aguardando Resposta perde crédito parcial. Fila ideal preservada: Aguardando Inscrição. Feedback ajustado quando necessário.
+Case 13: Em Atendimento perde crédito parcial. Fila ideal preservada: Inscrição. Feedback ajustado quando necessário.
+Case 14: Aguardando Resposta perde crédito parcial. Fila ideal preservada: Aguardando Inscrição. Feedback ajustado quando necessário.
+Case 15: Aguardando Resposta perde crédito parcial. Fila ideal preservada: Processo Seletivo. Feedback ajustado quando necessário.
+Case 17: Aguardando Resposta perde crédito parcial. Fila ideal preservada: Processo Seletivo. Feedback ajustado quando necessário.
+Case 20: Aguardando Resposta perde crédito parcial. Fila ideal preservada: Aprovado/Reprovado. Feedback ajustado quando necessário.
+Case 21: Aguardando Resposta perde crédito parcial. Fila ideal preservada: Aprovado/Reprovado. Feedback ajustado quando necessário.
+Case 23: Aguardando Resposta perde crédito parcial. Fila ideal preservada: Boleto Enviado. Feedback ajustado quando necessário.
+
+NOVOS CRÉDITOS PARCIAIS:
+Case 16: Em Processo = 6; Inscrição = 3 cada. Processos é a fila correta porque a regularização depende do Suporte. Inscrição recebe crédito parcial por identificar a etapa bloqueada, mas não é o destino correto durante a pendência.
+Case 18: Em Processo = 6; Processo Seletivo, Inscrição = 3 cada. Processos é a fila correta: a prova está bloqueada por uma inscrição pendente de regularização institucional. Processo Seletivo recebe crédito parcial por identificar o vestibular afetado; Inscrição também recebe crédito parcial por reconhecer a origem do bloqueio. A redação não resolve a inscrição pendente.
+Case 26: Em Processo = 6; Aprovado/Reprovado = 3 cada. Processos é a fila correta enquanto a Cruzeiro resolve a falha de efetivação. Aprovado/Reprovado recebe crédito parcial por reconhecer que a matrícula já foi autorizada e paga, mas ainda não foi concluída. Aceite não recebe crédito.
+Case 28: Em Processo = 6; Aprovado/Reprovado = 3 cada. Processos é a fila correta enquanto a falha institucional impede o envio do RGM. Aprovado/Reprovado recebe crédito parcial por reconhecer a etapa anterior ao Aceite. Aceite não recebe crédito porque o RGM ainda não foi enviado.
+Case 30: Em Processo = 6; Robô = 3 cada. Processos é a fila correta quando a falha de integração exige o Suporte. Robô recebe crédito parcial por identificar a automação afetada, mas não deve permanecer nessa fila enquanto depende de correção institucional.
+
+ENUNCIADOS AJUSTADOS:
+Case 26: explicita autorização registrada, além do pagamento confirmado, e falha na efetivação/geração do RGM.
+Case 28: passa a avaliar falha institucional no envio de RGM já gerado; pagamento e autorização confirmados. Mensagem e alternativas ajustadas ao novo cenário, mantendo três opções e o gabarito operacional de encaminhar ao suporte.
+
+Preservados: 36 casos, 17 filas, gabaritos de destino, pesos, layout e demais avaliações. Nenhum crédito parcial para Aceite sem RGM enviado, Ganho indevido, Aguardando Resposta genérico ou demanda exclusivamente acadêmica. Case 19 (ENEM em análise regular) continua exclusivamente Processos.
+Central: identifica AV4-v4 e distingue etapa afetada de destino ideal; mantém rótulos de versões antigas e não recalcula resultados. Portal e instruções atualizados.
+
+Validação: execução do motor JavaScript em Node, nota 10/750, 612 combinações de fila, seis opções parciais, compatibilidade de renderização do relatório novo e legado e sintaxe JavaScript. Chromium: conclusão da avaliação com 2 créditos parciais e 1 fila genérica incorreta, nota 9,60 e feedback correto, sem erros JS. HTML carregado diretamente; hospedagem não testada.
