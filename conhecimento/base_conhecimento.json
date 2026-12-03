@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.4",
+  "versao": "KB-V25-1.5",
   "aviso": "Base editável de treinamento. Mensalidades, taxas, bolsas, convênios, endereços de polos e grades são FICTÍCIOS e servem apenas para simulação. O campo 'confirmacao' de cada curso diz o que foi conferido em fonte pública e o que ainda está a confirmar com a operação. Para alterar, edite este arquivo e reinicie o servidor. Mantenha os campos 'id' do catálogo: eles são referenciados pelos cenários da Avaliação 03 (ids 0 a 15 vêm da V24).",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -276,7 +276,7 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
       "campus": null
     },
     {
@@ -439,7 +439,7 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana, conforme o calendário da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
       "campus": null
     },
     {
@@ -448,7 +448,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "aulas on-line aos sábados, das 8h às 10h; encontros presenciais a partir do 2º ano, aos sábados, das 13h às 16h",
       "duracao": "10 semestres",
       "mensalidade": 220,
       "disponivel": true,
@@ -539,8 +539,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Prudente 2, conforme o calendário da oferta.",
-      "campus": null
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Salto.",
+      "campus": "Tatuapé ou Salto"
     },
     {
       "id": 4,
@@ -711,7 +711,7 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
       "campus": null
     },
     {
@@ -935,7 +935,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "aulas on-line aos sábados, das 8h às 10h; encontros presenciais a partir do 2º ano: Tatuapé aos sábados, das 13h às 16h, ou Salto às terças e quintas, das 19h às 22h",
       "duracao": "10 semestres",
       "mensalidade": 356,
       "disponivel": true,
@@ -1021,8 +1021,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Morumbi, conforme o calendário da oferta.",
-      "campus": null
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Salto.",
+      "campus": "Tatuapé ou Salto"
     },
     {
       "id": 12,
@@ -1111,7 +1111,7 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
       "campus": null
     },
     {
@@ -1195,7 +1195,7 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana, conforme o calendário da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
       "campus": null
     },
     {
@@ -1277,7 +1277,7 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Vila Mariana, conforme o calendário da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
       "campus": null
     },
     {
@@ -1359,7 +1359,7 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Tatuapé, conforme o calendário da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
       "campus": null
     },
     {
@@ -1368,7 +1368,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "aulas on-line às sextas, das 19h às 21h; encontros presenciais aos sábados, das 9h às 12h ou das 9h às 16h, desde o 1º semestre",
       "duracao": "8 semestres (a confirmar)",
       "mensalidade": 299,
       "disponivel": true,
@@ -1439,8 +1439,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Santo Amaro, conforme o calendário da oferta.",
-      "campus": null
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu.",
+      "campus": "Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu"
     },
     {
       "id": 20,
@@ -1448,7 +1448,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "aulas on-line às sextas, das 19h às 21h (1º e 2º semestres); encontros presenciais aos sábados, das 8h às 12h ou das 8h às 17h, a partir do 2º semestre",
       "duracao": "8 semestres (a confirmar)",
       "mensalidade": 419,
       "disponivel": true,
@@ -1520,8 +1520,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Pinheiros, conforme o calendário da oferta.",
-      "campus": null
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Tatuapé ou Itu.",
+      "campus": "Santo Amaro, Paulista, Tatuapé ou Itu"
     },
     {
       "id": 21,
@@ -1529,7 +1529,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "aulas on-line aos sábados, das 8h às 10h; encontros presenciais a partir do 2º ano: Tatuapé aos sábados, das 13h às 16h, ou Salto às terças e quintas, das 19h às 22h",
       "duracao": "10 semestres",
       "mensalidade": 389,
       "disponivel": true,
@@ -1614,8 +1614,8 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta.",
-      "campus": null
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Salto.",
+      "campus": "Tatuapé ou Salto"
     },
     {
       "id": 22,
@@ -1847,7 +1847,7 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo São Bernardo do Campo, conforme o calendário da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
       "campus": null
     },
     {
@@ -2059,7 +2059,7 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Santo André, conforme o calendário da oferta.",
+      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
       "campus": null
     },
     {
@@ -2264,7 +2264,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "aulas on-line às sextas, das 19h às 21h; encontros presenciais aos sábados, das 9h às 16h, desde o 1º semestre",
       "duracao": "10 semestres (a confirmar)",
       "mensalidade": 419,
       "grade": [
@@ -2342,8 +2342,8 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Sapopemba, conforme o calendário da oferta.",
-      "campus": null
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu.",
+      "campus": "Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu"
     },
     {
       "id": 37,
@@ -2354,7 +2354,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "aulas on-line às quintas, das 19h às 21h; encontros presenciais aos sábados, das 8h às 16h, a partir do 2º ano",
       "duracao": "8 semestres (a confirmar)",
       "mensalidade": 429,
       "grade": [
@@ -2421,8 +2421,8 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Ibirapuera, conforme o calendário da oferta.",
-      "campus": null
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Tatuapé ou Itu.",
+      "campus": "Santo Amaro, Paulista, Tatuapé ou Itu"
     },
     {
       "id": 38,
@@ -2433,7 +2433,7 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "aulas on-line aos sábados, das 8h às 10h ou das 10h às 12h (1º ao 6º semestre); encontros presenciais aos sábados, das 8h às 12h, a partir do 5º semestre",
       "duracao": "8 semestres (a confirmar)",
       "mensalidade": 419,
       "grade": [
@@ -2496,8 +2496,8 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta.",
-      "campus": null
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Itu.",
+      "campus": "Tatuapé ou Itu"
     },
     {
       "id": 39,
@@ -2508,7 +2508,7 @@
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "aulas on-line às terças, das 19h às 21h; encontros presenciais às terças e quartas, das 13h às 16h, desde o 1º semestre",
       "duracao": "6 semestres (a confirmar)",
       "mensalidade": 349,
       "grade": [
@@ -2557,8 +2557,8 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana 2, conforme o calendário da oferta.",
-      "campus": null
+      "atividades_presenciais": "Encontros e práticas presenciais no campus Liberdade ou Itu.",
+      "campus": "Liberdade ou Itu"
     },
     {
       "id": 40,
@@ -2948,6 +2948,6 @@
   "locais": {
     "ead": "O curso EAD vale para todos os polos: o aluno escolhe o polo mais conveniente.",
     "semipresencial": "Os encontros presenciais do semipresencial acontecem no CAMPUS, não no polo. Em vários cursos (ex.: Pedagogia) o campus e o horário ainda não foram definidos: o consultor informa que serão divulgados, sem inventar.",
-    "cursos_com_local_definido": "Os cursos com campus e horário definidos têm o modelo \"/<curso> 4.0\" no Bwipo (ex.: \"/fisioterapia 4.0\"). Lista pendente de conferência no Bwipo."
+    "cursos_com_local_definido": "Têm campus e horário definidos (modelo \"/<curso> 4.0\" no Bwipo): Agronomia, Biomedicina, Engenharia Civil, Engenharia de Produção, Estética e Cosmética, Farmácia, Fisioterapia, Fonoaudiologia, Nutrição. Nos demais cursos semipresenciais (ex.: Pedagogia, ADS, Administração, Gestão Hospitalar) o campus e o horário ainda serão divulgados."
   }
 }
