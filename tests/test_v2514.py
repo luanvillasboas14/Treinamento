@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / '03_simulacoes_completas.html').read_text(encoding='utf-8')
 KB = json.loads((ROOT / 'conhecimento' / 'base_conhecimento.json').read_text(encoding='utf-8'))
 NOSSOS = {'Vila Mariana', 'Barra Funda', 'Santana 2', 'Taboão da Serra, Jd. Mituzi', 'Sapopemba', 'Freguesia do Ó', 'Vila Prudente 2',
-          'Campinas', 'Capivari', 'Itapira', 'Taboão da Serra, Centro', 'Ibirapuera', 'Morumbi', 'Cupecê', 'Vila Gustavo'}
+          'Campinas', 'Capivari', 'Itapira', 'Taboão da Serra, Centro', 'Ibirapuera', 'Morumbi', 'Cupecê', 'Vila Gustavo', 'São Mateus'}
 
 
 class NossosPolos(unittest.TestCase):
@@ -16,14 +16,16 @@ class NossosPolos(unittest.TestCase):
         m = re.search(r'const OUR_POLES=(\[.*?\]\]);', HTML)
         polos = json.loads(m.group(1))
         self.assertEqual({p[0] for p in polos}, NOSSOS)
-        self.assertIn(['Campinas', '3135', 'Campinas'], polos)
+        self.assertIn(['Campinas', '', 'Campinas'], polos)
+        self.assertTrue(all(p[1] == '' for p in polos))  # sem código
+        self.assertFalse(any('codigo' in p for p in KB['polos']))
         self.assertIn('const poles=OUR_POLES.map(p=>p[0]);', HTML)
         for antigo in ('"Guarulhos Centro"', '"Pinheiros"', '"Vila Ema"', '"Santo André"', '"Osasco"'):
             self.assertNotIn(antigo, HTML)
 
     def test_lista_na_base(self):
         self.assertEqual({p['nome'] for p in KB['polos']}, NOSSOS)
-        self.assertEqual(KB['versao'], 'KB-V25-1.8')
+        self.assertEqual(KB['versao'], 'KB-V25-1.9')
 
     def test_site_so_aceita_nossos_polos(self):
         self.assertIn('if(!poles.includes(v.polo)){notice="Selecione um dos nossos polos.";break;}', HTML)

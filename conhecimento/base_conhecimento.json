@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.8",
+  "versao": "KB-V25-1.9",
   "aviso": "Base editável de treinamento. Mensalidades, taxas, bolsas, convênios, endereços de polos e grades são FICTÍCIOS e servem apenas para simulação. O campo 'confirmacao' de cada curso diz o que foi conferido em fonte pública e o que ainda está a confirmar com a operação. Para alterar, edite este arquivo e reinicie o servidor. Mantenha os campos 'id' do catálogo: eles são referenciados pelos cenários da Avaliação 03 (ids 0 a 15 vêm da V24).",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -57,7 +57,6 @@
       ]
     },
     {
-      "codigo": "1823",
       "nome": "Taboão da Serra, Jd. Mituzi",
       "cidade": "Taboão da Serra",
       "endereco": "Endereço fictício para treinamento",
@@ -66,7 +65,6 @@
       ]
     },
     {
-      "codigo": "1876",
       "nome": "Sapopemba",
       "cidade": "São Paulo",
       "endereco": "Endereço fictício para treinamento",
@@ -75,7 +73,6 @@
       ]
     },
     {
-      "codigo": "2257",
       "nome": "Freguesia do Ó",
       "cidade": "São Paulo",
       "endereco": "Endereço fictício para treinamento",
@@ -84,7 +81,6 @@
       ]
     },
     {
-      "codigo": "2841",
       "nome": "Vila Prudente 2",
       "cidade": "São Paulo",
       "endereco": "Endereço fictício para treinamento",
@@ -93,7 +89,6 @@
       ]
     },
     {
-      "codigo": "3135",
       "nome": "Campinas",
       "cidade": "Campinas",
       "endereco": "Endereço fictício para treinamento",
@@ -102,7 +97,6 @@
       ]
     },
     {
-      "codigo": "3136",
       "nome": "Capivari",
       "cidade": "Capivari",
       "endereco": "Endereço fictício para treinamento",
@@ -111,7 +105,6 @@
       ]
     },
     {
-      "codigo": "3137",
       "nome": "Itapira",
       "cidade": "Itapira",
       "endereco": "Endereço fictício para treinamento",
@@ -120,7 +113,6 @@
       ]
     },
     {
-      "codigo": "3146",
       "nome": "Taboão da Serra, Centro",
       "cidade": "Taboão da Serra",
       "endereco": "Endereço fictício para treinamento",
@@ -129,7 +121,6 @@
       ]
     },
     {
-      "codigo": "8932",
       "nome": "Ibirapuera",
       "cidade": "São Paulo",
       "endereco": "Endereço fictício para treinamento",
@@ -138,7 +129,6 @@
       ]
     },
     {
-      "codigo": "45",
       "nome": "Morumbi",
       "cidade": "São Paulo",
       "endereco": "Endereço fictício para treinamento",
@@ -156,6 +146,14 @@
     },
     {
       "nome": "Vila Gustavo",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "São Mateus",
       "cidade": "São Paulo",
       "endereco": "Endereço fictício para treinamento",
       "turnos": [
