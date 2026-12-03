@@ -75,7 +75,7 @@ INTENTS = ['continuar', 'aceitar_proposta', 'pedir_desconto', 'comparar_concorre
            'encerrar_satisfeito', 'sem_resposta']
 TOPICS = ['preco', 'taxa', 'duracao', 'modalidade', 'polo', 'horario', 'inicio', 'prova', 'documentos', 'reconhecimento', 'grade',
           'pagamento', 'bolsa', 'acesso', 'resultado', 'outro']
-TOPIC_LABEL = {'preco': 'valor/mensalidade', 'taxa': 'taxa de inscrição', 'duracao': 'duração do curso', 'modalidade': 'modalidade (EAD/semipresencial)',
+TOPIC_LABEL = {'preco': 'valor/mensalidade', 'taxa': 'taxa de matrícula', 'duracao': 'duração do curso', 'modalidade': 'modalidade (EAD/semipresencial)',
                'polo': 'polo/local', 'horario': 'horário/turno/rotina', 'inicio': 'quando começa', 'prova': 'prova/vestibular/ENEM/redação',
                'documentos': 'documentos', 'reconhecimento': 'reconhecimento do curso', 'grade': 'grade/disciplinas', 'pagamento': 'pagamento/boleto/vencimento',
                'bolsa': 'bolsa/desconto/convênio', 'acesso': 'acesso ao portal/RGM', 'resultado': 'resultado do processo', 'outro': 'outro assunto'}
@@ -366,15 +366,15 @@ class AIService:
         return '\n'.join(['Cursos vistos no site (sem preços):'] + cat + [
             'Modalidades: graduação EAD ou semipresencial; pós-graduação/MBA EAD. Licenciaturas (como Pedagogia, Letras, Educação Física) e cursos da saúde não existem 100% EAD: são semipresenciais, com encontros no polo.',
             'A grade (disciplinas) de cada curso aparece no site resumida; a completa o consultor pode enviar.',
-            'Ingresso: vestibular on-line de 25 questões, nota do ENEM ou análise de documentos; quem não passa no vestibular pode fazer redação. Começa no mês da matrícula, sem pagar meses anteriores.',
-            'Depois de pagar e receber o RGM, o portal libera em até 48 horas.',
+            'Ingresso: vestibular on-line de 25 questões (rápido, pode consultar), nota do ENEM dos últimos 10 anos ou análise de documentos; quem não passa no vestibular pode fazer redação. Quem se matricula agora entra na turma de fevereiro, sem pagar meses anteriores.',
+            'Depois de pagar e receber o RGM, o portal libera em até 48 horas. As aulas da turma começam em fevereiro.',
             'Polos (nomes que aparecem no site): ' + ', '.join(p.get('nome', '') for p in kb.get('polos', [])) + '. Quem não sabe o nome do polo costuma dizer só o bairro.'])
 
     def _kb_internal_text(self):
         kb = self.kb; cat = []
         for o in kb.get('catalogo', []):
             if o.get('disponivel'):
-                cat.append('- [%s] %s (%s, %s) · polo %s · turno %s · duração %s · mensalidade fictícia R$ %s · taxa de inscrição fictícia R$ %s%s' % (
+                cat.append('- [%s] %s (%s, %s) · polo %s · turno %s · duração %s · mensalidade fictícia R$ %s · taxa de matrícula R$ %s%s' % (
                     o.get('id'), o['curso'], o.get('nivel'), o.get('modalidade'), o.get('polo'), o.get('turno'), o.get('duracao'), o.get('mensalidade'),
                     self._fee(o), (' · ATENÇÃO: ' + o['observacao']) if o.get('observacao') else ''))
             else:
@@ -383,10 +383,14 @@ class AIService:
         reg = kb.get('regulatorio', {})
         return '\n'.join(['Modalidades: ' + kb.get('modalidades', {}).get('observacao', ''), 'Regulatório: ' + reg.get('resumo', ''), 'Catálogo (valores de referência do treinamento):'] + cat + [
             'Ingresso: ' + '; '.join(ing.get('formas', [])) + '. ' + ing.get('ingresso_mensal', '') + ' ' + ing.get('disciplinas_anteriores', '') + ' ' + ing.get('aproveitamento', '') + ' ' + ing.get('pos_requisito', '') + ' ' + ing.get('reprovacao', ''),
-            'Condições: ' + cond.get('bolsa', '') + ' ' + cond.get('convenios', '') + ' ' + cond.get('taxa_inscricao_regra', '') + ' Descontos simulados possíveis: ' + ', '.join('%s%%' % d for d in cond.get('descontos_simulados', [])) + '.',
+            'Condições: ' + cond.get('bolsa', '') + ' ' + cond.get('convenios', '') + ' ' + cond.get('taxa_inscricao_regra', '') + ' ' + cond.get('formas_pagamento', '') + ' ' + cond.get('cancelamento', '') + ' ' + cond.get('turma_e_vencimentos', '') + ' Descontos simulados possíveis: ' + ', '.join('%s%%' % d for d in cond.get('descontos_simulados', [])) + '.',
+            'Vestibular e ENEM: ' + ing.get('vestibular_detalhes', '') + ' ' + ing.get('enem', '') + ' ' + ing.get('segunda_graduacao', ''),
+            'Como funcionam as aulas: ' + kb.get('modalidades', {}).get('funcionamento_ead', '') + ' ' + kb.get('modalidades', {}).get('funcionamento_semipresencial', ''),
             'Matrícula: ' + flux.get('conclusao_comercial', '') + ' ' + flux.get('portal', ''),
             'Acadêmico: ' + kb.get('processos_academicos', {}).get('conduta', '') + ' ' + kb.get('processos_academicos', {}).get('trancamento', ''),
             'Documentação de inscrição: ' + ', '.join(kb.get('documentacao', {}).get('inscricao', [])) + '.',
+            'Informações CORRETAS: ' + ' | '.join((kb.get('informacoes_corretas_e_erradas') or {}).get('corretas', [])),
+            'Informações ERRADAS (penalize se o consultor afirmar): ' + ' | '.join((kb.get('informacoes_corretas_e_erradas') or {}).get('erradas', [])),
             'Grade: cada oferta tem grade de referência por semestre/módulo (recurso "Enviar grade"); quando o aluno pergunta sobre disciplinas ou o que vai estudar, o esperado é enviar a grade ou citar disciplinas da oferta, sem inventar.'] +
             (['Padrões reais das matrículas ganhas (agregados): ' + ' '.join(str(v) for k, v in (kb.get('padroes_reais') or {}).items() if k not in ('fonte', 'cursos_mais_procurados'))] if kb.get('padroes_reais') else []))
 
@@ -494,7 +498,7 @@ class AIService:
         commercial = sc.get('type') not in NON_COMMERCIAL and not op.get('academic')
         if op.get('proposal') or op.get('billed'): mem['preco_informado'] = True
         if commercial and not mem['preco_perguntado'] and not mem['preco_informado'] and mem['respostas'] >= self.cfg.price_after_turns and not op.get('closed'):
-            extra.append('Nesta resposta, pergunte de forma natural quanto vai custar (mensalidade e, se fizer sentido, se tem taxa de inscrição). Faz parte do seu jeito, ninguém te falou o valor ainda.')
+            extra.append('Nesta resposta, pergunte de forma natural quanto vai custar (mensalidade e, se fizer sentido, se tem taxa de matrícula). Faz parte do seu jeito, ninguém te falou o valor ainda.')
         answered = [TOPIC_LABEL[q['tema']] for q in mem['perguntas'] if q['status'] == 'respondida']
         if answered: extra.append('Assuntos que o consultor JÁ respondeu (não pergunte de novo; se quiser, comente ou siga para outro ponto): ' + '; '.join(sorted(set(answered))) + '.')
         partial = [TOPIC_LABEL[q['tema']] for q in mem['perguntas'] if q['status'] == 'parcial' and q.get('esclarecimentos', 0) < 1]

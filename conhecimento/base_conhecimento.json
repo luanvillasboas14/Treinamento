@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.2",
+  "versao": "KB-V25-1.3",
   "aviso": "Base editável de treinamento. Mensalidades, taxas, bolsas, convênios, endereços de polos e grades são FICTÍCIOS e servem apenas para simulação. O campo 'confirmacao' de cada curso diz o que foi conferido em fonte pública e o que ainda está a confirmar com a operação. Para alterar, edite este arquivo e reinicie o servidor. Mantenha os campos 'id' do catálogo: eles são referenciados pelos cenários da Avaliação 03 (ids 0 a 15 vêm da V24).",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -27,7 +27,9 @@
     "pos_graduacao_e_mba": [
       "EAD"
     ],
-    "observacao": "Graduação é comercializada em EAD e semipresencial, respeitando o Decreto 12.456/2025: licenciaturas (Pedagogia, Letras, Educação Física) e cursos da área da saúde (Nutrição, Biomedicina, Serviço Social, Gestão Hospitalar) SOMENTE semipresencial. Pós-graduação e MBA apenas EAD, com 6 ou 9 meses conforme a oferta. Atividades presenciais, encontros e práticas dependem da oferta e do polo: consulte antes de afirmar frequência."
+    "observacao": "Graduação é comercializada em EAD e semipresencial, respeitando o Decreto 12.456/2025: licenciaturas (Pedagogia, Letras, Educação Física) e cursos da área da saúde (Nutrição, Biomedicina, Serviço Social, Gestão Hospitalar) SOMENTE semipresencial. Pós-graduação e MBA apenas EAD, com 6 a 12 meses conforme a oferta. Atividades presenciais, encontros e práticas dependem da oferta e do polo: consulte antes de afirmar frequência.",
+    "funcionamento_ead": "Cada disciplina dura um mês na plataforma: 6 unidades com videoaulas, leitura e atividades (até 4 pontos); a prova acontece no mês seguinte (até 6 pontos). O aluno estuda no horário que quiser; as aulas ficam gravadas.",
+    "funcionamento_semipresencial": "O aluno tem um polo de apoio (atendimento e provas) e, nos cursos com prática, encontros presenciais em campus/polo de prática; em vários cursos eles começam a partir do 3º semestre, 1 a 2 vezes por semana, conforme o calendário."
   },
   "polos": [
     {
@@ -2354,7 +2356,7 @@
       "modalidade": "Semipresencial",
       "polo": "Ibirapuera",
       "turno": "Noite",
-      "duracao": "10 semestres (a confirmar)",
+      "duracao": "8 semestres (a confirmar)",
       "mensalidade": 429,
       "grade": [
         {
@@ -2405,27 +2407,16 @@
         {
           "periodo": "7º semestre",
           "disciplinas": [
-            "Tecnologia Farmacêutica",
-            "Análises Clínicas"
-          ]
-        },
-        {
-          "periodo": "8º semestre",
-          "disciplinas": [
             "Assistência Farmacêutica",
-            "Toxicologia"
-          ]
-        },
-        {
-          "periodo": "9º semestre",
-          "disciplinas": [
+            "Toxicologia",
             "Estágio Supervisionado I",
             "TCC I"
           ]
         },
         {
-          "periodo": "10º semestre",
+          "periodo": "8º semestre",
           "disciplinas": [
+            "Análises Clínicas",
             "Estágio Supervisionado II",
             "TCC II"
           ]
@@ -2675,12 +2666,12 @@
     "moeda": "BRL",
     "valores": "Mensalidades do catálogo são fictícias e válidas apenas na sessão de treinamento.",
     "taxa_inscricao": {
-      "graduacao": 49.9,
-      "pos": 79.9
+      "graduacao": 20,
+      "pos": 49
     },
-    "taxa_inscricao_regra": "Taxa de inscrição FICTÍCIA (R$ 49,90 graduação; R$ 79,90 pós) — informar junto com o produto e nas condições finais. Valor oficial a confirmar com a operação.",
-    "formas_pagamento": "Boleto, Pix ou cartão (fictício; confirmar formas oficiais).",
-    "bolsa": "Bolsa fictícia sujeita à confirmação da oferta, do curso, da modalidade e do polo. Não existe bolsa garantida até o fim do curso nem promessa de valor que nunca muda.",
+    "taxa_inscricao_regra": "Taxa de matrícula: R$ 20 na graduação e R$ 49 na pós (na segunda graduação pode ser isenta, conforme a campanha). Informar junto com o produto e nas condições finais; é paga na hora.",
+    "formas_pagamento": "Taxa de matrícula por Pix (copia e cola, válido ~15 min), cartão de crédito ou débito — liberam na hora; na pós também boleto (libera em até 2 dias). O consultor envia o link/código oficial; o aluno nunca passa dados de cartão pelo chat.",
+    "bolsa": "A mensalidade apresentada já é com bolsa (ex.: \"de R$ 189 por R$ 123\"). A bolsa vale até o fim do curso, com reajuste anual a partir da 2ª rematrícula (em geral 8% a 12% ao ano). Não existe valor que nunca muda nem desconto extra fora do catálogo.",
     "descontos_simulados": [
       0,
       5,
@@ -2689,11 +2680,13 @@
     "convenios": "Convênios fictícios dependem de vínculo comprovado com empresa ou instituição conveniada e de validação antes de confirmar o valor.",
     "validade": "Condições válidas até o fim da sessão de treinamento.",
     "proibido": [
-      "Prometer bolsa garantida até o fim do curso",
-      "Prometer que a mensalidade nunca muda",
+      "Prometer que a mensalidade nunca muda ou que não terá reajuste",
       "Inventar desconto, convênio ou valor fora do catálogo",
-      "Prometer aprovação"
-    ]
+      "Prometer aprovação",
+      "Pedir dados de cartão ou senha pelo chat"
+    ],
+    "cancelamento": "Não há multa de cancelamento: o aluno pode cancelar pelo Portal do Aluno, inclusive antes da primeira mensalidade.",
+    "turma_e_vencimentos": "Turma de fevereiro. Acesso à plataforma em até 48 horas após a matrícula. 1ª mensalidade vence em 25/02; as demais têm desconto pagando até o dia 10."
   },
   "ingresso": {
     "formas": [
@@ -2704,10 +2697,13 @@
     ],
     "vestibular_questoes": 25,
     "reprovacao": "Candidato reprovado no vestibular pode fazer a redação; após a correção sai novo resultado. Enquanto isso o negócio permanece em Processo Seletivo.",
-    "ingresso_mensal": "Ingresso mensal sem cobrança retroativa das mensalidades anteriores ao ingresso.",
+    "ingresso_mensal": "Matrículas feitas agora entram na turma de fevereiro; não há cobrança retroativa de mensalidades anteriores ao ingresso.",
     "disciplinas_anteriores": "As disciplinas anteriores ao ingresso são incluídas ao longo do curso, não no semestre de ingresso.",
     "aproveitamento": "Aproveitamento de disciplinas depende de análise acadêmica do histórico e das ementas; não prometer semestre de entrada antes da análise.",
-    "pos_requisito": "Pós-graduação e MBA exigem graduação concluída com colação de grau."
+    "pos_requisito": "Pós-graduação e MBA exigem graduação concluída com colação de grau.",
+    "vestibular_detalhes": "Vestibular on-line de 25 questões de múltipla escolha (conhecimentos gerais). Aprova com cerca de 5 a 6 acertos; pode consultar; leva 10 a 15 minutos. O link expira em 30 minutos e, depois de aberto, o cronômetro dá 60 minutos; ao final aparece um código para informar ao consultor.",
+    "enem": "Vale a nota do ENEM dos últimos 10 anos (o consultor pergunta o ano da prova).",
+    "segunda_graduacao": "Segunda graduação passa por análise (2 a 5 dias úteis) e pode ter duração reduzida."
   },
   "documentacao": {
     "inscricao": [
@@ -2899,6 +2895,48 @@
     "ritmo": "A matrícula costuma fechar entre 1 e 3 dias depois do primeiro contato (mediana ~2 dias): retomar no dia seguinte é normal.",
     "campanha": "Em novembro/dezembro há campanha de Black Friday; alunos perguntam se a promoção ainda vale. O consultor não pode inventar desconto: informa a condição vigente do catálogo.",
     "pendencias_comuns": "Cerca de 6% tiveram erro na inscrição e precisaram de ajuda (suporte).",
-    "jeito_de_falar": "Respostas curtas e diretas no WhatsApp: \"Entendi\", \"Gostei\", \"Podemos\", \"Como fazemos?\", \"Eu trabalho em dia de semana\"."
+    "jeito_de_falar": "Respostas curtas e diretas no WhatsApp: \"Entendi\", \"Gostei\", \"Podemos\", \"Como fazemos?\", \"Eu trabalho em dia de semana\".",
+    "fluxo_real": "Nas conversas ganhas o caminho é: apresentar o curso (card com grade) → tirar dúvidas, muitas vezes por áudio, conferindo \"conseguiu entender? posso prosseguir?\" → formulário (8 campos) + foto do RG/CNH → link da prova → \"Então, ficou assim:\" com curso, duração, turma, mensalidade, taxa, bolsa e vencimentos → autorização → taxa por Pix/cartão → RGM.",
+    "duvidas_frequentes": [
+      "Até qual semestre vale esse valor?",
+      "Tem multa se eu precisar cancelar/trancar?",
+      "Qual a carga horária no on-line e no presencial?",
+      "É só semipresencial ou tem 100% presencial?",
+      "Como funcionam as aulas?",
+      "Quando começam as aulas e quando tenho acesso?",
+      "O acesso é por aplicativo ou navegador?",
+      "Não tinha a promoção da mensalidade pela metade?",
+      "Precisa de reconhecimento no conselho da profissão (ex.: CREA)?"
+    ]
+  },
+  "informacoes_corretas_e_erradas": {
+    "fonte": "Conversas ganhas reais lidas no CRM em 03/12/2026 (sem dados pessoais) + Decreto 12.456/2025.",
+    "corretas": [
+      "Mensalidade apresentada já é com bolsa (ex.: \"de R$ 189 por R$ 123\").",
+      "Bolsa vale até o fim do curso, com reajuste anual a partir da 2ª rematrícula (em geral 8% a 12%).",
+      "Taxa de matrícula: R$ 20 na graduação e R$ 49 na pós; paga na hora por Pix, cartão de crédito ou débito.",
+      "Não há multa de cancelamento: cancela pelo Portal do Aluno, inclusive antes da 1ª mensalidade.",
+      "Matrícula agora entra na turma de fevereiro; acesso à plataforma em até 48 horas.",
+      "1ª mensalidade vence em 25/02; as demais têm desconto pagando até o dia 10.",
+      "Vestibular on-line: 25 questões de múltipla escolha, aprova com cerca de 5 a 6 acertos, pode consultar, leva 10 a 15 minutos; link expira em 30 min.",
+      "ENEM dos últimos 10 anos pode ser usado no lugar do vestibular.",
+      "EAD: cada disciplina dura um mês (6 unidades, atividades até 4 pontos) e a prova é no mês seguinte (até 6 pontos); aulas gravadas.",
+      "Semipresencial: polo de apoio para atendimento e provas; encontros práticos conforme o calendário (em vários cursos, a partir do 3º semestre).",
+      "Licenciaturas e cursos da saúde são semipresenciais, nunca 100% EAD.",
+      "Para a matrícula: formulário + foto do RG ou CNH (pode ser o documento digital).",
+      "Ingresso fora do início do semestre não gera cobrança retroativa."
+    ],
+    "erradas": [
+      "Dizer que a mensalidade nunca muda ou que não tem reajuste.",
+      "Oferecer desconto, \"metade da mensalidade\" ou condição fora do catálogo.",
+      "Falar em taxa de inscrição de R$ 49,90/R$ 79,90 (valor antigo do simulador).",
+      "Dizer que tem multa para cancelar ou trancar.",
+      "Oferecer Pedagogia, Letras, Educação Física ou cursos da saúde 100% EAD.",
+      "Afirmar reconhecimento em conselho profissional (CREA, CRF etc.) sem confirmar.",
+      "Pedir dados de cartão ou senha pelo chat.",
+      "Prometer aprovação no vestibular.",
+      "Insistir repetidamente depois que o aluno pediu para deixar para depois.",
+      "Ofertar Enfermagem, Psicologia ou Direito (somente presenciais)."
+    ]
   }
 }

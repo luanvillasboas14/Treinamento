@@ -1,5 +1,5 @@
 {
-  "versao": "PERFIS-V25-1.4",
+  "versao": "PERFIS-V25-1.5",
   "aviso": "Perfis fictícios usados apenas pela IA do candidato. Nunca são enviados ao navegador do consultor. A chave é o id do cenário da Avaliação 03.",
   "arquetipos": {
     "objetivo": "Vai direto ao ponto, frases curtas, quer resposta concreta. Se a resposta enrolar, pergunta de novo de forma seca.",
@@ -61,7 +61,12 @@
         "picota as mensagens quando empolga"
       ],
       "manda_midia": true,
-      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar."
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "duvidas_reais": [
+        "Até qual semestre vale esse valor?",
+        "Tem multa se eu precisar cancelar/trancar?"
+      ],
+      "comportamento_real": "Responde \"estou no trabalho, consigo responder às 19h\" e volta no horário combinado."
     },
     "2": {
       "arquetipo": "objetivo",
@@ -96,7 +101,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Tem multa se eu precisar cancelar/trancar?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Diz \"prefiro fazer a prova amanhã\" e só faz hoje se o consultor explicar que é rápido."
     },
     "3": {
       "arquetipo": "interessado",
@@ -132,7 +142,12 @@
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
       "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
-      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale.",
+      "duvidas_reais": [
+        "Qual a carga horária no on-line e no presencial?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Pede desculpa pela demora (\"estava no ônibus\")."
     },
     "4": {
       "arquetipo": "apressado",
@@ -168,7 +183,12 @@
       ],
       "manda_midia": true,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "É só semipresencial ou tem 100% presencial?",
+        "Tem multa se eu precisar cancelar/trancar?"
+      ],
+      "comportamento_real": "Manda foto do comprovante e pergunta \"foi certinho?\"."
     },
     "5": {
       "arquetipo": "objetivo",
@@ -204,7 +224,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Como funcionam as aulas?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Agradece no fim com carinho (\"Deus abençoe\", \"muito obrigada pela ajuda\")."
     },
     "6": {
       "arquetipo": "pouco_comunicativo",
@@ -244,7 +269,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Quando começam as aulas e quando tenho acesso?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Quando entende, responde só \"Show\", \"Ok tudo bem\" ou \"Pode sim\"."
     },
     "7": {
       "arquetipo": "interessado",
@@ -280,7 +310,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "O acesso é por aplicativo ou navegador?",
+        "Tem multa se eu precisar cancelar/trancar?"
+      ],
+      "comportamento_real": "Responde \"estou no trabalho, consigo responder às 19h\" e volta no horário combinado."
     },
     "8": {
       "arquetipo": "objetivo",
@@ -349,7 +384,12 @@
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
       "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
-      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale.",
+      "duvidas_reais": [
+        "Precisa de reconhecimento no conselho da profissão (ex.: CREA)?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Pede desculpa pela demora (\"estava no ônibus\")."
     },
     "10": {
       "arquetipo": "indeciso",
@@ -388,7 +428,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Até qual semestre vale esse valor?",
+        "Tem multa se eu precisar cancelar/trancar?"
+      ],
+      "comportamento_real": "Manda foto do comprovante e pergunta \"foi certinho?\"."
     },
     "11": {
       "arquetipo": "desconfiado",
@@ -423,7 +468,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Tem multa se eu precisar cancelar/trancar?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Agradece no fim com carinho (\"Deus abençoe\", \"muito obrigada pela ajuda\")."
     },
     "12": {
       "arquetipo": "objetivo",
@@ -457,7 +507,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Qual a carga horária no on-line e no presencial?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Quando entende, responde só \"Show\", \"Ok tudo bem\" ou \"Pode sim\"."
     },
     "13": {
       "arquetipo": "pouco_comunicativo",
@@ -495,7 +550,12 @@
         "às vezes manda só '?'"
       ],
       "manda_midia": true,
-      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram."
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram.",
+      "duvidas_reais": [
+        "É só semipresencial ou tem 100% presencial?",
+        "Tem multa se eu precisar cancelar/trancar?"
+      ],
+      "comportamento_real": "Responde \"estou no trabalho, consigo responder às 19h\" e volta no horário combinado."
     },
     "14": {
       "arquetipo": "indeciso",
@@ -530,7 +590,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram.",
-      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale.",
+      "duvidas_reais": [
+        "Como funcionam as aulas?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Diz \"prefiro fazer a prova amanhã\" e só faz hoje se o consultor explicar que é rápido."
     },
     "15": {
       "arquetipo": "desconfiado",
@@ -564,7 +629,12 @@
         "às vezes manda só '?' quando fica sem resposta"
       ],
       "manda_midia": false,
-      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram."
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram.",
+      "duvidas_reais": [
+        "Quando começam as aulas e quando tenho acesso?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Pede desculpa pela demora (\"estava no ônibus\")."
     },
     "16": {
       "arquetipo": "objetivo",
@@ -630,7 +700,12 @@
         "erros de digitação leves"
       ],
       "manda_midia": true,
-      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram."
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram.",
+      "duvidas_reais": [
+        "Não tinha a promoção da mensalidade pela metade?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Agradece no fim com carinho (\"Deus abençoe\", \"muito obrigada pela ajuda\")."
     },
     "18": {
       "arquetipo": "desconfiado",
@@ -663,7 +738,12 @@
         "às vezes manda só '?' quando fica sem resposta"
       ],
       "manda_midia": false,
-      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram."
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram.",
+      "duvidas_reais": [
+        "Precisa de reconhecimento no conselho da profissão (ex.: CREA)?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Quando entende, responde só \"Show\", \"Ok tudo bem\" ou \"Pode sim\"."
     },
     "19": {
       "arquetipo": "interessado",
@@ -697,7 +777,12 @@
         "picota as mensagens quando empolga"
       ],
       "manda_midia": true,
-      "origem_do_contato": "Começou a inscrição no site e parou no meio; quer terminar com ajuda."
+      "origem_do_contato": "Começou a inscrição no site e parou no meio; quer terminar com ajuda.",
+      "duvidas_reais": [
+        "Até qual semestre vale esse valor?",
+        "Tem multa se eu precisar cancelar/trancar?"
+      ],
+      "comportamento_real": "Responde \"estou no trabalho, consigo responder às 19h\" e volta no horário combinado."
     },
     "20": {
       "arquetipo": "desconfiado",
@@ -732,7 +817,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Começou a inscrição no site e parou no meio; quer terminar com ajuda.",
-      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale.",
+      "duvidas_reais": [
+        "Tem multa se eu precisar cancelar/trancar?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Diz \"prefiro fazer a prova amanhã\" e só faz hoje se o consultor explicar que é rápido."
     },
     "21": {
       "arquetipo": "resistente_preco",
@@ -771,7 +861,12 @@
         "compara com outra faculdade"
       ],
       "manda_midia": false,
-      "origem_do_contato": "Indicação de um amigo que estuda na Cruzeiro do Sul."
+      "origem_do_contato": "Indicação de um amigo que estuda na Cruzeiro do Sul.",
+      "duvidas_reais": [
+        "Qual a carga horária no on-line e no presencial?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Pede desculpa pela demora (\"estava no ônibus\")."
     },
     "22": {
       "arquetipo": "objetivo",
@@ -837,7 +932,12 @@
         "erros de digitação leves"
       ],
       "manda_midia": true,
-      "origem_do_contato": "Indicação de um amigo que estuda na Cruzeiro do Sul."
+      "origem_do_contato": "Indicação de um amigo que estuda na Cruzeiro do Sul.",
+      "duvidas_reais": [
+        "Como funcionam as aulas?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Agradece no fim com carinho (\"Deus abençoe\", \"muito obrigada pela ajuda\")."
     },
     "24": {
       "arquetipo": "desconfiado",
@@ -871,7 +971,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Quando começam as aulas e quando tenho acesso?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Quando entende, responde só \"Show\", \"Ok tudo bem\" ou \"Pode sim\"."
     },
     "25": {
       "arquetipo": "objetivo",
@@ -906,7 +1011,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "O acesso é por aplicativo ou navegador?",
+        "Tem multa se eu precisar cancelar/trancar?"
+      ],
+      "comportamento_real": "Responde \"estou no trabalho, consigo responder às 19h\" e volta no horário combinado."
     },
     "26": {
       "arquetipo": "resistente_preco",
@@ -943,7 +1053,12 @@
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
       "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
-      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale.",
+      "duvidas_reais": [
+        "Não tinha a promoção da mensalidade pela metade?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Diz \"prefiro fazer a prova amanhã\" e só faz hoje se o consultor explicar que é rápido."
     },
     "27": {
       "arquetipo": "objetivo",
@@ -976,7 +1091,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Precisa de reconhecimento no conselho da profissão (ex.: CREA)?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Pede desculpa pela demora (\"estava no ônibus\")."
     },
     "28": {
       "arquetipo": "indeciso",
@@ -1011,7 +1131,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Até qual semestre vale esse valor?",
+        "Tem multa se eu precisar cancelar/trancar?"
+      ],
+      "comportamento_real": "Manda foto do comprovante e pergunta \"foi certinho?\"."
     },
     "29": {
       "arquetipo": "desconfiado",
@@ -1045,7 +1170,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Tem multa se eu precisar cancelar/trancar?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Agradece no fim com carinho (\"Deus abençoe\", \"muito obrigada pela ajuda\")."
     },
     "30": {
       "arquetipo": "desconfiado",
@@ -1080,7 +1210,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Qual a carga horária no on-line e no presencial?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Quando entende, responde só \"Show\", \"Ok tudo bem\" ou \"Pode sim\"."
     },
     "31": {
       "arquetipo": "apressado",
@@ -1206,7 +1341,12 @@
       "manda_midia": true,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
       "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
-      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale.",
+      "duvidas_reais": [
+        "O acesso é por aplicativo ou navegador?",
+        "Tem multa se eu precisar cancelar/trancar?"
+      ],
+      "comportamento_real": "Manda foto do comprovante e pergunta \"foi certinho?\"."
     },
     "35": {
       "arquetipo": "indeciso",
@@ -1240,7 +1380,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Não tinha a promoção da mensalidade pela metade?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Agradece no fim com carinho (\"Deus abençoe\", \"muito obrigada pela ajuda\")."
     },
     "36": {
       "arquetipo": "indeciso",
@@ -1275,7 +1420,12 @@
       ],
       "manda_midia": true,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Precisa de reconhecimento no conselho da profissão (ex.: CREA)?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Quando entende, responde só \"Show\", \"Ok tudo bem\" ou \"Pode sim\"."
     },
     "37": {
       "arquetipo": "objetivo",
@@ -1307,7 +1457,12 @@
       ],
       "manda_midia": false,
       "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
-      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "duvidas_reais": [
+        "Até qual semestre vale esse valor?",
+        "Tem multa se eu precisar cancelar/trancar?"
+      ],
+      "comportamento_real": "Responde \"estou no trabalho, consigo responder às 19h\" e volta no horário combinado."
     },
     "38": {
       "arquetipo": "apressado",
@@ -1431,7 +1586,12 @@
         "picota as mensagens quando empolga"
       ],
       "manda_midia": false,
-      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram."
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram.",
+      "duvidas_reais": [
+        "Como funcionam as aulas?",
+        "Como funcionam as aulas?"
+      ],
+      "comportamento_real": "Agradece no fim com carinho (\"Deus abençoe\", \"muito obrigada pela ajuda\")."
     },
     "42": {
       "arquetipo": "apressado",
@@ -1466,7 +1626,12 @@
       ],
       "manda_midia": true,
       "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram.",
-      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale.",
+      "duvidas_reais": [
+        "Quando começam as aulas e quando tenho acesso?",
+        "Não tinha a promoção da mensalidade pela metade?"
+      ],
+      "comportamento_real": "Quando entende, responde só \"Show\", \"Ok tudo bem\" ou \"Pode sim\"."
     }
   },
   "tempos_resposta": {
@@ -1485,5 +1650,6 @@
   },
   "aviso_v25": "'esquece_de_avisar': o aluno faz a ação (formulário, prova, redação, pagamento) mas só avisa quando o consultor retomar. 'sumico': depois de N respostas o aluno some; só volta com follow-up personalizado. Sem nenhum follow-up dentro de 'prazo_minutos' (tempo simulado), a oportunidade é perdida.",
   "aviso_v253": "'estilo_escrita': jeito de escrever (picotar, abreviar, '?' sozinho). 'manda_midia': às vezes manda áudio, foto de documento, comprovante ou figurinha.",
-  "aviso_v255": "'origem_do_contato', 'polo_conhecido' e 'campanha_vista' seguem as proporções reais das matrículas ganhas (dados agregados, sem pessoas reais)."
+  "aviso_v255": "'origem_do_contato', 'polo_conhecido' e 'campanha_vista' seguem as proporções reais das matrículas ganhas (dados agregados, sem pessoas reais).",
+  "aviso_v256": "'duvidas_reais' e 'comportamento_real' vêm de conversas ganhas reais, reescritas sem dados pessoais."
 }

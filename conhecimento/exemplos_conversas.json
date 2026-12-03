@@ -1,5 +1,5 @@
 {
-  "versao": "EX-V25-1.1",
+  "versao": "EX-V25-1.2",
   "origem": "ficticio_aguardando_conversas_reais",
   "aviso": "Exemplos ESCRITOS PARA O TREINAMENTO, sem dados reais. Substitua por trechos anonimizados de atendimentos reais (ganhos e perdidos) quando forem fornecidos: remova nomes, telefones, e-mails, CPF, RG, endereços, RGM e protocolos. Campos: situacao, perfil (arquétipo de perfis_candidatos.json), resultado (ganho/perdido), trechos [{papel: aluno|consultor, texto}], boa_pratica, ma_pratica, ficticio.",
   "exemplos": [
@@ -372,6 +372,186 @@
       ],
       "boa_pratica": "Follow-up no dia seguinte retomando exatamente o combinado.",
       "ma_pratica": ""
+    },
+    {
+      "id": "g01",
+      "ficticio": true,
+      "baseado_em": "padrão de conversas ganhas reais (reescrito, sem dados pessoais)",
+      "situacao": "conferir entendimento e cancelamento sem multa",
+      "perfil": "interessado",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "consultor",
+          "texto": "[áudio explicando o curso semipresencial]"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Conseguiu entender direitinho? Posso prosseguir com as informações?"
+        },
+        {
+          "papel": "aluno",
+          "texto": "consegui entender simm"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Um diferencial da Cruzeiro do Sul é que não temos multa de cancelamento: se precisar parar, é só pedir pelo Portal do Aluno."
+        },
+        {
+          "papel": "aluno",
+          "texto": "ai que bom eu ia perguntar sobre isso mesmo"
+        },
+        {
+          "papel": "aluno",
+          "texto": "pode cancelar antes da primeira parcela?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Pode sim!"
+        }
+      ],
+      "boa_pratica": "Conferiu o entendimento antes de avançar e antecipou a dúvida de cancelamento.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "g02",
+      "ficticio": true,
+      "baseado_em": "padrão de conversas ganhas reais (reescrito, sem dados pessoais)",
+      "situacao": "até quando vale o valor",
+      "perfil": "resistente_preco",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "esse valor é até qual semestre?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "A bolsa que te passei vale até o fim do curso. Existe só o reajuste anual, a partir da 2ª rematrícula, normalmente entre 8% e 12%."
+        },
+        {
+          "papel": "aluno",
+          "texto": "Show"
+        }
+      ],
+      "boa_pratica": "Foi transparente: bolsa até o fim, com reajuste anual.",
+      "ma_pratica": "Dizer que o valor nunca vai mudar."
+    },
+    {
+      "id": "g03",
+      "ficticio": true,
+      "baseado_em": "padrão de conversas ganhas reais (reescrito, sem dados pessoais)",
+      "situacao": "prova rápida e aluno querendo deixar para amanhã",
+      "perfil": "indeciso",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "consultor",
+          "texto": "Você fez o ENEM nos últimos 10 anos?"
+        },
+        {
+          "papel": "aluno",
+          "texto": "fiz em 2015"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Sem problema! Te mando o vestibular on-line: 25 questões de múltipla escolha, dá para consultar e a maioria termina em 10 a 15 minutos."
+        },
+        {
+          "papel": "aluno",
+          "texto": "prefiro fazer amanhã"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Tranquilo! Só te aviso que é bem rápido; se conseguir hoje, já deixo tudo encaminhado. Como fica melhor para você?"
+        },
+        {
+          "papel": "aluno",
+          "texto": "tá, vou fazer agora"
+        }
+      ],
+      "boa_pratica": "Checou o ENEM, explicou a prova com dados concretos e respeitou a escolha do aluno.",
+      "ma_pratica": "Insistir várias vezes depois de um \"não\"."
+    },
+    {
+      "id": "g04",
+      "ficticio": true,
+      "baseado_em": "padrão de conversas ganhas reais (reescrito, sem dados pessoais)",
+      "situacao": "resumo final e autorização",
+      "perfil": "objetivo",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "consultor",
+          "texto": "Então, ficou assim:\n- Curso: Gestão de Recursos Humanos, 4 semestres, EAD\n- Turma de fevereiro\n- Mensalidade: R$ 139\n- Taxa de matrícula: R$ 20\n- Bolsa até o fim do curso, com reajuste a partir da 2ª rematrícula\n- 1ª mensalidade até 25/02; as demais com desconto até o dia 10\nVocê autoriza a conclusão da matrícula e o envio dos dados de acesso?"
+        },
+        {
+          "papel": "aluno",
+          "texto": "Sim"
+        },
+        {
+          "papel": "consultor",
+          "texto": "A taxa de R$ 20 pode ser por Pix, cartão de crédito ou débito. Qual fica melhor?"
+        },
+        {
+          "papel": "aluno",
+          "texto": "Pix"
+        }
+      ],
+      "boa_pratica": "Resumo completo antes da autorização e escolha da forma de pagamento.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "g05",
+      "ficticio": true,
+      "baseado_em": "padrão de conversas ganhas reais (reescrito, sem dados pessoais)",
+      "situacao": "aluno no trabalho",
+      "perfil": "apressado",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "Eu estou no trabalho. Consigo responder às 19h"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Certo! Seguimos nesse horário então."
+        },
+        {
+          "papel": "aluno",
+          "texto": "Podemos continuar"
+        },
+        {
+          "papel": "aluno",
+          "texto": "desculpa a demora, tava no ônibus"
+        }
+      ],
+      "boa_pratica": "Respeitou o horário do aluno e retomou no combinado.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "g06",
+      "ficticio": true,
+      "baseado_em": "padrão de conversas ganhas reais (reescrito, sem dados pessoais)",
+      "situacao": "dúvida técnica que o consultor não sabe",
+      "perfil": "desconfiado",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "esse curso tem reconhecimento no CREA?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Ótima pergunta. Não quero te passar nada errado: vou confirmar com a coordenação e te retorno ainda hoje. O curso é reconhecido pelo MEC, e o registro no conselho depende das regras do CREA."
+        },
+        {
+          "papel": "aluno",
+          "texto": "Entendi"
+        }
+      ],
+      "boa_pratica": "Não inventou: separou o que sabe (MEC) do que precisa confirmar (conselho).",
+      "ma_pratica": "Afirmar que \"dá CREA sim\" sem confirmar."
     }
   ]
 }
