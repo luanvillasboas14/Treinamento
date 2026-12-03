@@ -120,7 +120,7 @@ _str_list = {'type': 'array', 'items': {'type': 'string'}}
 CANDIDATE_SCHEMA = {
     'type': 'object', 'additionalProperties': False,
     'required': ['mensagens', 'atraso_minutos', 'humor', 'interesse', 'intencao', 'duvidas_esclarecidas', 'objecoes_pendentes', 'compromissos',
-                 'eventos_solicitados', 'perguntas_feitas', 'situacao_temas'],
+                 'eventos_solicitados', 'perguntas_feitas', 'situacao_temas', 'anexos'],
     'properties': {
         'mensagens': _str_list, 'atraso_minutos': {'type': 'integer'}, 'humor': {'type': 'string', 'enum': MOODS},
         'interesse': {'type': 'integer'}, 'intencao': {'type': 'string', 'enum': INTENTS},
@@ -131,7 +131,11 @@ CANDIDATE_SCHEMA = {
                              'properties': {'tema': {'type': 'string', 'enum': TOPICS}, 'texto': {'type': 'string'}}}},
         'situacao_temas': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['tema', 'situacao'],
                            'properties': {'tema': {'type': 'string', 'enum': TOPICS}, 'situacao': {'type': 'string', 'enum': ['respondida', 'parcial', 'nao_respondida']}}}},
+        # V25.3: mídia de WhatsApp. Áudio: "conteudo" é a transcrição; foto/documento: descrição do que aparece; figurinha: o que ela expressa.
+        'anexos': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['tipo', 'conteudo'],
+                   'properties': {'tipo': {'type': 'string', 'enum': ['audio', 'foto', 'documento', 'figurinha']}, 'conteudo': {'type': 'string'}}}},
     }}
+MEDIA_LABEL = {'audio': 'áudio', 'foto': 'foto', 'documento': 'documento', 'figurinha': 'figurinha'}
 EVAL_SCHEMA = {
     'type': 'object', 'additionalProperties': False,
     'required': ['criterios', 'pontos_positivos', 'pontos_negativos', 'resumo', 'conversao_possivel', 'mensagens_a_melhorar', 'mensagens_exemplares'],
@@ -454,9 +458,10 @@ class AIService:
         rows = []
         for m in (items or [])[-limit:]:
             by = m.get('by'); kind = m.get('kind')
-            who = {'client': 'VOCÊ (aluno)', 'consultant': 'CONSULTOR'}.get(by)
+            who = {'client': 'VOCÊ (aluno)', 'consultant': 'CONSULTOR', 'bot': 'ROBÔ (assistente automático, antes do consultor)'}.get(by)
             if not who: continue
             if by == 'consultant' and kind == 'resource': who = 'CONSULTOR (enviou)'
+            if by == 'consultant' and kind == 'hsm': who = 'CONSULTOR (mensagem padrão do WhatsApp)'
             rows.append('[%s] %s: %s' % (safe_text(m.get('time'), 20), who, safe_text(m.get('text'), 1500)))
         return '\n'.join(rows)[-budget:]
 
@@ -518,6 +523,20 @@ class AIService:
         elif sum_cfg and not s['ativo'] and not s['concluido'] and commercial and mem['respostas'] + 1 >= int(sum_cfg.get('apos_respostas', 2)) and not op.get('closed'):
             mode['vanish_start'] = True
             extra.append('Depois desta resposta você vai sumir por um tempo (correria, esqueceu, ficou sem tempo). Responda normalmente agora, sem avisar que vai sumir.')
+        # V25.3: jeito real de escrever e mídia
+        estilo = persona.get('estilo_escrita') or []
+        if estilo: extra.append('Seu jeito de escrever no WhatsApp: ' + '; '.join(estilo) + '.')
+        tr = body.get('transcript') or []
+        sent_media = sum(1 for m in tr if m.get('by') == 'client' and m.get('kind') == 'media')
+        if persona.get('manda_midia') and sent_media < 2 and mem['respostas'] >= 1:
+            extra.append('Se combinar com o momento, você pode mandar UM anexo nesta resposta (no máximo): áudio quando a explicação for longa ou você estiver com pressa (em "conteudo" escreva a transcrição do que falou), '
+                         'foto de documento só se o consultor pedir documentos, comprovante (documento) só depois de pagar, ou uma figurinha como reação. Na maioria das respostas, não mande anexo.')
+        else:
+            extra.append('Não mande anexos agora, a não ser que o consultor peça um documento ou você tenha acabado de pagar (comprovante). Figurinha só como reação rara.')
+        if any(m.get('by') == 'bot' for m in tr):
+            extra.append('Antes do consultor você conversou com um ROBÔ automático e já respondeu às perguntas dele (veja o histórico). Se o consultor perguntar de novo algo que você já respondeu ao robô, estranhe com naturalidade ("já falei isso pro robô", "de novo?").')
+        if any(m.get('kind') == 'hsm' for m in tr[-2:] if m.get('by') == 'consultant'):
+            extra.append('A última mensagem do consultor é uma mensagem padrão de reabertura do WhatsApp (modelo). Responda a ela como responderia a qualquer contato de retomada.')
         return extra, mode
 
     def _candidate_messages(self, body, mem, persona, extra, correction=None):
@@ -526,7 +545,7 @@ class AIService:
             'nome': safe_text(sc.get('name'), 80), 'curso_de_interesse_inicial': safe_text(sc.get('course'), 80), 'nivel': body.get('level'),
             'primeira_mensagem': safe_text(sc.get('opening'), 400), 'preocupacao_principal': safe_text(sc.get('objection'), 400),
             'informacao_pessoal_relevante': safe_text(sc.get('hidden'), 400),
-            'perfil': {k: v for k, v in persona.items() if k not in ('sumico', 'esquece_de_avisar')},
+            'perfil': {k: v for k, v in persona.items() if k not in ('sumico', 'esquece_de_avisar', 'manda_midia')},
         }
         state = {
             'relogio': safe_text(body.get('clock'), 30),
@@ -583,6 +602,15 @@ class AIService:
                         out.append((i, 'repetiu uma pergunta que já fez'))
             if sc.get('objection') and similar(m, sc['objection']) >= 0.45 and mem['objecao_retomadas'] >= 2:
                 out.append((i, 'insistiu na mesma objeção pela terceira vez'))
+        base = len(reply['mensagens'])
+        for j, a in enumerate(reply.get('anexos') or []):
+            n = norm(a['conteudo'])
+            if LEAK_RE.search(a['conteudo']) or INTERNAL_RE.search(n): out.append((base + j, 'anexo com termo interno ou quebra de personagem'))
+            if a['tipo'] == 'documento' and re.search(r'comprovante|pagamento|pago|pix|boleto', n) and not (op.get('billed') or op.get('paid') or self._scenario_allows(sc, ('pagu', 'comprovante'))):
+                out.append((base + j, 'mandou comprovante de pagamento que não existe'))
+            if a['tipo'] == 'audio':
+                for name, rx, ok, words in CLAIMS:
+                    if not ok(op) and not self._scenario_allows(sc, words) and rx.search(n): out.append((base + j, 'áudio afirmou %s que não aconteceu' % name)); break
         return out
 
     def _validate_candidate(self, raw, body):
@@ -606,7 +634,19 @@ class AIService:
                 'interesse': interest, 'intencao': raw.get('intencao') if raw.get('intencao') in INTENTS else 'continuar',
                 'duvidas_esclarecidas': lst('duvidas_esclarecidas'), 'objecoes_pendentes': lst('objecoes_pendentes'),
                 'compromissos': lst('compromissos'), 'eventos_solicitados': events, 'eventos_recusados': rejected,
-                'perguntas_feitas': asked, 'situacao_temas': status}
+                'perguntas_feitas': asked, 'situacao_temas': status,
+                'anexos': [{'tipo': a.get('tipo'), 'conteudo': clip(str(a.get('conteudo', '')).strip(), 500)} for a in (raw.get('anexos') or [])
+                           if isinstance(a, dict) and a.get('tipo') in MEDIA_LABEL and str(a.get('conteudo', '')).strip()][:1]}
+
+    def _fragment(self, reply, persona):
+        """Quem 'picota' mensagens no WhatsApp manda frases soltas em sequência (sem mudar o conteúdo)."""
+        if not any('picota' in norm(x) for x in (persona.get('estilo_escrita') or [])): return
+        out = []
+        for m in reply['mensagens']:
+            parts = [p.strip() for p in re.split(r'(?<=[.!?])\s+', m) if p.strip()]
+            if len(m) > 90 and 1 < len(parts) <= 4 and self.rng.random() < 0.7: out.extend(parts)
+            else: out.append(m)
+        reply['mensagens'] = out[:5]
 
     def _apply_reply_to_memory(self, mem, reply, body, mode, persona):
         sc = body.get('scenario') or {}
@@ -627,7 +667,7 @@ class AIService:
             else:
                 mem['perguntas'].append({'tema': t, 'texto': texto, 'status': 'pendente', 'vezes': 1, 'esclarecimentos': 0})
             if t in ('preco', 'taxa'): mem['preco_perguntado'] = True
-        if reply['mensagens']: mem['respostas'] += 1
+        if reply['mensagens'] or reply.get('anexos'): mem['respostas'] += 1
         uniq = lambda a, b: list(dict.fromkeys((a or []) + (b or [])))[-20:]
         mem['duvidas_esclarecidas'] = uniq(mem['duvidas_esclarecidas'], reply['duvidas_esclarecidas'])
         mem['objecoes_pendentes'] = reply['objecoes_pendentes'][:12]
@@ -653,7 +693,7 @@ class AIService:
         # sumiço / follow-up
         s = mem['sumico']; clock = body.get('clockMinute')
         if mode['vanish_check']:
-            if reply['mensagens']: s.update(ativo=False, concluido=True)
+            if reply['mensagens'] or reply.get('anexos'): s.update(ativo=False, concluido=True)
             else: s['tentativas'] += 1
         elif mode['vanish_start'] and reply['mensagens']:
             cfg = persona.get('sumico') or {}
@@ -769,12 +809,15 @@ class AIService:
                               'sem termos internos (CRM, fila, lead…), sem afirmar nada que não aconteceu, sem sair do personagem.' % '; '.join(sorted(set(guard))))
             bad = self._violations(reply, body, mem, mode)
             if bad:
-                drop = {i for i, _ in bad}
+                nmsg = len(reply['mensagens']); drop = {i for i, _ in bad}
+                if any(i >= nmsg for i in drop): reply['anexos'] = []
                 reply['mensagens'] = [m for i, m in enumerate(reply['mensagens']) if i not in drop]
-                if not reply['mensagens'] and not mode['vanish_check']: reply['mensagens'] = ['Desculpa, não entendi direito. Pode me explicar de novo?']
-                if any('afirmou' in why or 'vazamento' in why for _, why in bad): reply['eventos_solicitados'] = []
+                if not reply['mensagens'] and not reply['anexos'] and not mode['vanish_check']: reply['mensagens'] = ['Desculpa, não entendi direito. Pode me explicar de novo?']
+                if any('afirmou' in why or 'vazamento' in why or 'comprovante' in why for _, why in bad): reply['eventos_solicitados'] = []
             self._apply_reply_to_memory(mem, reply, body, mode, persona)
-            reply['atraso_minutos'] = self._pick_delay(reply, persona, mode)
+            self._fragment(reply, persona)
+            if reply['anexos'] and not reply['mensagens'] and mode.get('vanish_check'): reply['anexos'] = []
+            reply['atraso_minutos'] = self._pick_delay(dict(reply, mensagens=reply['mensagens'] or [a['conteudo'] for a in reply['anexos']]), persona, mode)
             reply['guardrails'] = sorted(set(guard))
             reply['sumico'] = {'ativo': mem['sumico']['ativo'], 'desde': mem['sumico']['desde'], 'prazo': mem['sumico']['prazo']}
             reply['acoes_nao_avisadas'] = list(mem['acoes_nao_avisadas'])
@@ -808,7 +851,8 @@ class AIService:
                  'estado_operacional_final': {k: v for k, v in (body.get('operational') or {}).items() if isinstance(v, (bool, int, str))}}
         tr, cons = [], []
         for m in (body.get('transcript') or [])[-140:]:
-            who = {'client': 'CANDIDATO', 'consultant': 'CONSULTOR', 'event': 'SISTEMA'}.get(m.get('by'))
+            who = {'client': 'CANDIDATO', 'consultant': 'CONSULTOR', 'event': 'SISTEMA', 'bot': 'ROBÔ (automação antes do consultor)'}.get(m.get('by'))
+            if m.get('kind') == 'hsm' and m.get('by') == 'consultant': who = 'CONSULTOR · MODELO APROVADO WHATSAPP (janela de 24h fechada)'
             if not who: continue
             if m.get('kind') == 'resource': who = 'CONSULTOR · RECURSO'
             if m.get('by') == 'consultant' and m.get('kind') != 'resource': cons.append(str(m.get('text', '')))
@@ -888,7 +932,9 @@ def mock_candidate(body, mem=None, extra=None):
     last = next((m for m in reversed(tr) if m.get('by') == 'consultant'), {}) or {}
     txt = norm(last.get('text')); hint = norm(' '.join(extra))
     out = {'mensagens': [], 'atraso_minutos': 10, 'humor': 'neutro', 'interesse': 6, 'intencao': 'continuar', 'duvidas_esclarecidas': [],
-           'objecoes_pendentes': [], 'compromissos': [], 'eventos_solicitados': [], 'perguntas_feitas': [], 'situacao_temas': []}
+           'objecoes_pendentes': [], 'compromissos': [], 'eventos_solicitados': [], 'perguntas_feitas': [], 'situacao_temas': [], 'anexos': []}
+    if 'pode mandar um anexo' in hint and 'audio' in norm(last.get('text')):
+        out['anexos'].append({'tipo': 'audio', 'conteudo': 'oi, tô no ônibus agora, mas queria saber se dá pra começar este mês mesmo'})
     def say(*m):
         for x in m:
             if norm(x) not in said: out['mensagens'].append(x); said.add(norm(x))

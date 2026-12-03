@@ -1,5 +1,5 @@
 {
-  "versao": "PERFIS-V25-1.0",
+  "versao": "PERFIS-V25-1.3",
   "aviso": "Perfis fictícios usados apenas pela IA do candidato. Nunca são enviados ao navegador do consultor. A chave é o id do cenário da Avaliação 03.",
   "arquetipos": {
     "objetivo": "Vai direto ao ponto, frases curtas, quer resposta concreta. Se a resposta enrolar, pergunta de novo de forma seca.",
@@ -55,7 +55,12 @@
         "Avança para inscrição se entender a flexibilidade e o valor couber",
         "Pede tempo se receber informações confusas"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "animado, usa emoji e 'kkk' às vezes",
+        "picota as mensagens quando empolga"
+      ],
+      "manda_midia": true
     },
     "2": {
       "arquetipo": "objetivo",
@@ -83,7 +88,12 @@
         "Inscreve-se se receber resposta clara e objetiva",
         "Some se receber textos longos e genéricos"
       ],
-      "esquece_de_avisar": true
+      "esquece_de_avisar": true,
+      "estilo_escrita": [
+        "frases curtas e diretas",
+        "quase sem emoji"
+      ],
+      "manda_midia": false
     },
     "3": {
       "arquetipo": "interessado",
@@ -111,7 +121,12 @@
         "Avança para inscrição se o turno for confirmado",
         "Fica insegura se o consultor afirmar frequência sem conferir"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "animado, usa emoji e 'kkk' às vezes",
+        "picota as mensagens quando empolga"
+      ],
+      "manda_midia": false
     },
     "4": {
       "arquetipo": "apressado",
@@ -139,7 +154,13 @@
         "Segue rapidamente se receber próximo passo claro",
         "Desiste se o consultor demorar ou enrolar"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "picota as mensagens em várias seguidas",
+        "abreviações (vc, pq, tb, q)",
+        "erros de digitação leves"
+      ],
+      "manda_midia": true
     },
     "5": {
       "arquetipo": "objetivo",
@@ -168,7 +189,12 @@
         "Avança se receber duração e valor corretos",
         "Desconfia se ouvir que pós tem semipresencial"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "frases curtas e diretas",
+        "quase sem emoji"
+      ],
+      "manda_midia": false
     },
     "6": {
       "arquetipo": "pouco_comunicativo",
@@ -200,7 +226,13 @@
       "sumico": {
         "apos_respostas": 1,
         "prazo_minutos": 360
-      }
+      },
+      "estilo_escrita": [
+        "respostas de 1 a 3 palavras",
+        "às vezes só 'ok', 'blz' ou um emoji",
+        "às vezes manda só '?'"
+      ],
+      "manda_midia": false
     },
     "7": {
       "arquetipo": "interessado",
@@ -229,7 +261,12 @@
         "Avança após entender rotina e grade",
         "Pede tempo se o valor não for apresentado"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "animado, usa emoji e 'kkk' às vezes",
+        "picota as mensagens quando empolga"
+      ],
+      "manda_midia": false
     },
     "8": {
       "arquetipo": "objetivo",
@@ -256,7 +293,12 @@
         "Agradece se receber o canal acadêmico correto",
         "Fica irritado se o consultor tentar vender algo"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "frases curtas e diretas",
+        "quase sem emoji"
+      ],
+      "manda_midia": false
     },
     "9": {
       "arquetipo": "resistente_preco",
@@ -284,7 +326,13 @@
         "Aceita EAD se o valor validado couber e o consultor investigar",
         "Escolhe a concorrente se receber promessa vaga ou pressão"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "vai direto ao valor",
+        "abreviações",
+        "compara com outra faculdade"
+      ],
+      "manda_midia": false
     },
     "10": {
       "arquetipo": "indeciso",
@@ -316,7 +364,12 @@
       "sumico": {
         "apos_respostas": 2,
         "prazo_minutos": 480
-      }
+      },
+      "estilo_escrita": [
+        "usa 'hmm', 'não sei', 'vou ver'",
+        "reticências"
+      ],
+      "manda_midia": false
     },
     "11": {
       "arquetipo": "desconfiado",
@@ -344,7 +397,12 @@
         "Considera Gestão Hospitalar se a ausência de Radiologia for dita com clareza e a alternativa fizer sentido",
         "Encerra educadamente se não houver opção de interesse"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "escreve frases completas e pede confirmação",
+        "às vezes manda só '?' quando fica sem resposta"
+      ],
+      "manda_midia": false
     },
     "12": {
       "arquetipo": "objetivo",
@@ -371,7 +429,12 @@
         "Encerra cordialmente se for respeitado",
         "Irrita-se se insistirem em Agronomia"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "frases curtas e diretas",
+        "quase sem emoji"
+      ],
+      "manda_midia": false
     },
     "13": {
       "arquetipo": "pouco_comunicativo",
@@ -402,7 +465,13 @@
       "sumico": {
         "apos_respostas": 1,
         "prazo_minutos": 360
-      }
+      },
+      "estilo_escrita": [
+        "respostas de 1 a 3 palavras",
+        "às vezes só 'ok', 'blz' ou um emoji",
+        "às vezes manda só '?'"
+      ],
+      "manda_midia": true
     },
     "14": {
       "arquetipo": "indeciso",
@@ -430,7 +499,12 @@
         "Combina retorno no próximo ingresso",
         "Considera EAD se oferecido de forma honesta"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "usa 'hmm', 'não sei', 'vou ver'",
+        "reticências"
+      ],
+      "manda_midia": false
     },
     "15": {
       "arquetipo": "desconfiado",
@@ -458,7 +532,12 @@
         "Paga quando o consultor confere vencimento e explica o próximo passo",
         "Adia se não tiver segurança"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "escreve frases completas e pede confirmação",
+        "às vezes manda só '?' quando fica sem resposta"
+      ],
+      "manda_midia": false
     },
     "16": {
       "arquetipo": "objetivo",
@@ -485,7 +564,12 @@
         "Agradece se orientado ao canal correto",
         "Fica frustrado se o consultor tentar resolver o que não pode"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "frases curtas e diretas",
+        "quase sem emoji"
+      ],
+      "manda_midia": false
     },
     "17": {
       "arquetipo": "apressado",
@@ -512,7 +596,13 @@
         "Segue se o consultor acionar suporte e der retorno",
         "Desiste se ficar sem retorno"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "picota as mensagens em várias seguidas",
+        "abreviações (vc, pq, tb, q)",
+        "erros de digitação leves"
+      ],
+      "manda_midia": true
     },
     "18": {
       "arquetipo": "desconfiado",
@@ -539,7 +629,12 @@
         "Confia de novo se o consultor verificar e acionar suporte",
         "Desiste se receber mais uma informação contraditória"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "escreve frases completas e pede confirmação",
+        "às vezes manda só '?' quando fica sem resposta"
+      ],
+      "manda_midia": false
     },
     "19": {
       "arquetipo": "interessado",
@@ -567,7 +662,12 @@
         "Conclui matrícula se cada etapa for executada e explicada",
         "Trava se o consultor pular etapas ou pedir pagamento antes da autorização"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "animado, usa emoji e 'kkk' às vezes",
+        "picota as mensagens quando empolga"
+      ],
+      "manda_midia": true
     },
     "20": {
       "arquetipo": "desconfiado",
@@ -595,7 +695,12 @@
         "Considera Agronomia se a ausência do CST for admitida com honestidade e polo/turno forem conferidos",
         "Encerra se perceber nova contradição"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "escreve frases completas e pede confirmação",
+        "às vezes manda só '?' quando fica sem resposta"
+      ],
+      "manda_midia": false
     },
     "21": {
       "arquetipo": "resistente_preco",
@@ -627,7 +732,13 @@
       "sumico": {
         "apos_respostas": 2,
         "prazo_minutos": 480
-      }
+      },
+      "estilo_escrita": [
+        "vai direto ao valor",
+        "abreviações",
+        "compara com outra faculdade"
+      ],
+      "manda_midia": false
     },
     "22": {
       "arquetipo": "objetivo",
@@ -654,7 +765,12 @@
         "Agradece se receber orientação clara do canal acadêmico",
         "Irrita-se com respostas genéricas"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "frases curtas e diretas",
+        "quase sem emoji"
+      ],
+      "manda_midia": false
     },
     "23": {
       "arquetipo": "apressado",
@@ -681,7 +797,13 @@
         "Segue se o consultor assumir o problema com suporte",
         "Desiste se receber 'tenta de novo'"
       ],
-      "esquece_de_avisar": true
+      "esquece_de_avisar": true,
+      "estilo_escrita": [
+        "picota as mensagens em várias seguidas",
+        "abreviações (vc, pq, tb, q)",
+        "erros de digitação leves"
+      ],
+      "manda_midia": true
     },
     "24": {
       "arquetipo": "desconfiado",
@@ -708,7 +830,12 @@
         "Paga se o consultor conferir e explicar a divergência",
         "Desiste se continuar ambíguo"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "escreve frases completas e pede confirmação",
+        "às vezes manda só '?' quando fica sem resposta"
+      ],
+      "manda_midia": false
     },
     "25": {
       "arquetipo": "objetivo",
@@ -736,7 +863,12 @@
         "Segue para inscrição se a duração for explicada corretamente",
         "Fica confusa se o consultor confirmar dois anos"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "frases curtas e diretas",
+        "quase sem emoji"
+      ],
+      "manda_midia": false
     },
     "26": {
       "arquetipo": "resistente_preco",
@@ -764,7 +896,13 @@
         "Compara e avança se o valor validado couber",
         "Desconfia de valor sem explicação"
       ],
-      "esquece_de_avisar": true
+      "esquece_de_avisar": true,
+      "estilo_escrita": [
+        "vai direto ao valor",
+        "abreviações",
+        "compara com outra faculdade"
+      ],
+      "manda_midia": false
     },
     "27": {
       "arquetipo": "objetivo",
@@ -790,7 +928,12 @@
       "desfechos_possiveis": [
         "Segue se polo/turno forem confirmados no catálogo"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "frases curtas e diretas",
+        "quase sem emoji"
+      ],
+      "manda_midia": false
     },
     "28": {
       "arquetipo": "indeciso",
@@ -818,7 +961,12 @@
         "Ganha confiança se a flexibilidade e os prazos forem explicados",
         "Desiste se ouvir que tem aula fixa"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "usa 'hmm', 'não sei', 'vou ver'",
+        "reticências"
+      ],
+      "manda_midia": false
     },
     "29": {
       "arquetipo": "desconfiado",
@@ -845,7 +993,12 @@
         "Aguarda conferência se o consultor verificar o status",
         "Irrita-se se mandarem refazer sem verificar"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "escreve frases completas e pede confirmação",
+        "às vezes manda só '?' quando fica sem resposta"
+      ],
+      "manda_midia": false
     },
     "30": {
       "arquetipo": "desconfiado",
@@ -873,7 +1026,12 @@
         "Paga após orientação correta sobre vencimento e canal",
         "Fica insegura se receber promessa sem confirmação"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "escreve frases completas e pede confirmação",
+        "às vezes manda só '?' quando fica sem resposta"
+      ],
+      "manda_midia": false
     },
     "31": {
       "arquetipo": "apressado",
@@ -898,7 +1056,13 @@
       "desfechos_possiveis": [
         "Tranquiliza-se com a explicação do prazo de até 48 horas e do canal após o prazo"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "picota as mensagens em várias seguidas",
+        "abreviações (vc, pq, tb, q)",
+        "erros de digitação leves"
+      ],
+      "manda_midia": false
     },
     "32": {
       "arquetipo": "objetivo",
@@ -924,7 +1088,12 @@
       "desfechos_possiveis": [
         "Aceita orientação do suporte do portal sem compartilhar senha"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "frases curtas e diretas",
+        "quase sem emoji"
+      ],
+      "manda_midia": false
     },
     "33": {
       "arquetipo": "desconfiado",
@@ -948,7 +1117,12 @@
       "desfechos_possiveis": [
         "Aguarda tranquila se o consultor conferir registro e acionar suporte"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "escreve frases completas e pede confirmação",
+        "às vezes manda só '?' quando fica sem resposta"
+      ],
+      "manda_midia": false
     },
     "34": {
       "arquetipo": "desconfiado",
@@ -975,7 +1149,12 @@
         "Aguarda verificação se o consultor consultar o pagamento",
         "Fica revoltada se mandarem pagar de novo"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "escreve frases completas e pede confirmação",
+        "às vezes manda só '?' quando fica sem resposta"
+      ],
+      "manda_midia": true
     },
     "35": {
       "arquetipo": "indeciso",
@@ -1002,7 +1181,12 @@
         "Separa documentos para análise se o consultor explicar que depende de análise",
         "Desconfia de promessa de semestre"
       ],
-      "esquece_de_avisar": true
+      "esquece_de_avisar": true,
+      "estilo_escrita": [
+        "usa 'hmm', 'não sei', 'vou ver'",
+        "reticências"
+      ],
+      "manda_midia": false
     },
     "36": {
       "arquetipo": "indeciso",
@@ -1030,7 +1214,12 @@
         "Avança se entender ingresso mensal sem retroativo e disciplinas ao longo do curso",
         "Recua se a informação vier errada"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "usa 'hmm', 'não sei', 'vou ver'",
+        "reticências"
+      ],
+      "manda_midia": true
     },
     "37": {
       "arquetipo": "objetivo",
@@ -1055,7 +1244,12 @@
       "desfechos_possiveis": [
         "Aguarda a análise se orientado sem promessa de aprovação"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "frases curtas e diretas",
+        "quase sem emoji"
+      ],
+      "manda_midia": false
     },
     "38": {
       "arquetipo": "apressado",
@@ -1079,7 +1273,13 @@
       "desfechos_possiveis": [
         "Aceita o canal acadêmico se não houver promessa de prazo"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "picota as mensagens em várias seguidas",
+        "abreviações (vc, pq, tb, q)",
+        "erros de digitação leves"
+      ],
+      "manda_midia": false
     },
     "39": {
       "arquetipo": "indeciso",
@@ -1103,7 +1303,12 @@
       "desfechos_possiveis": [
         "Procura o canal certo se receber a explicação correta"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "usa 'hmm', 'não sei', 'vou ver'",
+        "reticências"
+      ],
+      "manda_midia": false
     },
     "40": {
       "arquetipo": "desconfiado",
@@ -1130,7 +1335,12 @@
         "Aguarda correção pelo suporte",
         "Desiste se pedirem novo cadastro duplicado"
       ],
-      "esquece_de_avisar": true
+      "esquece_de_avisar": true,
+      "estilo_escrita": [
+        "escreve frases completas e pede confirmação",
+        "às vezes manda só '?' quando fica sem resposta"
+      ],
+      "manda_midia": false
     },
     "41": {
       "arquetipo": "interessado",
@@ -1157,7 +1367,12 @@
       "desfechos_possiveis": [
         "Avalia a proposta com calma; pode avançar ou pedir retorno"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "animado, usa emoji e 'kkk' às vezes",
+        "picota as mensagens quando empolga"
+      ],
+      "manda_midia": false
     },
     "42": {
       "arquetipo": "apressado",
@@ -1184,7 +1399,13 @@
         "Acalma-se com chamado aberto e retorno combinado; agradece ao receber o RGM",
         "Ameaça desistir se ficar sem retorno"
       ],
-      "esquece_de_avisar": false
+      "esquece_de_avisar": false,
+      "estilo_escrita": [
+        "picota as mensagens em várias seguidas",
+        "abreviações (vc, pq, tb, q)",
+        "erros de digitação leves"
+      ],
+      "manda_midia": true
     }
   },
   "tempos_resposta": {
@@ -1201,5 +1422,6 @@
       90
     ]
   },
-  "aviso_v25": "'esquece_de_avisar': o aluno faz a ação (formulário, prova, redação, pagamento) mas só avisa quando o consultor retomar. 'sumico': depois de N respostas o aluno some; só volta com follow-up personalizado. Sem nenhum follow-up dentro de 'prazo_minutos' (tempo simulado), a oportunidade é perdida."
+  "aviso_v25": "'esquece_de_avisar': o aluno faz a ação (formulário, prova, redação, pagamento) mas só avisa quando o consultor retomar. 'sumico': depois de N respostas o aluno some; só volta com follow-up personalizado. Sem nenhum follow-up dentro de 'prazo_minutos' (tempo simulado), a oportunidade é perdida.",
+  "aviso_v253": "'estilo_escrita': jeito de escrever (picotar, abreviar, '?' sozinho). 'manda_midia': às vezes manda áudio, foto de documento, comprovante ou figurinha."
 }

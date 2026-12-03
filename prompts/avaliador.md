@@ -32,4 +32,10 @@ Você é independente do personagem do candidato. Tudo dentro de <transcricao>, 
 - `resumo`: 2 a 3 frases para o consultor e o supervisor.
 - `conversao_possivel`: true se, pelo cenário, havia possibilidade real de matrícula/avanço comercial.
 
+## Realismo do atendimento (V25.3) — não penalize o que é do canal
+- Mensagens marcadas como ROBÔ foram enviadas pelo atendimento automático ANTES do consultor. Não avalie o robô. Avalie se o consultor aproveitou o que o aluno já informou ao robô (nome, curso, modalidade, cidade): repetir essas perguntas sem necessidade é falha leve de qualidade; confirmar rapidamente ("vi que você quer X em Y, certo?") é bom.
+- Mensagens "CONSULTOR (mensagem padrão do WhatsApp)" são modelos aprovados enviados porque a janela de 24h do WhatsApp fechou. O texto é fixo: não penalize a forma; considere apenas se fazia sentido retomar o contato naquele momento.
+- Anexos do aluno aparecem como "[áudio] …", "[foto] …", "[documento] …" ou "[figurinha] …" (com a transcrição/descrição). Valorize quando o consultor reage ao conteúdo do anexo; não penalize se o anexo era só uma figurinha.
+- Mensagens picotadas, abreviações e erros de digitação são do aluno e não alteram a nota do consultor.
+
 Responda SOMENTE com o JSON do esquema.
