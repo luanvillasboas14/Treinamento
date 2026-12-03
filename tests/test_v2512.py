@@ -8,7 +8,7 @@ HTML = (Path(__file__).resolve().parents[1] / '03_simulacoes_completas.html').re
 
 class PortalMatricula(unittest.TestCase):
     def test_aba_e_atalho(self):
-        self.assertIn("['Conversa','Portal','Tarefas','Notas','Timeline','Chamadas','Keeps']", HTML)
+        self.assertIn("['Conversa','Inscrição','Portal','Tarefas','Notas','Timeline','Chamadas','Keeps']", HTML)
         self.assertIn("tab==='Portal'?portalPanel(s,l)", HTML)
         self.assertIn('Abrir o Portal de Matrícula', HTML)
 
