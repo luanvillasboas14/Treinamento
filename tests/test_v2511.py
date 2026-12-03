@@ -15,9 +15,10 @@ class TestBwipoAlignment(unittest.TestCase):
         self.html = (ROOT / '03_simulacoes_completas.html').read_text(encoding='utf-8')
 
     def test_fees(self):
-        # graduação R$ 20 (cobrada nas 20 conversas ganhas lidas); pós R$ 99 (modelo "Aceite - Pós" do Bwipo)
-        self.assertEqual(self.kb['condicoes_comerciais']['taxa_inscricao'], {'graduacao': 20, 'pos': 99})
-        self.assertIn('"Pós-graduação"?99:20', self.html)
+        # decisão da operação: graduação R$ 49; pós R$ 99 (modelo "Aceite - Pós" do Bwipo)
+        self.assertEqual(self.kb['condicoes_comerciais']['taxa_inscricao'], {'graduacao': 49, 'pos': 99})
+        self.assertIn('"Pós-graduação"?99:49', self.html)
+        self.assertNotIn('R$ 20', (ROOT / 'conhecimento/exemplos_conversas.json').read_text(encoding='utf-8'))
         self.assertIn('mec-semipresencial', self.html)
         self.assertEqual(len(self.kb['padroes_reais']['conversas_ganhas_dez2026']), 10)
 

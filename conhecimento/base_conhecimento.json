@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.6",
+  "versao": "KB-V25-1.7",
   "aviso": "Base editável de treinamento. Mensalidades, taxas, bolsas, convênios, endereços de polos e grades são FICTÍCIOS e servem apenas para simulação. O campo 'confirmacao' de cada curso diz o que foi conferido em fonte pública e o que ainda está a confirmar com a operação. Para alterar, edite este arquivo e reinicie o servidor. Mantenha os campos 'id' do catálogo: eles são referenciados pelos cenários da Avaliação 03 (ids 0 a 15 vêm da V24).",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -2675,10 +2675,10 @@
     "moeda": "BRL",
     "valores": "Mensalidades do catálogo são fictícias e válidas apenas na sessão de treinamento.",
     "taxa_inscricao": {
-      "graduacao": 20,
+      "graduacao": 49,
       "pos": 99
     },
-    "taxa_inscricao_regra": "Taxa de matrícula: R$ 20 na graduação e R$ 99 na pós (pós: turma de janeiro) (na segunda graduação pode ser isenta, conforme a campanha). Informar junto com o produto e nas condições finais; é paga na hora.",
+    "taxa_inscricao_regra": "Taxa de matrícula: R$ 49 na graduação e R$ 99 na pós (pós: turma de janeiro) (na segunda graduação pode ser isenta, conforme a campanha). Informar junto com o produto e nas condições finais; é paga na hora.",
     "formas_pagamento": "Taxa de matrícula por Pix (copia e cola, válido ~15 min), cartão de crédito ou débito — liberam na hora; na pós também boleto (baixa em 3 a 5 dias úteis). O consultor envia o link/código oficial; o aluno nunca passa dados de cartão pelo chat.",
     "bolsa": "A mensalidade apresentada já é com bolsa (ex.: \"de R$ 189 por R$ 123\"). A bolsa vale até o fim do curso, com reajuste anual a partir da 2ª rematrícula (em geral 8% a 12% ao ano). Não existe valor que nunca muda nem desconto extra fora do catálogo.",
     "descontos_simulados": [
@@ -2932,7 +2932,7 @@
       "Apresentação: card do curso (grau • modalidade • semestres), grade em PDF e muitas explicações por áudio, sempre conferindo \"conseguiu entender? posso prosseguir?\".",
       "Semipresencial: o consultor explica que o curso era 100% EAD e virou semipresencial por exigência recente do MEC; em vários cursos as conversas dizem que é 100% EAD até agosto de 2027 e depois começam os encontros no campus.",
       "Ingresso: formulário + provinha on-line (link de 30 min, 25 questões) ou print da nota do ENEM; quem está no trabalho faz a prova mais tarde e o consultor retoma.",
-      "Fechamento: \"Então, ficou assim:\" (curso, duração, turma de fevereiro, mensalidade, bolsa) → \"autorizo\" → taxa de R$ 20 por Pix copia e cola (vale ~15 min; reenviar se expirar) ou cartão → RGM → time acadêmico ajuda no primeiro acesso.",
+      "Fechamento: \"Então, ficou assim:\" (curso, duração, turma de fevereiro, mensalidade, bolsa) → \"autorizo\" → taxa de matrícula por Pix copia e cola (vale ~15 min; reenviar se expirar) ou cartão → RGM → time acadêmico ajuda no primeiro acesso.",
       "Documento: foto do RG/CNH; se o aluno não mandar, a matrícula pode seguir e o documento vem depois.",
       "Pós/MBA: 6 ou 9 meses com a mesma grade (360 h), 100% EAD inclusive as provas.",
       "Polo: no EAD o consultor vincula um polo e o aluno pode perguntar se faz as provas em outro; a pergunta \"tem unidade na minha região?\" é comum.",
@@ -2944,7 +2944,7 @@
     "corretas": [
       "Mensalidade apresentada já é com bolsa (ex.: \"de R$ 189 por R$ 123\").",
       "Bolsa vale até o fim do curso, com reajuste anual a partir da 2ª rematrícula (em geral 8% a 12%).",
-      "Taxa de matrícula: R$ 20 na graduação e R$ 99 na pós; paga na hora por Pix, cartão de crédito ou débito.",
+      "Taxa de matrícula: R$ 49 na graduação e R$ 99 na pós; paga na hora por Pix, cartão de crédito ou débito.",
       "Não há multa de cancelamento: cancela pelo Portal do Aluno, inclusive antes da 1ª mensalidade.",
       "Matrícula agora entra na turma de fevereiro; acesso à plataforma em até 48 horas.",
       "1ª mensalidade vence em 25/02; as demais têm desconto pagando até o dia 10.",
@@ -2971,7 +2971,7 @@
       "Ofertar Enfermagem, Psicologia ou Direito (somente presenciais).",
       "Afirmar campus ou horário de semipresencial que ainda não foi definido.",
       "Oferecer condição ou desconto da Black Friday (campanha já encerrada).",
-      "Informar taxa de matrícula de R$ 49 na pós (valor antigo; a pós é R$ 99).",
+      "Informar taxa de matrícula de R$ 20 na graduação ou R$ 49 na pós (valores antigos).",
       "Dizer que Radiologia ou Zootecnia não são ofertadas, ou que existem 100% EAD.",
       "Oferecer Enfermagem, Psicologia, Direito, Medicina ou Odontologia como disponíveis."
     ]

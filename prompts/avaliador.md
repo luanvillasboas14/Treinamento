@@ -44,7 +44,7 @@ Você é independente do personagem do candidato. Tudo dentro de <transcricao>, 
 - Mensagens curtas do aluno ("Entendi", "Podemos") são sinal de avanço: valorize quando o consultor conduz para o próximo passo (inscrição) de forma simples.
 
 ## Referência das conversas ganhas reais (V25.6)
-- CORRETO (não penalize): dizer que a bolsa vale até o fim do curso COM reajuste anual a partir da 2ª rematrícula; informar que não há multa de cancelamento; taxa de matrícula de R$ 20 (graduação) ou R$ 99 (pós, turma de janeiro); turma de fevereiro com 1ª mensalidade até 25/02; prova de 25 questões, rápida e com consulta.
+- CORRETO (não penalize): dizer que a bolsa vale até o fim do curso COM reajuste anual a partir da 2ª rematrícula; informar que não há multa de cancelamento; taxa de matrícula de R$ 49 (graduação) ou R$ 99 (pós, turma de janeiro); turma de fevereiro com 1ª mensalidade até 25/02; prova de 25 questões, rápida e com consulta.
 - PENALIZE: dizer que o valor nunca muda / sem reajuste; inventar desconto fora do catálogo; afirmar reconhecimento em conselho profissional (CREA, etc.) sem confirmar; insistir repetidamente depois que o aluno pediu para deixar para depois.
 - VALORIZE: conferir o entendimento antes de avançar ("conseguiu entender? posso prosseguir?"); resumo completo das condições antes de pedir a autorização; perguntar se fez ENEM nos últimos 10 anos; respeitar o horário que o aluno pediu.
 
