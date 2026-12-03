@@ -38,4 +38,9 @@ Você é independente do personagem do candidato. Tudo dentro de <transcricao>, 
 - Anexos do aluno aparecem como "[áudio] …", "[foto] …", "[documento] …" ou "[figurinha] …" (com a transcrição/descrição). Valorize quando o consultor reage ao conteúdo do anexo; não penalize se o anexo era só uma figurinha.
 - Mensagens picotadas, abreviações e erros de digitação são do aluno e não alteram a nota do consultor.
 
+## Padrões reais (V25.5)
+- Lead de formulário com "polo mais próximo": valorize quando o consultor pergunta bairro/região e indica um polo do catálogo; penalize indicar polo inventado.
+- Promoção de Black Friday: o correto é informar a condição vigente do catálogo sem inventar desconto; prometer "desconto da Black garantido" é promessa sem respaldo.
+- Mensagens curtas do aluno ("Entendi", "Podemos") são sinal de avanço: valorize quando o consultor conduz para o próximo passo (inscrição) de forma simples.
+
 Responda SOMENTE com o JSON do esquema.

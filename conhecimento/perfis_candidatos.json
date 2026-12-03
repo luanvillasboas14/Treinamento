@@ -1,5 +1,5 @@
 {
-  "versao": "PERFIS-V25-1.3",
+  "versao": "PERFIS-V25-1.4",
   "aviso": "Perfis fictícios usados apenas pela IA do candidato. Nunca são enviados ao navegador do consultor. A chave é o id do cenário da Avaliação 03.",
   "arquetipos": {
     "objetivo": "Vai direto ao ponto, frases curtas, quer resposta concreta. Se a resposta enrolar, pergunta de novo de forma seca.",
@@ -60,7 +60,8 @@
         "animado, usa emoji e 'kkk' às vezes",
         "picota as mensagens quando empolga"
       ],
-      "manda_midia": true
+      "manda_midia": true,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar."
     },
     "2": {
       "arquetipo": "objetivo",
@@ -93,7 +94,9 @@
         "frases curtas e diretas",
         "quase sem emoji"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "3": {
       "arquetipo": "interessado",
@@ -126,7 +129,10 @@
         "animado, usa emoji e 'kkk' às vezes",
         "picota as mensagens quando empolga"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
     },
     "4": {
       "arquetipo": "apressado",
@@ -160,7 +166,9 @@
         "abreviações (vc, pq, tb, q)",
         "erros de digitação leves"
       ],
-      "manda_midia": true
+      "manda_midia": true,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "5": {
       "arquetipo": "objetivo",
@@ -194,7 +202,9 @@
         "frases curtas e diretas",
         "quase sem emoji"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "6": {
       "arquetipo": "pouco_comunicativo",
@@ -232,7 +242,9 @@
         "às vezes só 'ok', 'blz' ou um emoji",
         "às vezes manda só '?'"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "7": {
       "arquetipo": "interessado",
@@ -266,7 +278,9 @@
         "animado, usa emoji e 'kkk' às vezes",
         "picota as mensagens quando empolga"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "8": {
       "arquetipo": "objetivo",
@@ -332,7 +346,10 @@
         "abreviações",
         "compara com outra faculdade"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
     },
     "10": {
       "arquetipo": "indeciso",
@@ -369,7 +386,9 @@
         "usa 'hmm', 'não sei', 'vou ver'",
         "reticências"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "11": {
       "arquetipo": "desconfiado",
@@ -402,7 +421,9 @@
         "escreve frases completas e pede confirmação",
         "às vezes manda só '?' quando fica sem resposta"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "12": {
       "arquetipo": "objetivo",
@@ -434,7 +455,9 @@
         "frases curtas e diretas",
         "quase sem emoji"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "13": {
       "arquetipo": "pouco_comunicativo",
@@ -471,7 +494,8 @@
         "às vezes só 'ok', 'blz' ou um emoji",
         "às vezes manda só '?'"
       ],
-      "manda_midia": true
+      "manda_midia": true,
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram."
     },
     "14": {
       "arquetipo": "indeciso",
@@ -504,7 +528,9 @@
         "usa 'hmm', 'não sei', 'vou ver'",
         "reticências"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram.",
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
     },
     "15": {
       "arquetipo": "desconfiado",
@@ -537,7 +563,8 @@
         "escreve frases completas e pede confirmação",
         "às vezes manda só '?' quando fica sem resposta"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram."
     },
     "16": {
       "arquetipo": "objetivo",
@@ -602,7 +629,8 @@
         "abreviações (vc, pq, tb, q)",
         "erros de digitação leves"
       ],
-      "manda_midia": true
+      "manda_midia": true,
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram."
     },
     "18": {
       "arquetipo": "desconfiado",
@@ -634,7 +662,8 @@
         "escreve frases completas e pede confirmação",
         "às vezes manda só '?' quando fica sem resposta"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram."
     },
     "19": {
       "arquetipo": "interessado",
@@ -667,7 +696,8 @@
         "animado, usa emoji e 'kkk' às vezes",
         "picota as mensagens quando empolga"
       ],
-      "manda_midia": true
+      "manda_midia": true,
+      "origem_do_contato": "Começou a inscrição no site e parou no meio; quer terminar com ajuda."
     },
     "20": {
       "arquetipo": "desconfiado",
@@ -700,7 +730,9 @@
         "escreve frases completas e pede confirmação",
         "às vezes manda só '?' quando fica sem resposta"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Começou a inscrição no site e parou no meio; quer terminar com ajuda.",
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
     },
     "21": {
       "arquetipo": "resistente_preco",
@@ -738,7 +770,8 @@
         "abreviações",
         "compara com outra faculdade"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Indicação de um amigo que estuda na Cruzeiro do Sul."
     },
     "22": {
       "arquetipo": "objetivo",
@@ -803,7 +836,8 @@
         "abreviações (vc, pq, tb, q)",
         "erros de digitação leves"
       ],
-      "manda_midia": true
+      "manda_midia": true,
+      "origem_do_contato": "Indicação de um amigo que estuda na Cruzeiro do Sul."
     },
     "24": {
       "arquetipo": "desconfiado",
@@ -835,7 +869,9 @@
         "escreve frases completas e pede confirmação",
         "às vezes manda só '?' quando fica sem resposta"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "25": {
       "arquetipo": "objetivo",
@@ -868,7 +904,9 @@
         "frases curtas e diretas",
         "quase sem emoji"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "26": {
       "arquetipo": "resistente_preco",
@@ -902,7 +940,10 @@
         "abreviações",
         "compara com outra faculdade"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
     },
     "27": {
       "arquetipo": "objetivo",
@@ -933,7 +974,9 @@
         "frases curtas e diretas",
         "quase sem emoji"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "28": {
       "arquetipo": "indeciso",
@@ -966,7 +1009,9 @@
         "usa 'hmm', 'não sei', 'vou ver'",
         "reticências"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "29": {
       "arquetipo": "desconfiado",
@@ -998,7 +1043,9 @@
         "escreve frases completas e pede confirmação",
         "às vezes manda só '?' quando fica sem resposta"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "30": {
       "arquetipo": "desconfiado",
@@ -1031,7 +1078,9 @@
         "escreve frases completas e pede confirmação",
         "às vezes manda só '?' quando fica sem resposta"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "31": {
       "arquetipo": "apressado",
@@ -1154,7 +1203,10 @@
         "escreve frases completas e pede confirmação",
         "às vezes manda só '?' quando fica sem resposta"
       ],
-      "manda_midia": true
+      "manda_midia": true,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo.",
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
     },
     "35": {
       "arquetipo": "indeciso",
@@ -1186,7 +1238,9 @@
         "usa 'hmm', 'não sei', 'vou ver'",
         "reticências"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "36": {
       "arquetipo": "indeciso",
@@ -1219,7 +1273,9 @@
         "usa 'hmm', 'não sei', 'vou ver'",
         "reticências"
       ],
-      "manda_midia": true
+      "manda_midia": true,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "37": {
       "arquetipo": "objetivo",
@@ -1249,7 +1305,9 @@
         "frases curtas e diretas",
         "quase sem emoji"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Formulário do anúncio no Google: preencheu nome e curso e esperou o consultor chamar.",
+      "polo_conhecido": "Marcou \"polo mais próximo\" no formulário: sabe o bairro onde mora, mas não o nome do polo."
     },
     "38": {
       "arquetipo": "apressado",
@@ -1372,7 +1430,8 @@
         "animado, usa emoji e 'kkk' às vezes",
         "picota as mensagens quando empolga"
       ],
-      "manda_midia": false
+      "manda_midia": false,
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram."
     },
     "42": {
       "arquetipo": "apressado",
@@ -1405,7 +1464,9 @@
         "abreviações (vc, pq, tb, q)",
         "erros de digitação leves"
       ],
-      "manda_midia": true
+      "manda_midia": true,
+      "origem_do_contato": "Chamou no WhatsApp depois de ver um anúncio no Instagram.",
+      "campanha_vista": "Viu a campanha de Black Friday e quer saber se a promoção ainda vale."
     }
   },
   "tempos_resposta": {
@@ -1423,5 +1484,6 @@
     ]
   },
   "aviso_v25": "'esquece_de_avisar': o aluno faz a ação (formulário, prova, redação, pagamento) mas só avisa quando o consultor retomar. 'sumico': depois de N respostas o aluno some; só volta com follow-up personalizado. Sem nenhum follow-up dentro de 'prazo_minutos' (tempo simulado), a oportunidade é perdida.",
-  "aviso_v253": "'estilo_escrita': jeito de escrever (picotar, abreviar, '?' sozinho). 'manda_midia': às vezes manda áudio, foto de documento, comprovante ou figurinha."
+  "aviso_v253": "'estilo_escrita': jeito de escrever (picotar, abreviar, '?' sozinho). 'manda_midia': às vezes manda áudio, foto de documento, comprovante ou figurinha.",
+  "aviso_v255": "'origem_do_contato', 'polo_conhecido' e 'campanha_vista' seguem as proporções reais das matrículas ganhas (dados agregados, sem pessoas reais)."
 }

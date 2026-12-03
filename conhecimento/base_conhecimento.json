@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.1",
+  "versao": "KB-V25-1.2",
   "aviso": "Base editável de treinamento. Mensalidades, taxas, bolsas, convênios, endereços de polos e grades são FICTÍCIOS e servem apenas para simulação. O campo 'confirmacao' de cada curso diz o que foi conferido em fonte pública e o que ainda está a confirmar com a operação. Para alterar, edite este arquivo e reinicie o servidor. Mantenha os campos 'id' do catálogo: eles são referenciados pelos cenários da Avaliação 03 (ids 0 a 15 vêm da V24).",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -147,6 +147,49 @@
       "turnos": [
         "Noite"
       ]
+    },
+    {
+      "nome": "Sapopemba",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1500",
+      "turnos": [
+        "Noite",
+        "Sábado"
+      ]
+    },
+    {
+      "nome": "Ibirapuera",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1600",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Santana 2",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1700",
+      "turnos": [
+        "Noite",
+        "Sábado"
+      ]
+    },
+    {
+      "nome": "Vila Ema",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1800",
+      "turnos": [
+        "Noite"
+      ]
+    },
+    {
+      "nome": "Freguesia do Ó",
+      "cidade": "São Paulo",
+      "endereco": "Endereço fictício para treinamento — Rua Exemplo, 1900",
+      "turnos": [
+        "Noite",
+        "Sábado"
+      ]
     }
   ],
   "catalogo": [
@@ -159,9 +202,9 @@
       "polo": "Vila Mariana",
       "turno": "Noite",
       "duracao": "8 semestres",
-      "mensalidade": 169,
+      "mensalidade": 349,
       "disponivel": true,
-      "confirmacao": "semipresencial (licenciatura não pode ser 100% EAD — Decreto 12.456/2025); polo e valor fictícios",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -243,9 +286,9 @@
       "polo": "Barra Funda",
       "turno": "Flexível",
       "duracao": "8 semestres",
-      "mensalidade": 186,
+      "mensalidade": 129,
       "disponivel": true,
-      "confirmacao": "a confirmar",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -506,9 +549,9 @@
       "polo": "Morumbi",
       "turno": "Flexível",
       "duracao": "4 semestres",
-      "mensalidade": 237,
+      "mensalidade": 129,
       "disponivel": true,
-      "confirmacao": "a confirmar",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -557,9 +600,9 @@
       "polo": "Santana",
       "turno": "Flexível",
       "duracao": "5 semestres",
-      "mensalidade": 254,
+      "mensalidade": 189,
       "disponivel": true,
-      "confirmacao": "a confirmar",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -678,9 +721,9 @@
       "polo": "Taboão Centro",
       "turno": "Flexível",
       "duracao": "8 semestres",
-      "mensalidade": 288,
+      "mensalidade": 169,
       "disponivel": true,
-      "confirmacao": "a confirmar",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -750,16 +793,16 @@
     },
     {
       "id": 8,
-      "curso": "Gestão de RH",
+      "curso": "Gestão de Recursos Humanos",
       "nivel": "Graduação",
       "grau": "Tecnólogo",
       "modalidade": "EAD",
       "polo": "Vila Prudente 2",
       "turno": "Flexível",
       "duracao": "4 semestres",
-      "mensalidade": 305,
+      "mensalidade": 139,
       "disponivel": true,
-      "confirmacao": "a confirmar",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -1078,9 +1121,9 @@
       "polo": "Santana",
       "turno": "Noite",
       "duracao": "8 semestres",
-      "mensalidade": 199,
+      "mensalidade": 349,
       "disponivel": true,
-      "confirmacao": "semipresencial listado no site oficial; polo e valor fictícios",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -1326,9 +1369,9 @@
       "polo": "Santo Amaro",
       "turno": "Noite",
       "duracao": "8 semestres (a confirmar)",
-      "mensalidade": 289,
+      "mensalidade": 299,
       "disponivel": true,
-      "confirmacao": "semipresencial no site oficial; duração, polo e valor a confirmar",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -1406,9 +1449,9 @@
       "polo": "Pinheiros",
       "turno": "Noite",
       "duracao": "8 semestres (a confirmar)",
-      "mensalidade": 319,
+      "mensalidade": 419,
       "disponivel": true,
-      "confirmacao": "semipresencial no site institucional; duração, polo e valor a confirmar",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -1487,9 +1530,9 @@
       "polo": "Barra Funda",
       "turno": "Noite",
       "duracao": "10 semestres",
-      "mensalidade": 349,
+      "mensalidade": 389,
       "disponivel": true,
-      "confirmacao": "semipresencial e 5 anos no site oficial; polo e valor fictícios",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -1734,9 +1777,9 @@
       "polo": "São Bernardo do Campo",
       "turno": "Noite",
       "duracao": "8 semestres",
-      "mensalidade": 219,
+      "mensalidade": 289,
       "disponivel": true,
-      "confirmacao": "a confirmar (profissão listada como área da saúde pelo CNS; por isso semipresencial)",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -1865,9 +1908,9 @@
       "polo": "Tatuapé",
       "turno": "Flexível",
       "duracao": "8 semestres",
-      "mensalidade": 186,
+      "mensalidade": 129,
       "disponivel": true,
-      "confirmacao": "a confirmar",
+      "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
       "grade": [
         {
           "periodo": "1º semestre",
@@ -2209,6 +2252,413 @@
       "polo": "—",
       "disponivel": false,
       "motivo": "Somente presencial pelo Decreto 12.456/2025; não comercializado por esta operação (EAD/semipresencial)."
+    },
+    {
+      "id": 36,
+      "disponivel": true,
+      "confirmacao": "modalidade conforme o Decreto 12.456/2025 quando aplicável; valor de referência; confirmar",
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "curso": "Fisioterapia",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "Sapopemba",
+      "turno": "Noite",
+      "duracao": "10 semestres (a confirmar)",
+      "mensalidade": 419,
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Anatomia Humana",
+            "Biologia Celular"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Fisiologia Humana",
+            "Bioquímica"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Cinesiologia",
+            "Biomecânica"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Patologia Geral",
+            "Recursos Terapêuticos Manuais"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Eletrotermofototerapia",
+            "Fisioterapia em Ortopedia"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Fisioterapia Neurofuncional",
+            "Fisioterapia Respiratória"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Fisioterapia em Saúde da Mulher",
+            "Fisioterapia Esportiva"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Fisioterapia em Pediatria",
+            "Saúde Coletiva"
+          ]
+        },
+        {
+          "periodo": "9º semestre",
+          "disciplinas": [
+            "Estágio Supervisionado I",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "10º semestre",
+          "disciplinas": [
+            "Estágio Supervisionado II",
+            "TCC II"
+          ]
+        }
+      ],
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Sapopemba, conforme o calendário da oferta."
+    },
+    {
+      "id": 37,
+      "disponivel": true,
+      "confirmacao": "modalidade conforme o Decreto 12.456/2025 quando aplicável; valor de referência; confirmar",
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "curso": "Farmácia",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "Ibirapuera",
+      "turno": "Noite",
+      "duracao": "10 semestres (a confirmar)",
+      "mensalidade": 429,
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Química Geral",
+            "Biologia Celular"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Anatomia Humana",
+            "Química Orgânica"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Bioquímica",
+            "Fisiologia Humana"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Microbiologia",
+            "Farmacobotânica"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Farmacologia I",
+            "Química Farmacêutica"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Farmacologia II",
+            "Farmacotécnica"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Tecnologia Farmacêutica",
+            "Análises Clínicas"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Assistência Farmacêutica",
+            "Toxicologia"
+          ]
+        },
+        {
+          "periodo": "9º semestre",
+          "disciplinas": [
+            "Estágio Supervisionado I",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "10º semestre",
+          "disciplinas": [
+            "Estágio Supervisionado II",
+            "TCC II"
+          ]
+        }
+      ],
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Ibirapuera, conforme o calendário da oferta."
+    },
+    {
+      "id": 38,
+      "disponivel": true,
+      "confirmacao": "modalidade conforme o Decreto 12.456/2025 quando aplicável; valor de referência; confirmar",
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "curso": "Fonoaudiologia",
+      "nivel": "Graduação",
+      "grau": "Bacharelado",
+      "modalidade": "Semipresencial",
+      "polo": "Barra Funda",
+      "turno": "Noite",
+      "duracao": "8 semestres (a confirmar)",
+      "mensalidade": 419,
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Anatomia de Cabeça e Pescoço"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Fisiologia da Audição e da Fala",
+            "Linguística"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Audiologia I",
+            "Desenvolvimento da Linguagem"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Audiologia II",
+            "Voz"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Motricidade Orofacial",
+            "Disfagia"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Linguagem Escrita",
+            "Saúde Coletiva"
+          ]
+        },
+        {
+          "periodo": "7º semestre",
+          "disciplinas": [
+            "Estágio Supervisionado I",
+            "TCC I"
+          ]
+        },
+        {
+          "periodo": "8º semestre",
+          "disciplinas": [
+            "Estágio Supervisionado II",
+            "TCC II"
+          ]
+        }
+      ],
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Barra Funda, conforme o calendário da oferta."
+    },
+    {
+      "id": 39,
+      "disponivel": true,
+      "confirmacao": "modalidade conforme o Decreto 12.456/2025 quando aplicável; valor de referência; confirmar",
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "curso": "Estética e Cosmética",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "Semipresencial",
+      "polo": "Santana 2",
+      "turno": "Noite",
+      "duracao": "6 semestres (a confirmar)",
+      "mensalidade": 349,
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Anatomia e Fisiologia"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Cosmetologia",
+            "Dermatologia Aplicada"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Estética Facial",
+            "Biossegurança"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Estética Corporal",
+            "Terapias Complementares"
+          ]
+        },
+        {
+          "periodo": "5º semestre",
+          "disciplinas": [
+            "Estética Capilar",
+            "Gestão de Negócios em Estética"
+          ]
+        },
+        {
+          "periodo": "6º semestre",
+          "disciplinas": [
+            "Práticas no polo",
+            "Projeto Integrador"
+          ]
+        }
+      ],
+      "atividades_presenciais": "Encontros e práticas presenciais no polo Santana 2, conforme o calendário da oferta."
+    },
+    {
+      "id": 40,
+      "disponivel": true,
+      "confirmacao": "modalidade conforme o Decreto 12.456/2025 quando aplicável; valor de referência; confirmar",
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "curso": "Gestão de Segurança Privada",
+      "nivel": "Graduação",
+      "grau": "Tecnólogo",
+      "modalidade": "EAD",
+      "polo": "Vila Ema",
+      "turno": "Flexível",
+      "duracao": "4 semestres",
+      "mensalidade": 159,
+      "grade": [
+        {
+          "periodo": "1º semestre",
+          "disciplinas": [
+            "Comunicação e Expressão",
+            "Metodologia Científica",
+            "Fundamentos de Segurança Privada"
+          ]
+        },
+        {
+          "periodo": "2º semestre",
+          "disciplinas": [
+            "Ética e Cidadania",
+            "Legislação de Segurança",
+            "Gestão de Riscos"
+          ]
+        },
+        {
+          "periodo": "3º semestre",
+          "disciplinas": [
+            "Segurança Patrimonial",
+            "Inteligência e Contrainteligência"
+          ]
+        },
+        {
+          "periodo": "4º semestre",
+          "disciplinas": [
+            "Gestão de Pessoas em Segurança",
+            "Projeto Integrador"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "disponivel": true,
+      "confirmacao": "modalidade conforme o Decreto 12.456/2025 quando aplicável; valor de referência; confirmar",
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "curso": "Engenharia de Segurança do Trabalho",
+      "nivel": "Pós-graduação",
+      "grau": "Especialização",
+      "modalidade": "EAD",
+      "polo": "Freguesia do Ó",
+      "turno": "Flexível",
+      "duracao": "12 meses (a confirmar)",
+      "mensalidade": 289,
+      "requisito": "Graduação em Engenharia ou Arquitetura concluída",
+      "grade": [
+        {
+          "periodo": "Módulo 1",
+          "disciplinas": [
+            "Introdução à Engenharia de Segurança",
+            "Legislação e Normas (NRs)"
+          ]
+        },
+        {
+          "periodo": "Módulo 2",
+          "disciplinas": [
+            "Higiene do Trabalho",
+            "Ergonomia"
+          ]
+        },
+        {
+          "periodo": "Módulo 3",
+          "disciplinas": [
+            "Prevenção e Combate a Incêndios",
+            "Proteção ao Meio Ambiente"
+          ]
+        },
+        {
+          "periodo": "Módulo 4",
+          "disciplinas": [
+            "Gerência de Riscos",
+            "Projeto Aplicado"
+          ]
+        }
+      ]
     }
   ],
   "cursos_nao_ofertados": [
@@ -2431,5 +2881,24 @@
     "Follow-up e recuperação de leads",
     "Atenção aos detalhes",
     "Condução e fechamento de vendas"
-  ]
+  ],
+  "padroes_reais": {
+    "fonte": "Resumo agregado de 230 matrículas ganhas exportadas do CRM em 03/12/2026. Nenhum dado pessoal foi copiado.",
+    "origem": "Cerca de 55% chegam pelo formulário de anúncio do Google (curso preenchido; muitos marcam \"polo mais próximo\" porque não sabem o nome do polo), 25% pelo WhatsApp e 8% com inscrição já iniciada no site.",
+    "ingresso": "Cerca de 66% fazem o vestibular on-line de múltipla escolha; ~9% usam a nota do ENEM; ~8% são pós/MBA; também aparecem redação, segunda graduação e regresso (ex-aluno voltando).",
+    "cursos_mais_procurados": [
+      "Gestão de Recursos Humanos",
+      "Pedagogia",
+      "Ciências Contábeis",
+      "Biomedicina",
+      "Nutrição",
+      "Administração",
+      "Análise e Desenvolvimento de Sistemas",
+      "Fisioterapia"
+    ],
+    "ritmo": "A matrícula costuma fechar entre 1 e 3 dias depois do primeiro contato (mediana ~2 dias): retomar no dia seguinte é normal.",
+    "campanha": "Em novembro/dezembro há campanha de Black Friday; alunos perguntam se a promoção ainda vale. O consultor não pode inventar desconto: informa a condição vigente do catálogo.",
+    "pendencias_comuns": "Cerca de 6% tiveram erro na inscrição e precisaram de ajuda (suporte).",
+    "jeito_de_falar": "Respostas curtas e diretas no WhatsApp: \"Entendi\", \"Gostei\", \"Podemos\", \"Como fazemos?\", \"Eu trabalho em dia de semana\"."
+  }
 }

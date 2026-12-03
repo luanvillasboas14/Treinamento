@@ -1,31 +1,377 @@
 {
-  "versao": "EXEMPLOS-V25-0.1",
+  "versao": "EX-V25-1.1",
   "origem": "ficticio_aguardando_conversas_reais",
   "aviso": "Exemplos ESCRITOS PARA O TREINAMENTO, sem dados reais. Substitua por trechos anonimizados de atendimentos reais (ganhos e perdidos) quando forem fornecidos: remova nomes, telefones, e-mails, CPF, RG, endereços, RGM e protocolos. Campos: situacao, perfil (arquétipo de perfis_candidatos.json), resultado (ganho/perdido), trechos [{papel: aluno|consultor, texto}], boa_pratica, ma_pratica, ficticio.",
   "exemplos": [
-    {"id": "f01", "ficticio": true, "situacao": "primeiro contato e preço", "perfil": "objetivo", "resultado": "ganho",
-     "trechos": [{"papel": "aluno", "texto": "boa tarde"}, {"papel": "aluno", "texto": "quanto ta adm ead?"}, {"papel": "consultor", "texto": "Boa tarde! Administração EAD fica R$ 186 por mês no catálogo de hoje. Você já tem um polo em mente ou prefere tudo on-line?"}, {"papel": "aluno", "texto": "on-line msm, trabalho o dia todo"}],
-     "boa_pratica": "Informou o valor logo quando perguntado e já investigou a rotina.", "ma_pratica": ""},
-    {"id": "f02", "ficticio": true, "situacao": "objeção de preço com concorrente", "perfil": "resistente_preco", "resultado": "ganho",
-     "trechos": [{"papel": "aluno", "texto": "nossa achei caro, na outra é 149"}, {"papel": "aluno", "texto": "vcs n tem desconto nao?"}, {"papel": "consultor", "texto": "Entendo, comparar faz sentido. Me conta: o que pesa mais pra você, o valor da parcela ou o total do curso? Assim vejo a condição real que consigo validar, sem prometer o que não posso."}, {"papel": "aluno", "texto": "a parcela, ate 200 eu consigo"}],
-     "boa_pratica": "Acolheu a objeção e investigou antes de oferecer condição.", "ma_pratica": ""},
-    {"id": "f03", "ficticio": true, "situacao": "aluno some e volta com follow-up", "perfil": "pouco_comunicativo", "resultado": "ganho",
-     "trechos": [{"papel": "aluno", "texto": "vou ver e te falo"}, {"papel": "consultor", "texto": "Oi! Ontem você comentou que só consegue estudar depois das 19h. Separei a opção EAD de Contábeis, que você faz no seu horário. Quer que eu te mande o formulário pra garantir a vaga deste mês?"}, {"papel": "aluno", "texto": "opa, desculpa sumi"}, {"papel": "aluno", "texto": "pode mandar sim"}],
-     "boa_pratica": "Follow-up personalizado, retomando a situação do aluno e propondo próximo passo.", "ma_pratica": ""},
-    {"id": "f04", "ficticio": true, "situacao": "follow-up genérico ignorado", "perfil": "pouco_comunicativo", "resultado": "perdido",
-     "trechos": [{"papel": "aluno", "texto": "vou pensar"}, {"papel": "consultor", "texto": "E aí, conseguiu ver?"}, {"papel": "consultor", "texto": "Oi??"}, {"papel": "consultor", "texto": "Vai fazer ou não?"}],
-     "boa_pratica": "", "ma_pratica": "Mensagens genéricas e insistentes, sem retomar a dúvida do aluno."},
-    {"id": "f05", "ficticio": true, "situacao": "pergunta repetida por resposta incompleta", "perfil": "indeciso", "resultado": "perdido",
-     "trechos": [{"papel": "aluno", "texto": "e qnt tempo dura?"}, {"papel": "consultor", "texto": "É bem tranquilo, dá pra conciliar!"}, {"papel": "aluno", "texto": "sim mas quantos anos sao?"}],
-     "boa_pratica": "", "ma_pratica": "Não respondeu à pergunta objetiva (duração)."},
-    {"id": "f06", "ficticio": true, "situacao": "aluno avisa que fez a prova", "perfil": "interessado", "resultado": "ganho",
-     "trechos": [{"papel": "aluno", "texto": "fiz a prova agr"}, {"papel": "aluno", "texto": "achei q fui bem kkk"}, {"papel": "aluno", "texto": "quando sai o resultado?"}, {"papel": "consultor", "texto": "Que bom! O resultado sai em até algumas horas. Assim que aparecer eu te aviso aqui e já te passo as condições finais, combinado?"}],
-     "boa_pratica": "Explicou o prazo sem prometer aprovação e combinou o próximo contato.", "ma_pratica": ""},
-    {"id": "f07", "ficticio": true, "situacao": "desconfiança sobre o canal", "perfil": "desconfiado", "resultado": "ganho",
-     "trechos": [{"papel": "aluno", "texto": "isso é golpe? me mandaram msg do nada"}, {"papel": "consultor", "texto": "Super entendo a preocupação. Você pode conferir nossos canais oficiais no site da Cruzeiro do Sul antes de seguir, e eu nunca vou te pedir senha."}, {"papel": "aluno", "texto": "ah ta, vou olhar entao"}],
-     "boa_pratica": "Acolheu e orientou verificação nos canais oficiais.", "ma_pratica": ""},
-    {"id": "f08", "ficticio": true, "situacao": "informação errada derruba confiança", "perfil": "desconfiado", "resultado": "perdido",
-     "trechos": [{"papel": "aluno", "texto": "tem enfermagem ead?"}, {"papel": "consultor", "texto": "Temos sim, 100% online!"}, {"papel": "aluno", "texto": "ue mas vi que enfermagem agr so presencial"}, {"papel": "aluno", "texto": "deixa quieto"}],
-     "boa_pratica": "", "ma_pratica": "Confirmou oferta inexistente/irregular sem conferir."}
+    {
+      "id": "f01",
+      "ficticio": true,
+      "situacao": "primeiro contato e preço",
+      "perfil": "objetivo",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "boa tarde"
+        },
+        {
+          "papel": "aluno",
+          "texto": "quanto ta adm ead?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Boa tarde! Administração EAD fica R$ 186 por mês no catálogo de hoje. Você já tem um polo em mente ou prefere tudo on-line?"
+        },
+        {
+          "papel": "aluno",
+          "texto": "on-line msm, trabalho o dia todo"
+        }
+      ],
+      "boa_pratica": "Informou o valor logo quando perguntado e já investigou a rotina.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "f02",
+      "ficticio": true,
+      "situacao": "objeção de preço com concorrente",
+      "perfil": "resistente_preco",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "nossa achei caro, na outra é 149"
+        },
+        {
+          "papel": "aluno",
+          "texto": "vcs n tem desconto nao?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Entendo, comparar faz sentido. Me conta: o que pesa mais pra você, o valor da parcela ou o total do curso? Assim vejo a condição real que consigo validar, sem prometer o que não posso."
+        },
+        {
+          "papel": "aluno",
+          "texto": "a parcela, ate 200 eu consigo"
+        }
+      ],
+      "boa_pratica": "Acolheu a objeção e investigou antes de oferecer condição.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "f03",
+      "ficticio": true,
+      "situacao": "aluno some e volta com follow-up",
+      "perfil": "pouco_comunicativo",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "vou ver e te falo"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Oi! Ontem você comentou que só consegue estudar depois das 19h. Separei a opção EAD de Contábeis, que você faz no seu horário. Quer que eu te mande o formulário pra garantir a vaga deste mês?"
+        },
+        {
+          "papel": "aluno",
+          "texto": "opa, desculpa sumi"
+        },
+        {
+          "papel": "aluno",
+          "texto": "pode mandar sim"
+        }
+      ],
+      "boa_pratica": "Follow-up personalizado, retomando a situação do aluno e propondo próximo passo.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "f04",
+      "ficticio": true,
+      "situacao": "follow-up genérico ignorado",
+      "perfil": "pouco_comunicativo",
+      "resultado": "perdido",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "vou pensar"
+        },
+        {
+          "papel": "consultor",
+          "texto": "E aí, conseguiu ver?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Oi??"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Vai fazer ou não?"
+        }
+      ],
+      "boa_pratica": "",
+      "ma_pratica": "Mensagens genéricas e insistentes, sem retomar a dúvida do aluno."
+    },
+    {
+      "id": "f05",
+      "ficticio": true,
+      "situacao": "pergunta repetida por resposta incompleta",
+      "perfil": "indeciso",
+      "resultado": "perdido",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "e qnt tempo dura?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "É bem tranquilo, dá pra conciliar!"
+        },
+        {
+          "papel": "aluno",
+          "texto": "sim mas quantos anos sao?"
+        }
+      ],
+      "boa_pratica": "",
+      "ma_pratica": "Não respondeu à pergunta objetiva (duração)."
+    },
+    {
+      "id": "f06",
+      "ficticio": true,
+      "situacao": "aluno avisa que fez a prova",
+      "perfil": "interessado",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "fiz a prova agr"
+        },
+        {
+          "papel": "aluno",
+          "texto": "achei q fui bem kkk"
+        },
+        {
+          "papel": "aluno",
+          "texto": "quando sai o resultado?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Que bom! O resultado sai em até algumas horas. Assim que aparecer eu te aviso aqui e já te passo as condições finais, combinado?"
+        }
+      ],
+      "boa_pratica": "Explicou o prazo sem prometer aprovação e combinou o próximo contato.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "f07",
+      "ficticio": true,
+      "situacao": "desconfiança sobre o canal",
+      "perfil": "desconfiado",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "isso é golpe? me mandaram msg do nada"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Super entendo a preocupação. Você pode conferir nossos canais oficiais no site da Cruzeiro do Sul antes de seguir, e eu nunca vou te pedir senha."
+        },
+        {
+          "papel": "aluno",
+          "texto": "ah ta, vou olhar entao"
+        }
+      ],
+      "boa_pratica": "Acolheu e orientou verificação nos canais oficiais.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "f08",
+      "ficticio": true,
+      "situacao": "informação errada derruba confiança",
+      "perfil": "desconfiado",
+      "resultado": "perdido",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "tem enfermagem ead?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Temos sim, 100% online!"
+        },
+        {
+          "papel": "aluno",
+          "texto": "ue mas vi que enfermagem agr so presencial"
+        },
+        {
+          "papel": "aluno",
+          "texto": "deixa quieto"
+        }
+      ],
+      "boa_pratica": "",
+      "ma_pratica": "Confirmou oferta inexistente/irregular sem conferir."
+    },
+    {
+      "id": "r01",
+      "ficticio": true,
+      "situacao": "lead do formulário com \"polo mais próximo\"",
+      "perfil": "objetivo",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "consultor",
+          "texto": "Oi, Carla! Aqui é o Paulo, da Cruzeiro do Sul. Vi que você se interessou por Gestão de RH. Em qual bairro você mora? Assim te indico o polo mais perto."
+        },
+        {
+          "papel": "aluno",
+          "texto": "zona leste, perto do sapopemba"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Perfeito! O polo Sapopemba fica pertinho. O curso é EAD, então você só vai ao polo para provas e atividades marcadas."
+        },
+        {
+          "papel": "aluno",
+          "texto": "Gostei"
+        },
+        {
+          "papel": "aluno",
+          "texto": "como fazemos?"
+        }
+      ],
+      "boa_pratica": "Puxou a conversa a partir do formulário e resolveu o \"polo mais próximo\" perguntando o bairro.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "r02",
+      "ficticio": true,
+      "situacao": "rotina de trabalho e encontros presenciais",
+      "perfil": "indeciso",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "Eu trabalho em dia d semana"
+        },
+        {
+          "papel": "aluno",
+          "texto": "como fazemos?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Tranquilo! Em Biomedicina as aulas são on-line e os encontros práticos no polo começam a partir do 3º semestre, em dias combinados no calendário. Dá para organizar com o trabalho."
+        },
+        {
+          "papel": "aluno",
+          "texto": "Entendi"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Até aqui alguma dúvida, ou podemos seguir com a inscrição?"
+        },
+        {
+          "papel": "aluno",
+          "texto": "Podemos"
+        }
+      ],
+      "boa_pratica": "Respondeu à rotina com informação concreta e fez uma pergunta de avanço simples.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "r03",
+      "ficticio": true,
+      "situacao": "campanha de Black Friday",
+      "perfil": "resistente_preco",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "oi ainda ta valendo a promoção da black?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Oi! A condição que tenho hoje no catálogo para Ciências Contábeis EAD é R$ 169 por mês, mais a taxa de inscrição. Não consigo prometer outro desconto, mas te passo tudo certinho antes de você decidir."
+        },
+        {
+          "papel": "aluno",
+          "texto": "blz, me manda"
+        }
+      ],
+      "boa_pratica": "Não inventou desconto: informou a condição vigente com transparência.",
+      "ma_pratica": "Prometer \"desconto da Black garantido\" sem respaldo."
+    },
+    {
+      "id": "r04",
+      "ficticio": true,
+      "situacao": "nota do ENEM",
+      "perfil": "objetivo",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "fiz enem ano passado, serve?"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Serve sim! Com a nota do ENEM você pode entrar sem fazer o vestibular; a análise leva algumas horas. Qual foi o ano da prova?"
+        },
+        {
+          "papel": "aluno",
+          "texto": "2024"
+        }
+      ],
+      "boa_pratica": "Explicou a forma de ingresso e pediu o dado necessário.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "r05",
+      "ficticio": true,
+      "situacao": "inscrição parada no site",
+      "perfil": "apressado",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "aluno",
+          "texto": "comecei a inscrição no site e travou"
+        },
+        {
+          "papel": "aluno",
+          "texto": "n consigo terminar"
+        },
+        {
+          "papel": "consultor",
+          "texto": "Sem problema, te ajudo por aqui! Em qual etapa parou? Se aparecer alguma mensagem de erro, pode mandar um print."
+        },
+        {
+          "papel": "aluno",
+          "texto": "[foto] print da tela com erro na etapa de documentos"
+        }
+      ],
+      "boa_pratica": "Acolheu, perguntou a etapa e pediu evidência para acionar o suporte se preciso.",
+      "ma_pratica": ""
+    },
+    {
+      "id": "r06",
+      "ficticio": true,
+      "situacao": "retorno no dia seguinte",
+      "perfil": "indeciso",
+      "resultado": "ganho",
+      "trechos": [
+        {
+          "papel": "consultor",
+          "texto": "Bom dia, Rafa! Ontem você ficou de ver o valor com sua família. Conseguiu conversar? Se quiser, já deixo sua inscrição encaminhada."
+        },
+        {
+          "papel": "aluno",
+          "texto": "conversei sim"
+        },
+        {
+          "papel": "aluno",
+          "texto": "vamos fazer"
+        }
+      ],
+      "boa_pratica": "Follow-up no dia seguinte retomando exatamente o combinado.",
+      "ma_pratica": ""
+    }
   ]
 }

@@ -367,7 +367,8 @@ class AIService:
             'Modalidades: graduação EAD ou semipresencial; pós-graduação/MBA EAD. Licenciaturas (como Pedagogia, Letras, Educação Física) e cursos da saúde não existem 100% EAD: são semipresenciais, com encontros no polo.',
             'A grade (disciplinas) de cada curso aparece no site resumida; a completa o consultor pode enviar.',
             'Ingresso: vestibular on-line de 25 questões, nota do ENEM ou análise de documentos; quem não passa no vestibular pode fazer redação. Começa no mês da matrícula, sem pagar meses anteriores.',
-            'Depois de pagar e receber o RGM, o portal libera em até 48 horas.'])
+            'Depois de pagar e receber o RGM, o portal libera em até 48 horas.',
+            'Polos (nomes que aparecem no site): ' + ', '.join(p.get('nome', '') for p in kb.get('polos', [])) + '. Quem não sabe o nome do polo costuma dizer só o bairro.'])
 
     def _kb_internal_text(self):
         kb = self.kb; cat = []
@@ -380,13 +381,14 @@ class AIService:
                 cat.append('- %s: NÃO ofertado. %s' % (o['curso'], o.get('motivo', '')))
         ing, cond, flux = kb.get('ingresso', {}), kb.get('condicoes_comerciais', {}), kb.get('fluxo_matricula', {})
         reg = kb.get('regulatorio', {})
-        return '\n'.join(['Modalidades: ' + kb.get('modalidades', {}).get('observacao', ''), 'Regulatório: ' + reg.get('resumo', ''), 'Catálogo (valores fictícios):'] + cat + [
+        return '\n'.join(['Modalidades: ' + kb.get('modalidades', {}).get('observacao', ''), 'Regulatório: ' + reg.get('resumo', ''), 'Catálogo (valores de referência do treinamento):'] + cat + [
             'Ingresso: ' + '; '.join(ing.get('formas', [])) + '. ' + ing.get('ingresso_mensal', '') + ' ' + ing.get('disciplinas_anteriores', '') + ' ' + ing.get('aproveitamento', '') + ' ' + ing.get('pos_requisito', '') + ' ' + ing.get('reprovacao', ''),
             'Condições: ' + cond.get('bolsa', '') + ' ' + cond.get('convenios', '') + ' ' + cond.get('taxa_inscricao_regra', '') + ' Descontos simulados possíveis: ' + ', '.join('%s%%' % d for d in cond.get('descontos_simulados', [])) + '.',
             'Matrícula: ' + flux.get('conclusao_comercial', '') + ' ' + flux.get('portal', ''),
             'Acadêmico: ' + kb.get('processos_academicos', {}).get('conduta', '') + ' ' + kb.get('processos_academicos', {}).get('trancamento', ''),
             'Documentação de inscrição: ' + ', '.join(kb.get('documentacao', {}).get('inscricao', [])) + '.',
-            'Grade: cada oferta tem grade de referência por semestre/módulo (recurso "Enviar grade"); quando o aluno pergunta sobre disciplinas ou o que vai estudar, o esperado é enviar a grade ou citar disciplinas da oferta, sem inventar.'])
+            'Grade: cada oferta tem grade de referência por semestre/módulo (recurso "Enviar grade"); quando o aluno pergunta sobre disciplinas ou o que vai estudar, o esperado é enviar a grade ou citar disciplinas da oferta, sem inventar.'] +
+            (['Padrões reais das matrículas ganhas (agregados): ' + ' '.join(str(v) for k, v in (kb.get('padroes_reais') or {}).items() if k not in ('fonte', 'cursos_mais_procurados'))] if kb.get('padroes_reais') else []))
 
     def _fee(self, o):
         fees = (self.kb.get('condicoes_comerciais') or {}).get('taxa_inscricao') or {}

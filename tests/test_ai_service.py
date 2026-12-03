@@ -294,7 +294,7 @@ class TestServerIntegration(unittest.TestCase):
         self.assertEqual(self.req('/supervisor.html', auth=True)[0], 200)
     def test_ai_routes(self):
         st, b = self.req('/api/ai/status'); s = json.loads(b); self.assertEqual(s['provider'], 'mock')
-        st, b = self.req('/api/ai/knowledge'); kb = json.loads(b); self.assertEqual(len(kb['catalogo']), 36); self.assertNotIn('perfis', kb)
+        st, b = self.req('/api/ai/knowledge'); kb = json.loads(b); self.assertEqual(len(kb['catalogo']), 42); self.assertNotIn('perfis', kb)
         st, b = self.req('/api/ai/session', {'clientSessionId': 'integracao-1', 'consultant': 'Fulano'}); sess = json.loads(b); self.assertEqual(st, 200)
         body = {'sessionId': sess['sessionId'], 'token': sess['token'], 'leadId': 19, 'turnId': 'integ-turn-1', 'scenario': scenario(), 'transcript': [{'by': 'consultant', 'text': 'Oi! Qual turno?', 'time': 't'}], 'operational': {}, 'triggers': [{'type': 'mensagem'}]}
         st, b = self.req('/api/ai/candidate', body); self.assertEqual(st, 200); self.assertTrue(json.loads(b)['reply']['mensagens'])
