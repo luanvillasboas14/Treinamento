@@ -27,6 +27,11 @@ class NossosPolos(unittest.TestCase):
         self.assertEqual({p['nome'] for p in KB['polos']}, NOSSOS)
         self.assertEqual(KB['versao'], 'KB-V25-1.9')
 
+    def test_polo_filtrado_pela_cidade(self):
+        self.assertIn('const poles=poles_all().filter(p=>loc.cidade&&poleCity(p)===loc.cidade);', HTML)
+        self.assertIn("'Selecione a cidade primeiro'", HTML)
+        self.assertIn("document.addEventListener('change',e=>{const f=e.target.closest?.('#site-loc')", HTML)
+
     def test_site_so_aceita_nossos_polos(self):
         self.assertIn('if(!poles.includes(v.polo)){notice="Selecione um dos nossos polos.";break;}', HTML)
 
