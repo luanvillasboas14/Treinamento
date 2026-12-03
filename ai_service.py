@@ -190,17 +190,17 @@ INTERNAL_RE = re.compile(r'(\bcrm\b|bwipo|pipeline|kanban|\bfilas?\b|\bleads?\b|
 # Nomes de etapas só contam quando escritos como rótulo (com maiúsculas), para não confundir com a fala comum ("estou aguardando resposta").
 INTERNAL_CASE_RE = re.compile(r'\b(Aguardando (Resposta|Inscri[cç][aã]o)|Em Atendimento|Boleto Enviado|Pagamento Confirmado|Aprovado/Reprovado|Lead de Entrada|Contato Inicial)\b')
 CLAIMS = [
-    ('pagamento', re.compile(r'\b(ja paguei|paguei|fiz o pagamento|efetuei o pagamento|acabei de pagar|pagamento (feito|realizado|efetuado)|boleto pago)\b'),
+    ('pagamento', re.compile(r'\b(ja paguei|paguei|fiz o pagamento|efetuei o pagamento|acabei de pagar|pagamento (feito|realizado|efetuado)|boleto pago|fiz o pix|pix (feito|pago|enviado)|(ta|esta|tudo) pago)\b'),
      lambda op: op.get('billed') or op.get('paid'), ('pague', 'pagamento', 'boleto')),
     ('rgm', re.compile(r'(recebi (o |meu )?rgm|meu rgm (e|eh)|rgm (chegou|recebido))'), lambda op: op.get('rgmSent'), ('rgm',)),
     ('matricula', re.compile(r'(minha matricula (foi |ja foi |esta )?(confirmada|efetivada|concluida|feita)|ja (estou|to) matriculad[oa] n(esse|este|o) curso)'),
      lambda op: op.get('rgm') or op.get('rgmSent'), ('matricul',)),
-    ('formulario', re.compile(r'(preenchi o formulario|enviei o formulario|preenchi (os|meus) dados|formulario (enviado|preenchido))'),
+    ('formulario', re.compile(r'(preenchi o formulario|enviei o formulario|mandei o formulario|respondi o formulario|preenchi (os|meus) dados|preenchi tudo|ja preenchi|formulario (enviado|preenchido|respondido))'),
      lambda op: op.get('formSent'), ('formul', 'inscri')),
     ('cobranca', re.compile(r'(recebi (o |a )?(boleto|link de pagamento|cobranca))'), lambda op: op.get('billed'), ('boleto', 'link de pagamento')),
     ('condicoes', re.compile(r'(recebi (as )?condic|recebi a proposta final)'), lambda op: op.get('proposal'), ('condic',)),
-    ('prova', re.compile(r'(fiz a prova|terminei a prova|fiz o vestibular|terminei o vestibular)'), lambda op: op.get('proofTaken') or op.get('proofDone'), ('prova', 'vestibular')),
-    ('redacao', re.compile(r'(fiz a redacao|terminei a redacao|enviei a redacao)'), lambda op: op.get('essayTaken') or op.get('essayDone'), ('redacao',)),
+    ('prova', re.compile(r'((ja )?fiz a prova|terminei a prova|acabei a prova|acabei de fazer a prova|fiz o vestibular|terminei o vestibular|acabei o vestibular|prova (feita|concluida|finalizada|enviada))'), lambda op: op.get('proofTaken') or op.get('proofDone'), ('prova', 'vestibular')),
+    ('redacao', re.compile(r'(fiz a redacao|terminei a redacao|enviei a redacao|acabei a redacao|redacao (feita|enviada|concluida))'), lambda op: op.get('essayTaken') or op.get('essayDone'), ('redacao',)),
     ('grade', re.compile(r'(recebi a grade|vi a grade que (vc|voce) mandou)'), lambda op: op.get('gradeSent'), ('grade',)),
 ]
 EVENT_REQ = {
@@ -217,6 +217,11 @@ EVENT_REQ = {
     'concluir_prova': lambda op: op.get('proofTaken') and not op.get('proofDone'),
     'concluir_redacao': lambda op: op.get('essayTaken') and not op.get('essayDone'),
 }
+# V25.7: o que o aluno escreveu também conta como evento (o modelo às vezes diz "paguei"/"autorizo" e esquece o evento).
+CLAIM_EVENT = {'formulario': 'preencher_formulario', 'pagamento': 'realizar_pagamento', 'prova': 'concluir_prova', 'redacao': 'concluir_redacao'}
+AUTH_RE = re.compile(r'\b(autorizo|pode (seguir|concluir|finalizar|efetivar|fazer|matricular|prosseguir)|sim,? pode|pode sim|aceito|de acordo|fechado|vamos fechar|bora fechar|quero seguir|pode fechar|ta autorizado|esta autorizado|autorizado)\b')
+NEG_AUTH_RE = re.compile(r'\b(nao|ainda nao|nem)\s+(\w+\s+){0,2}(autorizo|aceito|pode|quero|fechado|autorizado)\b')
+ACTION_DONE = [('formulario', 'preencher_formulario'), ('pagamento', 'realizar_pagamento'), ('prova', 'concluir_prova'), ('redacao', 'concluir_redacao')]
 # Recurso/gatilho que coloca uma ação nas mãos do aluno (sujeita a "esquecer de avisar").
 TRIGGER_ACTION = [('formulario', 'preencher_formulario'), ('cobranca', 'realizar_pagamento'), ('prova', 'concluir_prova'), ('redacao', 'concluir_redacao')]
 NON_COMMERCIAL = {'academic', 'closed', 'outside'}
@@ -494,7 +499,11 @@ class AIService:
         """Regras determinísticas da vez (preço, esquecimento, sumiço). Retorna instruções extras e o modo do turno."""
         sc = body.get('scenario') or {}; op = body.get('operational') or {}; trig = body.get('triggers') or []
         types = [t.get('type') for t in trig]; detail = norm(' '.join(str(t.get('detail', '')) for t in trig))
-        extra, mode = [], {'forget_now': [], 'allow_forgotten': False, 'vanish_check': False, 'vanish_start': False}
+        extra, mode = [], {'forget_now': [], 'allow_forgotten': False, 'vanish_check': False, 'vanish_start': False, 'done_now': []}
+        # V25.7: ação esquecida que o sistema já registrou (ou que ainda não pode ter acontecido) não fica pendente para sempre.
+        mem['acoes_nao_avisadas'] = [e for e in mem['acoes_nao_avisadas'] if e in EVENT_REQ and EVENT_REQ[e](op)]
+        if 'acao_concluida' in types:
+            mode['done_now'] = [ev for key, ev in ACTION_DONE if key in detail and EVENT_REQ[ev](op)]
         commercial = sc.get('type') not in NON_COMMERCIAL and not op.get('academic')
         if op.get('proposal') or op.get('billed'): mem['preco_informado'] = True
         if commercial and not mem['preco_perguntado'] and not mem['preco_informado'] and mem['respostas'] >= self.cfg.price_after_turns and not op.get('closed'):
@@ -518,14 +527,17 @@ class AIService:
         # Sumiço e follow-up
         sum_cfg = persona.get('sumico') or {}
         s = mem['sumico']
-        if s['ativo'] and 'mensagem' in types:
+        tr_all = body.get('transcript') or []
+        last_c = next((m for m in reversed(tr_all) if m.get('by') == 'consultant'), None) or {}
+        if s['ativo'] and 'mensagem' in types and (last_c.get('kind') == 'hsm' or s.get('tentativas', 0) >= 2):
+            # V25.7: o sumiço não pode virar conversa morta. Template de reabertura (24h) ou a 3ª tentativa trazem o aluno de volta.
+            mode['vanish_check'] = True; mode['vanish_return'] = True
+            extra.append('Você tinha sumido da conversa e agora volta a responder: peça desculpa pela demora do seu jeito e diga se ainda tem interesse '
+                         '(se o atendimento até aqui foi ruim, pode dizer com educação que desistiu). Não ignore esta mensagem.')
+        elif s['ativo'] and 'mensagem' in types:
             mode['vanish_check'] = True
-            consec = 0
-            for m in reversed(body.get('transcript') or []):
-                if m.get('by') == 'client': break
-                if m.get('by') == 'consultant': consec += 1
-            extra.append(('Você tinha sumido da conversa. Só volte a responder se esta mensagem for um follow-up bem feito: personalizado, que retome a SUA dúvida ou situação e proponha um próximo passo. '
-                          'Se for genérica ("e aí?", "conseguiu ver?"), fria, ou se o consultor mandou várias mensagens seguidas sem você responder (agora são %d), ignore: devolva mensagens vazias e intencao "sem_resposta".') % consec)
+            extra.append('Você tinha sumido da conversa. Só volte a responder se esta mensagem for um follow-up bem feito: personalizado, que retome a SUA dúvida ou situação e proponha um próximo passo. '
+                         'Se for genérica ("e aí?", "conseguiu ver?") ou fria, ignore: devolva mensagens vazias e intencao "sem_resposta".')
         elif sum_cfg and not s['ativo'] and not s['concluido'] and commercial and mem['respostas'] + 1 >= int(sum_cfg.get('apos_respostas', 2)) and not op.get('closed'):
             mode['vanish_start'] = True
             extra.append('Depois desta resposta você vai sumir por um tempo (correria, esqueceu, ficou sem tempo). Responda normalmente agora, sem avisar que vai sumir.')
@@ -644,6 +656,30 @@ class AIService:
                 'anexos': [{'tipo': a.get('tipo'), 'conteudo': clip(str(a.get('conteudo', '')).strip(), 500)} for a in (raw.get('anexos') or [])
                            if isinstance(a, dict) and a.get('tipo') in MEDIA_LABEL and str(a.get('conteudo', '')).strip()][:1]}
 
+    def _infer_events(self, reply, body, mem, mode):
+        """V25.7: completa os eventos quando o aluno disse que fez algo e o modelo não registrou o evento.
+        Sempre respeita o pré-requisito operacional (EVENT_REQ) e o 'esquecer de avisar' da persona."""
+        op = body.get('operational') or {}
+        have = {e['tipo'] for e in reply['eventos_solicitados']}
+        def add(t, why):
+            if t in have or t not in EVENT_REQ or not EVENT_REQ[t](op): return
+            reply['eventos_solicitados'].append({'tipo': t, 'detalhe': why}); have.add(t)
+            reply.setdefault('eventos_inferidos', []).append(t)
+        if not reply['mensagens'] and not reply.get('anexos'): return
+        said = norm(' '.join(reply['mensagens'] + [a['conteudo'] for a in reply.get('anexos') or [] if a['tipo'] == 'audio']))
+        claimed = {name for name, rx, _, _ in CLAIMS if rx.search(said)}
+        for name, ev in CLAIM_EVENT.items():
+            if name in claimed: add(ev, 'o aluno disse na mensagem')
+        if any(a['tipo'] == 'documento' and re.search(r'comprovante|pagamento|pago|pix|boleto', norm(a['conteudo'])) for a in reply.get('anexos') or []):
+            add('realizar_pagamento', 'o aluno mandou o comprovante')
+        if op.get('proposal') and any(AUTH_RE.search(norm(m)) and not NEG_AUTH_RE.search(norm(m)) and (not m.strip().endswith('?') or 'autorizo' in norm(m)) for m in reply['mensagens']):
+            add('autorizar_matricula', 'o aluno autorizou na mensagem')
+        forgetting = set(mode.get('forget_now') or [])
+        for ev in mode.get('done_now') or []:
+            if ev not in forgetting and ev not in mem['acoes_nao_avisadas']: add(ev, 'o aluno acabou de concluir e avisou')
+        if mode.get('allow_forgotten'):
+            for ev in list(mem['acoes_nao_avisadas']): add(ev, 'o aluno confirmou o que tinha esquecido de avisar')
+
     def _fragment(self, reply, persona):
         """Quem 'picota' mensagens no WhatsApp manda frases soltas em sequência (sem mudar o conteúdo)."""
         if not any('picota' in norm(x) for x in (persona.get('estilo_escrita') or [])): return
@@ -699,6 +735,8 @@ class AIService:
         # sumiço / follow-up
         s = mem['sumico']; clock = body.get('clockMinute')
         if mode['vanish_check']:
+            if mode.get('vanish_return') and not reply['mensagens'] and not reply.get('anexos'):
+                reply['mensagens'] = ['oi, desculpa a demora, tava na correria. ainda tenho interesse sim']
             if reply['mensagens'] or reply.get('anexos'): s.update(ativo=False, concluido=True)
             else: s['tentativas'] += 1
         elif mode['vanish_start'] and reply['mensagens']:
@@ -820,6 +858,7 @@ class AIService:
                 reply['mensagens'] = [m for i, m in enumerate(reply['mensagens']) if i not in drop]
                 if not reply['mensagens'] and not reply['anexos'] and not mode['vanish_check']: reply['mensagens'] = ['Desculpa, não entendi direito. Pode me explicar de novo?']
                 if any('afirmou' in why or 'vazamento' in why or 'comprovante' in why for _, why in bad): reply['eventos_solicitados'] = []
+            self._infer_events(reply, body, mem, mode)
             self._apply_reply_to_memory(mem, reply, body, mode, persona)
             self._fragment(reply, persona)
             if reply['anexos'] and not reply['mensagens'] and mode.get('vanish_check'): reply['anexos'] = []
