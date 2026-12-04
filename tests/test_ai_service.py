@@ -209,6 +209,20 @@ class TestEvaluation(Base):
         sysmsg = self.script.calls[0]['messages'][0]['content']
         self.assertIn('avaliador', sysmsg.lower()); self.assertNotIn('Você interpreta UM candidato', sysmsg)
 
+    def test_financial_context_keeps_pending_offer_distinct_from_proposal(self):
+        body = self.ebody()
+        pending = {'offerId': 80, 'course': 'Ciência de Dados', 'mode': 'EAD', 'monthly': None}
+        proposal = {'offerId': 5, 'course': 'ADS', 'mode': 'Semipresencial', 'monthly': 259.00,
+                    'fee': 49, 'firstDue': '25/02/2027'}
+        body['transcript'][1]['priceReference'] = pending
+        body['pricing'] = {'reference': proposal, 'proposal': proposal}
+        messages, transcript, _ = self.svc._eval_messages(body)
+        prompt = messages[-1]['content']
+        self.assertIn('"mensalidade_de_referencia": "a consultar"', prompt)
+        self.assertIn('"mensalidade_de_referencia": 259.0', prompt)
+        self.assertIn('"vencimento_da_mensalidade_no_exercicio": "25/02/2027"', prompt)
+        self.assertNotIn('a consultar', transcript)
+
 class TestMockProvider(Base):
     provider = 'mock'
     def test_mock_full_resources(self):
@@ -294,7 +308,7 @@ class TestServerIntegration(unittest.TestCase):
         self.assertEqual(self.req('/supervisor.html', auth=True)[0], 200)
     def test_ai_routes(self):
         st, b = self.req('/api/ai/status'); s = json.loads(b); self.assertEqual(s['provider'], 'mock')
-        st, b = self.req('/api/ai/knowledge'); kb = json.loads(b); self.assertEqual(len(kb['catalogo']), 42); self.assertNotIn('perfis', kb)
+        st, b = self.req('/api/ai/knowledge'); kb = json.loads(b); self.assertEqual(len(kb['catalogo']), len(json.loads((ROOT / 'conhecimento/base_conhecimento.json').read_text(encoding='utf-8'))['catalogo'])); self.assertNotIn('perfis', kb)
         st, b = self.req('/api/ai/session', {'clientSessionId': 'integracao-1', 'consultant': 'Fulano'}); sess = json.loads(b); self.assertEqual(st, 200)
         body = {'sessionId': sess['sessionId'], 'token': sess['token'], 'leadId': 19, 'turnId': 'integ-turn-1', 'scenario': scenario(), 'transcript': [{'by': 'consultant', 'text': 'Oi! Qual turno?', 'time': 't'}], 'operational': {}, 'triggers': [{'type': 'mensagem'}]}
         st, b = self.req('/api/ai/candidate', body); self.assertEqual(st, 200); self.assertTrue(json.loads(b)['reply']['mensagens'])

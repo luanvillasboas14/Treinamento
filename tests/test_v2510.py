@@ -9,7 +9,9 @@ sys.path.insert(0, str(ROOT))
 import ai_service
 
 DEFINED = {'Fisioterapia', 'Nutrição', 'Farmácia', 'Biomedicina', 'Fonoaudiologia', 'Estética e Cosmética',
-           'Engenharia Civil', 'Engenharia de Produção', 'Agronomia', 'Radiologia', 'Zootecnia'}  # V25.11: Radiologia e Zootecnia
+           'Engenharia Civil', 'Engenharia de Produção', 'Agronomia', 'Radiologia', 'Zootecnia',
+           'Arquitetura e Urbanismo', 'Engenharia Ambiental', 'Engenharia Elétrica', 'Engenharia Mecânica',
+           'Engenharia Mecatrônica', 'Óptica e Optometria'}
 
 
 class TestCampus40(unittest.TestCase):
@@ -38,8 +40,10 @@ class TestCampus40(unittest.TestCase):
                 self.assertEqual((o['campus'], o['turno']), (info[o['curso']]['campus'], info[o['curso']]['horario']))
 
     def test_slash_4_0_models_exist(self):
-        m = json.loads(re.search(r'const MODEL40=(\{.*?\});', self.html).group(1))
-        self.assertIn('fisio-40', m); self.assertTrue(set(m.values()) <= DEFINED)
+        m = json.loads(re.search(r'const bwipo40Models=(\[.*?\]);', self.html, re.S).group(1))
+        self.assertCountEqual([course for _, course in m], DEFINED | {'Gerontologia'})
+        self.assertIn(['fisio 4.0', 'Fisioterapia'], m)
+        self.assertNotIn('semiCourses', self.html)
         self.assertIn('"encontros-presenciais"', self.html)
 
     def test_local_of_shows_campus(self):

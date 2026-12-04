@@ -42,7 +42,7 @@ class PortalMatricula(unittest.TestCase):
         self.assertIn("(!isGrad(l)&&v.method!==\"boleto\")", HTML)
         # sem escolha no portal, o comportamento antigo continua (Pix na graduação, boleto na pós)
         self.assertIn("const pm=l.payMethod||(isGrad(l)?'pix':'boleto')", HTML)
-        self.assertIn("'link de pagamento da graduacao'", HTML)
+        self.assertIn("PAY_LABEL[pm]+' · '+initial", HTML)
 
     def test_taxa_mantida(self):
         self.assertIn('Taxa de matrícula', HTML)

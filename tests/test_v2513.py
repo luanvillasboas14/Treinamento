@@ -9,7 +9,7 @@ HTML = (Path(__file__).resolve().parents[1] / '03_simulacoes_completas.html').re
 class SiteInscricao(unittest.TestCase):
     def test_aba_e_etapas(self):
         self.assertIn("['Conversa','Inscrição','Portal','Tarefas','Notas','Timeline','Chamadas','Keeps']", HTML)
-        for txt in ('cursos encontrados', 'Inscreva-se', 'Selecione um polo', 'Ver condição especial', '1ª MENSALIDADE',
+        for txt in ('cursos encontrados', 'Inscreva-se', 'Selecione um polo', 'Ver condição especial', '${esc(plan.chargeLabel)}',
                     'Selecione uma forma de ingresso', 'Treineiro?', 'Continuar inscrição', 'Dados pessoais', 'Ambiente seguro',
                     'Finalizar inscrição', 'Resumindo a inscrição', 'Minhas inscrições', 'Acompanhar inscrição',
                     '1. Processo Seletivo', '2. Matrícula', 'Valor da inscrição:</b> Isento', 'Fique atento à sua prova!',

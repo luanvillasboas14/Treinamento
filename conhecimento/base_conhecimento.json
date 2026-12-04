@@ -1,6 +1,6 @@
 {
-  "versao": "KB-V25-1.9",
-  "aviso": "Base editável de treinamento. Mensalidades, taxas, bolsas, convênios, endereços de polos e grades são FICTÍCIOS e servem apenas para simulação. O campo 'confirmacao' de cada curso diz o que foi conferido em fonte pública e o que ainda está a confirmar com a operação. Para alterar, edite este arquivo e reinicie o servidor. Mantenha os campos 'id' do catálogo: eles são referenciados pelos cenários da Avaliação 03 (ids 0 a 15 vêm da V24).",
+  "versao": "KB-V25-1.11",
+  "aviso": "Base de treinamento. Parte das ofertas usa a condição de referência do cadastro Bwipo em 04/12/2026, identificada no campo condicao_bwipo. As demais condições financeiras, endereços, grades e calendários do exercício são simulados. Mantenha os IDs do catálogo referenciados pelos cenários.",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
     "crm": "Bwipo — Pipeline Principal",
@@ -244,7 +244,11 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null
+      "campus": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-pedagogia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3307"
+      ]
     },
     {
       "id": 1,
@@ -325,7 +329,11 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-administracao-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3411"
+      ]
     },
     {
       "id": 2,
@@ -507,13 +515,17 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Salto.",
-      "campus": "Tatuapé ou Salto"
+      "campus": "Tatuapé ou Salto",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-agronomia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3320"
+      ]
     },
     {
       "id": 4,
       "curso": "Gestão Comercial",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "EAD",
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
@@ -558,17 +570,21 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-comercial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3376"
+      ]
     },
     {
       "id": 5,
       "curso": "Análise e Desenvolvimento de Sistemas",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "EAD",
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
-      "duracao": "5 semestres",
+      "duracao": "4 semestres",
       "mensalidade": 189,
       "disponivel": true,
       "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
@@ -618,7 +634,11 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-analise-e-desenvolvimento-de-sistemas-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3305"
+      ]
     },
     {
       "id": 6,
@@ -758,13 +778,17 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencias-contabeis-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3370"
+      ]
     },
     {
       "id": 8,
       "curso": "Gestão de Recursos Humanos",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "EAD",
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
@@ -809,7 +833,11 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-de-recursos-humanos-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3322"
+      ]
     },
     {
       "id": 9,
@@ -820,9 +848,9 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "6 meses",
-      "mensalidade": 322,
+      "mensalidade": 179.96,
       "disponivel": true,
-      "confirmacao": "a confirmar",
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "requisito": "Graduação concluída com colação de grau",
       "grade": [
         {
@@ -849,7 +877,14 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "condicao_bwipo": {
+        "base": 199.96,
+        "mensal": 179.96,
+        "inicial": 99,
+        "cota": "Balcão | Comercial 10%",
+        "parcelas": 12
+      }
     },
     {
       "id": 10,
@@ -860,9 +895,9 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "9 meses",
-      "mensalidade": 339,
+      "mensalidade": 208.4,
       "disponivel": true,
-      "confirmacao": "a confirmar",
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "requisito": "Graduação concluída com colação de grau",
       "grade": [
         {
@@ -894,7 +929,14 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "condicao_bwipo": {
+        "base": 231.55,
+        "mensal": 208.4,
+        "inicial": 99,
+        "cota": "Balcão | Comercial 10%",
+        "parcelas": 15
+      }
     },
     {
       "id": 11,
@@ -989,7 +1031,11 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Salto.",
-      "campus": "Tatuapé ou Salto"
+      "campus": "Tatuapé ou Salto",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-producao-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3402"
+      ]
     },
     {
       "id": 12,
@@ -997,13 +1043,17 @@
       "confirmacao": "ofertado no semipresencial 4.0 conforme modelo do Bwipo; valor de referência fictício",
       "curso": "Radiologia",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "Semipresencial",
       "turno": "aulas on-line às quintas, das 19h às 21h; encontros presenciais no campus a partir do 2º ano, com dias e horários ainda a definir",
-      "duracao": "6 semestres (a confirmar)",
+      "duracao": "6 semestres",
       "mensalidade": 329,
       "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé.",
-      "campus": "Tatuapé"
+      "campus": "Tatuapé",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-radiologia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3373"
+      ]
     },
     {
       "id": 13,
@@ -1025,14 +1075,27 @@
       "nivel": "Graduação",
       "modalidade": "EAD",
       "polo": "Todos os polos (o aluno escolhe)",
-      "disponivel": false,
-      "motivo": "Não ofertado pela operação. Agronomia (semipresencial) é ofertada."
+      "disponivel": true,
+      "duracao": "6 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-do-agronegocio-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3318"
+      ],
+      "mensalidade": 180,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "condicao_bwipo": {
+        "base": 200,
+        "mensal": 180,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "id": 15,
       "curso": "Gestão Hospitalar",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "Semipresencial",
       "turno": "a definir (será divulgado)",
       "duracao": "6 semestres",
@@ -1089,7 +1152,11 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null
+      "campus": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-hospitalar-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3356"
+      ]
     },
     {
       "id": 16,
@@ -1173,7 +1240,11 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null
+      "campus": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-pedagogia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3307"
+      ]
     },
     {
       "id": 17,
@@ -1255,13 +1326,17 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null
+      "campus": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-letras-portugues-e-ingles-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3302"
+      ]
     },
     {
       "id": 18,
       "curso": "Educação Física",
       "nivel": "Graduação",
-      "grau": "Licenciatura (a confirmar)",
+      "grau": "Bacharelado",
       "modalidade": "Semipresencial",
       "turno": "a definir (será divulgado)",
       "duracao": "8 semestres",
@@ -1337,7 +1412,11 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null
+      "campus": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-educacao-fisica-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3378"
+      ]
     },
     {
       "id": 19,
@@ -1346,7 +1425,7 @@
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
       "turno": "aulas on-line às sextas, das 19h às 21h; encontros presenciais aos sábados, das 9h às 12h ou das 9h às 16h, desde o 1º semestre",
-      "duracao": "8 semestres (a confirmar)",
+      "duracao": "8 semestres",
       "mensalidade": 299,
       "disponivel": true,
       "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
@@ -1417,7 +1496,11 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu.",
-      "campus": "Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu"
+      "campus": "Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-nutricao-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3294"
+      ]
     },
     {
       "id": 20,
@@ -1426,7 +1509,7 @@
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
       "turno": "aulas on-line às sextas, das 19h às 21h (1º e 2º semestres); encontros presenciais aos sábados, das 8h às 12h ou das 8h às 17h, a partir do 2º semestre",
-      "duracao": "8 semestres (a confirmar)",
+      "duracao": "8 semestres",
       "mensalidade": 419,
       "disponivel": true,
       "confirmacao": "valor de referência (mediana de matrículas recentes, arredondada); confirmar condição vigente",
@@ -1498,7 +1581,11 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Tatuapé ou Itu.",
-      "campus": "Santo Amaro, Paulista, Tatuapé ou Itu"
+      "campus": "Santo Amaro, Paulista, Tatuapé ou Itu",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-biomedicina-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3348"
+      ]
     },
     {
       "id": 21,
@@ -1592,13 +1679,17 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Salto.",
-      "campus": "Tatuapé ou Salto"
+      "campus": "Tatuapé ou Salto",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-civil-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3333"
+      ]
     },
     {
       "id": 22,
       "curso": "Logística",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "EAD",
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
@@ -1643,13 +1734,17 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-logistica-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3363"
+      ]
     },
     {
       "id": 23,
       "curso": "Processos Gerenciais",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "EAD",
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
@@ -1694,13 +1789,17 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-processos-gerenciais-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3364"
+      ]
     },
     {
       "id": 24,
       "curso": "Marketing",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "EAD",
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
@@ -1745,7 +1844,11 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-marketing-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3369"
+      ]
     },
     {
       "id": 25,
@@ -1825,13 +1928,17 @@
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null
+      "campus": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-servico-social-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3310"
+      ]
     },
     {
       "id": 26,
       "curso": "Gestão Financeira",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "EAD",
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
@@ -1876,7 +1983,11 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-financeira-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3349"
+      ]
     },
     {
       "id": 27,
@@ -1957,7 +2068,11 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-administracao-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3411"
+      ]
     },
     {
       "id": 28,
@@ -2093,9 +2208,9 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "9 meses (a confirmar)",
-      "mensalidade": 259,
+      "mensalidade": 161.01,
       "disponivel": true,
-      "confirmacao": "a confirmar",
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "requisito": "Graduação concluída com colação de grau",
       "grade": [
         {
@@ -2127,7 +2242,14 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "condicao_bwipo": {
+        "base": 178.9,
+        "mensal": 161.01,
+        "inicial": 99,
+        "cota": "Balcão | Comercial 10%",
+        "parcelas": 15
+      }
     },
     {
       "id": 31,
@@ -2176,9 +2298,9 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "6 meses (a confirmar)",
-      "mensalidade": 219,
+      "mensalidade": 189.44,
       "disponivel": true,
-      "confirmacao": "a confirmar",
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "requisito": "Graduação concluída com colação de grau",
       "grade": [
         {
@@ -2203,7 +2325,14 @@
           ]
         }
       ],
-      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta."
+      "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
+      "condicao_bwipo": {
+        "base": 210.49,
+        "mensal": 189.44,
+        "inicial": 99,
+        "cota": "Balcão | Comercial 10%",
+        "parcelas": 12
+      }
     },
     {
       "id": 33,
@@ -2212,7 +2341,14 @@
       "modalidade": "Presencial",
       "polo": "—",
       "disponivel": false,
-      "motivo": "Somente presencial pelo Decreto 12.456/2025; não comercializado por esta operação (EAD/semipresencial)."
+      "motivo": "Somente presencial pelo Decreto 12.456/2025; não comercializado por esta operação (EAD/semipresencial).",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-enfermagem-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "1742"
+      ],
+      "observacao": "Cadastro público com formato incompatível com a regra vigente; indisponível no exercício."
     },
     {
       "id": 34,
@@ -2242,7 +2378,7 @@
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
       "turno": "aulas on-line às sextas, das 19h às 21h; encontros presenciais aos sábados, das 9h às 16h, desde o 1º semestre",
-      "duracao": "10 semestres (a confirmar)",
+      "duracao": "8 semestres",
       "mensalidade": 419,
       "grade": [
         {
@@ -2320,7 +2456,11 @@
         }
       ],
       "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu.",
-      "campus": "Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu"
+      "campus": "Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-fisioterapia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3339"
+      ]
     },
     {
       "id": 37,
@@ -2332,7 +2472,7 @@
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
       "turno": "aulas on-line às quintas, das 19h às 21h; encontros presenciais aos sábados, das 8h às 16h, a partir do 2º ano",
-      "duracao": "8 semestres (a confirmar)",
+      "duracao": "8 semestres",
       "mensalidade": 429,
       "grade": [
         {
@@ -2399,7 +2539,11 @@
         }
       ],
       "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Tatuapé ou Itu.",
-      "campus": "Santo Amaro, Paulista, Tatuapé ou Itu"
+      "campus": "Santo Amaro, Paulista, Tatuapé ou Itu",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-farmacia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3331"
+      ]
     },
     {
       "id": 38,
@@ -2411,7 +2555,7 @@
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
       "turno": "aulas on-line aos sábados, das 8h às 10h ou das 10h às 12h (1º ao 6º semestre); encontros presenciais aos sábados, das 8h às 12h, a partir do 5º semestre",
-      "duracao": "8 semestres (a confirmar)",
+      "duracao": "8 semestres",
       "mensalidade": 419,
       "grade": [
         {
@@ -2474,7 +2618,11 @@
         }
       ],
       "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Itu.",
-      "campus": "Tatuapé ou Itu"
+      "campus": "Tatuapé ou Itu",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-fonoaudiologia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3398"
+      ]
     },
     {
       "id": 39,
@@ -2483,10 +2631,10 @@
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "curso": "Estética e Cosmética",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "Semipresencial",
       "turno": "aulas on-line às terças, das 19h às 21h; encontros presenciais às terças e quartas, das 13h às 16h, desde o 1º semestre",
-      "duracao": "6 semestres (a confirmar)",
+      "duracao": "4 semestres",
       "mensalidade": 349,
       "grade": [
         {
@@ -2535,7 +2683,11 @@
         }
       ],
       "atividades_presenciais": "Encontros e práticas presenciais no campus Liberdade ou Itu.",
-      "campus": "Liberdade ou Itu"
+      "campus": "Liberdade ou Itu",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-estetica-e-cosmetica-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3317"
+      ]
     },
     {
       "id": 40,
@@ -2544,7 +2696,7 @@
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "curso": "Gestão de Segurança Privada",
       "nivel": "Graduação",
-      "grau": "Tecnólogo",
+      "grau": "Tecnológico",
       "modalidade": "EAD",
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
@@ -2581,12 +2733,16 @@
             "Projeto Integrador"
           ]
         }
+      ],
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-de-seguranca-privada-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3329"
       ]
     },
     {
       "id": 41,
       "disponivel": true,
-      "confirmacao": "modalidade conforme o Decreto 12.456/2025 quando aplicável; valor de referência; confirmar",
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
       "curso": "Engenharia de Segurança do Trabalho",
       "nivel": "Pós-graduação",
@@ -2595,7 +2751,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "12 meses (a confirmar)",
-      "mensalidade": 289,
+      "mensalidade": 189.44,
       "requisito": "Graduação em Engenharia ou Arquitetura concluída",
       "grade": [
         {
@@ -2626,11 +2782,2358 @@
             "Projeto Aplicado"
           ]
         }
-      ]
+      ],
+      "condicao_bwipo": {
+        "base": 210.49,
+        "mensal": 189.44,
+        "inicial": 99,
+        "cota": "Balcão | Comercial 10%",
+        "parcelas": 18
+      }
+    },
+    {
+      "curso": "Administração 2.0",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-administracao-2-0-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3335"
+      ],
+      "id": 42,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 156.15,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 173.5,
+        "mensal": 156.15,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Administração Pública",
+      "modalidade": "EAD",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-administracao-publica-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3359"
+      ],
+      "id": 43,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 134.1,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 149,
+        "mensal": 134.1,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Análise de Dados de Alta Performance",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-analise-de-dados-de-alta-performance-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3371"
+      ],
+      "id": 44,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 180,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 200,
+        "mensal": 180,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Arquitetura e Urbanismo",
+      "modalidade": "Semipresencial",
+      "duracao": "10 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-arquitetura-e-urbanismo-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3332"
+      ],
+      "id": 45,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 369.54,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "aulas on-line aos sábados, das 8h às 10h; práticas presenciais após o 1º ano, aos sábados, das 13h às 16h",
+      "campus": "Tatuapé ou Salto",
+      "condicao_bwipo": {
+        "base": 410.6,
+        "mensal": 369.54,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      },
+      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+    },
+    {
+      "curso": "Artes Visuais",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-artes-visuais-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3340"
+      ],
+      "id": 46,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 360.09,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 400.1,
+        "mensal": 360.09,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Banco de Dados",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-banco-de-dados-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3354"
+      ],
+      "id": 47,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 132.66,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 147.4,
+        "mensal": 132.66,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Ciência da Computação",
+      "modalidade": "EAD",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencia-da-computacao-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3323"
+      ],
+      "id": 48,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 179.91,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 199.9,
+        "mensal": 179.91,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Ciência Política",
+      "modalidade": "EAD",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencia-politica-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3289"
+      ],
+      "id": 49,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 150.66,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 167.4,
+        "mensal": 150.66,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Ciências Biológicas",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencias-biologicas-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3397"
+      ],
+      "id": 50,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Ciências Biológicas 2.0",
+      "modalidade": "Semipresencial",
+      "duracao": "3 semestres",
+      "grau": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencias-biologicas-2-0-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4017"
+      ],
+      "id": 51,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 322.11,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 357.9,
+        "mensal": 322.11,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Ciências Biológicas - Licenciatura",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencias-biologicas-licenciatura-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3391"
+      ],
+      "id": 52,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 341.1,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 379,
+        "mensal": 341.1,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Ciências Contábeis 2.0",
+      "modalidade": "EAD",
+      "duracao": "2 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencias-contabeis-2-0-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3309"
+      ],
+      "id": 53,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.46,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.4,
+        "mensal": 170.46,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Ciências Econômicas",
+      "modalidade": "EAD",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencias-economicas-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3350"
+      ],
+      "id": 54,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 161.01,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 178.9,
+        "mensal": 161.01,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Ciências Econômicas 2.0",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencias-economicas-2-0-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3375"
+      ],
+      "id": 55,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 169.65,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 188.5,
+        "mensal": 169.65,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Ciências Sociais 2.0",
+      "modalidade": "Semipresencial",
+      "duracao": "3 semestres",
+      "grau": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencias-sociais-2-0-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4018"
+      ],
+      "id": 56,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 341.01,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 378.9,
+        "mensal": 341.01,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Ciências Sociais - Licenciatura",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-ciencias-sociais-licenciatura-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3396"
+      ],
+      "id": 57,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 360.09,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 400.1,
+        "mensal": 360.09,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Comércio Exterior",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-comercio-exterior-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3337"
+      ],
+      "id": 58,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Criminologia",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-criminologia-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3395"
+      ],
+      "id": 59,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 151.56,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 168.4,
+        "mensal": 151.56,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Design de Animação",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-design-de-animacao-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3319"
+      ],
+      "id": 60,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 227.34,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 252.6,
+        "mensal": 227.34,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Design de Interiores",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-design-de-interiores-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3390"
+      ],
+      "id": 61,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Design de Moda",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-design-de-moda-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3394"
+      ],
+      "id": 62,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 161.01,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 178.9,
+        "mensal": 161.01,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Design de Produto",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-design-de-produto-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3401"
+      ],
+      "id": 63,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 180,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 200,
+        "mensal": 180,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Design Gráfico",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-design-grafico-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3358"
+      ],
+      "id": 64,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Educação Especial",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-educacao-especial-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3410"
+      ],
+      "id": 65,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 369.45,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 410.5,
+        "mensal": 369.45,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Educação Fisica 2.0",
+      "modalidade": "Semipresencial",
+      "duracao": "4 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-educacao-fisica-2-0-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3342"
+      ],
+      "id": 66,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 378.99,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 421.1,
+        "mensal": 378.99,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Educação Física - Licenciatura",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-educacao-fisica-licenciatura-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3276"
+      ],
+      "id": 67,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Engenharia Ambiental",
+      "modalidade": "Semipresencial",
+      "duracao": "10 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-ambiental-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3382"
+      ],
+      "id": 68,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 378.9,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "aulas on-line aos sábados, das 8h às 10h; práticas presenciais após o 1º ano, no Tatuapé aos sábados, das 13h às 16h, ou em Salto às terças, das 19h às 22h",
+      "campus": "Tatuapé ou Salto",
+      "condicao_bwipo": {
+        "base": 421,
+        "mensal": 378.9,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      },
+      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+    },
+    {
+      "curso": "Engenharia Ambiental 2.0 (P/ Egres Eng Produção, Elétrica e Mecânica)",
+      "modalidade": "Semipresencial",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-ambiental-2-0-p-egres-eng-producao-eletrica-e-mecanica-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3383"
+      ],
+      "id": 69,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Engenharia Ambiental 2.0 (Para Egressos de Eng. Civil)",
+      "modalidade": "Semipresencial",
+      "duracao": "5 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-ambiental-2-0-para-egressos-de-eng-civil-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3334"
+      ],
+      "id": 70,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Engenharia Ambiental 2.0 (Para Egressos de Gestão Ambiental)",
+      "modalidade": "Semipresencial",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-ambiental-2-0-para-egressos-de-gestao-ambiental-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3409"
+      ],
+      "id": 71,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Engenharia de Computação",
+      "modalidade": "Semipresencial",
+      "duracao": "10 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-computacao-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3379"
+      ],
+      "id": 72,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 360,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 400,
+        "mensal": 360,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Engenharia de Produção 2.0 (P/ Egres Eng Civil, Elétr e Mecânica)",
+      "modalidade": "Semipresencial",
+      "duracao": "5 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-producao-2-0-p-egres-eng-civil-eletr-e-mecanica-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3386"
+      ],
+      "id": 73,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Engenharia de Produção 2.0 (P/ Egressos de Eng. Ambiental",
+      "modalidade": "Semipresencial",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-producao-2-0-p-egressos-de-eng-ambiental-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3324"
+      ],
+      "id": 74,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Engenharia de Produção 2.0 (Para Egressos de CST em GPI)",
+      "modalidade": "Semipresencial",
+      "duracao": "10 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-producao-2-0-para-egressos-de-cst-em-gpi-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3367"
+      ],
+      "id": 75,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Engenharia de Software",
+      "modalidade": "EAD",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-software-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3353"
+      ],
+      "id": 76,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 234.27,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 260.3,
+        "mensal": 234.27,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Engenharia Elétrica",
+      "modalidade": "Semipresencial",
+      "duracao": "10 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-eletrica-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3315"
+      ],
+      "id": 77,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 397.98,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "aulas on-line aos sábados, das 8h às 10h; práticas presenciais após o 1º ano, no Tatuapé aos sábados, das 13h às 16h, ou em Salto às terças e quintas, das 19h às 22h",
+      "campus": "Tatuapé ou Salto",
+      "condicao_bwipo": {
+        "base": 442.2,
+        "mensal": 397.98,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      },
+      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+    },
+    {
+      "curso": "Engenharia Mecânica",
+      "modalidade": "Semipresencial",
+      "duracao": "10 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-mecanica-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3384"
+      ],
+      "id": 78,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 397.98,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "aulas on-line aos sábados, das 8h às 10h; práticas presenciais após o 1º ano, no Tatuapé aos sábados, das 13h às 16h, ou em Salto às terças e quintas, das 19h às 22h",
+      "campus": "Tatuapé ou Salto",
+      "condicao_bwipo": {
+        "base": 442.2,
+        "mensal": 397.98,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      },
+      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+    },
+    {
+      "curso": "Engenharia Mecatrônica",
+      "modalidade": "Semipresencial",
+      "duracao": "10 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-mecatronica-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3400"
+      ],
+      "id": 79,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 397.98,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "aulas on-line aos sábados, das 8h às 10h; práticas presenciais após o 1º ano, no Tatuapé aos sábados, das 13h às 16h, ou em Salto às terças e quintas, das 19h às 22h",
+      "campus": "Tatuapé ou Salto",
+      "condicao_bwipo": {
+        "base": 442.2,
+        "mensal": 397.98,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      },
+      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+    },
+    {
+      "curso": "Estudos Teóricos Psicanalíticos e Sociais",
+      "modalidade": "EAD",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-estudos-teoricos-psicanaliticos-e-sociais-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3408"
+      ],
+      "id": 80,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "polo": "Todos os polos",
+      "turno": "Flexível"
+    },
+    {
+      "curso": "Filosofia",
+      "modalidade": "EAD",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-filosofia-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3312"
+      ],
+      "id": 81,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 189.45,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 210.5,
+        "mensal": 189.45,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Filosofia 2.0",
+      "modalidade": "Semipresencial",
+      "duracao": "3 semestres",
+      "grau": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-filosofia-2-0-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4014"
+      ],
+      "id": 82,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 322.11,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 357.9,
+        "mensal": 322.11,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Filosofia - Licenciatura",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-filosofia-licenciatura-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3385"
+      ],
+      "id": 83,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 341.1,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 379,
+        "mensal": 341.1,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Física",
+      "modalidade": "Semipresencial",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-fisica-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3347"
+      ],
+      "id": 84,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 378.99,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 421.1,
+        "mensal": 378.99,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Física - Licenciatura",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-fisica-semipresencial-licenciatura-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3399"
+      ],
+      "id": 85,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 378.99,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 421.1,
+        "mensal": 378.99,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Form. Ped. Grad. Não Licenciados em Biologia",
+      "modalidade": "Semipresencial",
+      "duracao": "4 semestres",
+      "grau": "Formação de Professores R2",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-form-ped-grad-nao-licenciados-em-biologia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4019"
+      ],
+      "id": 86,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Form. Ped. Grad. Não Licenciados em Filosofia",
+      "modalidade": "Semipresencial",
+      "duracao": "4 semestres",
+      "grau": "Formação de Professores R2",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-form-ped-grad-nao-licenciados-em-filosofia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4021"
+      ],
+      "id": 87,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Form. Ped. Grad. Não Licenciados em Geografia",
+      "modalidade": "Semipresencial",
+      "duracao": "4 semestres",
+      "grau": "Formação de Professores R2",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-form-ped-grad-nao-licenciados-em-geografia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4022"
+      ],
+      "id": 88,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Form. Ped. Grad. Não Licenciados em História",
+      "modalidade": "Semipresencial",
+      "duracao": "4 semestres",
+      "grau": "Formação de Professores R2",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-form-ped-grad-nao-licenciados-em-historia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4023"
+      ],
+      "id": 89,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Form. Ped. Grad. Não Licenciados em Letras - Português e Inglês",
+      "modalidade": "Semipresencial",
+      "duracao": "4 semestres",
+      "grau": "Formação de Professores R2",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-form-ped-grad-nao-licenciados-em-letras-portugues-e-ingles-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4020"
+      ],
+      "id": 90,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Fotografia",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-fotografia-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3296"
+      ],
+      "id": 91,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 161.01,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 178.9,
+        "mensal": 161.01,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Gastronomia",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gastronomia-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3326"
+      ],
+      "id": 92,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 198.99,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 221.1,
+        "mensal": 198.99,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Geografia",
+      "modalidade": "EAD",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-geografia-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3313"
+      ],
+      "id": 93,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 161.01,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 178.9,
+        "mensal": 161.01,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Geografia 2.0",
+      "modalidade": "Semipresencial",
+      "duracao": "3 semestres",
+      "grau": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-geografia-2-0-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4013"
+      ],
+      "id": 94,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 303.21,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 336.9,
+        "mensal": 303.21,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Geografia - Licenciatura",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-geografia-licenciatura-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3392"
+      ],
+      "id": 95,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 322.11,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 357.9,
+        "mensal": 322.11,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Gerontologia",
+      "modalidade": "Semipresencial",
+      "duracao": "6 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gerontologia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3293"
+      ],
+      "id": 96,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "turno": "A confirmar",
+      "campus": null
+    },
+    {
+      "curso": "Gestão Ambiental",
+      "modalidade": "Semipresencial",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-ambiental-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3279"
+      ],
+      "id": 97,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 341.1,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 379,
+        "mensal": 341.1,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Gestão da Produção Industrial",
+      "modalidade": "EAD",
+      "duracao": "6 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-da-producao-industrial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3284"
+      ],
+      "id": 98,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 179.91,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 199.9,
+        "mensal": 179.91,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Gestão da Qualidade",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-da-qualidade-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3299"
+      ],
+      "id": 99,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Gestão de Cooperativas",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-de-cooperativas-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3285"
+      ],
+      "id": 100,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "polo": "Todos os polos",
+      "turno": "Flexível"
+    },
+    {
+      "curso": "Gestão de Eventos",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-de-eventos-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4498"
+      ],
+      "id": 101,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Gestão de Negócios Imobiliários",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-de-negocios-imobiliarios-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3355"
+      ],
+      "id": 102,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 161.01,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 178.9,
+        "mensal": 161.01,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Gestão de Serviços Judiciais e Notariais",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-de-servicos-judiciais-e-notariais-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4495"
+      ],
+      "id": 103,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "polo": "Todos os polos",
+      "turno": "Flexível"
+    },
+    {
+      "curso": "Gestão de Tecnologia da Informação",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-de-tecnologia-da-informacao-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3389"
+      ],
+      "id": 104,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "polo": "Todos os polos",
+      "turno": "Flexível"
+    },
+    {
+      "curso": "Gestão de Turismo",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-de-turismo-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3405"
+      ],
+      "id": 105,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 189.45,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 210.5,
+        "mensal": 189.45,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Gestão Desportiva e de Lazer",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-desportiva-e-de-lazer-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3286"
+      ],
+      "id": 106,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 142.11,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 157.9,
+        "mensal": 142.11,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Gestão Pública",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-publica-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3357"
+      ],
+      "id": 107,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 180,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 200,
+        "mensal": 180,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "História",
+      "modalidade": "EAD",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-historia-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3343"
+      ],
+      "id": 108,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "História 2.0",
+      "modalidade": "Semipresencial",
+      "duracao": "3 semestres",
+      "grau": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-historia-2-0-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4015"
+      ],
+      "id": 109,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 312.66,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 347.4,
+        "mensal": 312.66,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "História - Licenciatura",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-historia-licenciatura-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3381"
+      ],
+      "id": 110,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 331.65,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 368.5,
+        "mensal": 331.65,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Influenciador Digital",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-influenciador-digital-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3328"
+      ],
+      "id": 111,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.46,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.4,
+        "mensal": 170.46,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Inteligência Artificial",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-inteligencia-artificial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3393"
+      ],
+      "id": 112,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 217.89,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 242.1,
+        "mensal": 217.89,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Interdisciplinar em Humanidades",
+      "modalidade": "EAD",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-interdisciplinar-em-humanidades-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3297"
+      ],
+      "id": 113,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 189.45,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 210.5,
+        "mensal": 189.45,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Internet das Coisas",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-internet-das-coisas-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3344"
+      ],
+      "id": 114,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 132.57,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 147.3,
+        "mensal": 132.57,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Investigação e Perícia Judicial",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-investigacao-e-pericia-judicial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4497"
+      ],
+      "id": 115,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "polo": "Todos os polos",
+      "turno": "Flexível"
+    },
+    {
+      "curso": "Jogos Digitais",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-jogos-digitais-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3388"
+      ],
+      "id": 116,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 150.66,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 167.4,
+        "mensal": 150.66,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Jornalismo",
+      "modalidade": "EAD",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-jornalismo-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3404"
+      ],
+      "id": 117,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 179.91,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 199.9,
+        "mensal": 179.91,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Letras - LIBRAS",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-letras-libras-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3366"
+      ],
+      "id": 118,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 322.11,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 357.9,
+        "mensal": 322.11,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Letras - Português e Espanhol",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-letras-portugues-e-espanhol-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3360"
+      ],
+      "id": 119,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 312.66,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 347.4,
+        "mensal": 312.66,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Letras - Português e Inglês 2.0",
+      "modalidade": "Semipresencial",
+      "duracao": "3 semestres",
+      "grau": null,
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-letras-portugues-e-ingles-2-0-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4016"
+      ],
+      "id": 120,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 303.21,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 336.9,
+        "mensal": 303.21,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Letras - Português e Japonês",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-letras-portugues-e-japones-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3283"
+      ],
+      "id": 121,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 341.01,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 378.9,
+        "mensal": 341.01,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Matemática",
+      "modalidade": "Semipresencial",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-matematica-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3321"
+      ],
+      "id": 122,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 331.65,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 368.5,
+        "mensal": 331.65,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Matemática - Licenciatura",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-matematica-licenciatura-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3300"
+      ],
+      "id": 123,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 331.65,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 368.5,
+        "mensal": 331.65,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Naturologia",
+      "modalidade": "Semipresencial",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-naturologia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3288"
+      ],
+      "id": 124,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 397.89,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 442.1,
+        "mensal": 397.89,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Óptica e Optometria",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-optica-e-optometria-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3406"
+      ],
+      "id": 125,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 596.97,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "aulas on-line às terças, das 19h às 21h; práticas presenciais a partir do 3º semestre, aos sábados, das 14h às 17h",
+      "campus": "Tatuapé",
+      "condicao_bwipo": {
+        "base": 663.3,
+        "mensal": 596.97,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      },
+      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+    },
+    {
+      "curso": "Podologia",
+      "modalidade": "Semipresencial",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-podologia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3308"
+      ],
+      "id": 126,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 369.45,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 410.5,
+        "mensal": 369.45,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Produção Audiovisual",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-producao-audiovisual-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3277"
+      ],
+      "id": 127,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 189.45,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 210.5,
+        "mensal": 189.45,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Produção Cultural",
+      "modalidade": "EAD",
+      "duracao": "6 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-producao-cultural-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3278"
+      ],
+      "id": 128,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Produção Multimídia",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-producao-multimidia-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4496"
+      ],
+      "id": 129,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "polo": "Todos os polos",
+      "turno": "Flexível"
+    },
+    {
+      "curso": "Psicopedagogia",
+      "modalidade": "Semipresencial",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-psicopedagogia-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3352"
+      ],
+      "id": 130,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 312.66,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 347.4,
+        "mensal": 312.66,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Publicidade e Propaganda",
+      "modalidade": "EAD",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-publicidade-e-propaganda-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3403"
+      ],
+      "id": 131,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 179.91,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 199.9,
+        "mensal": 179.91,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Química",
+      "modalidade": "Semipresencial",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-quimica-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3372"
+      ],
+      "id": 132,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 322.11,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 357.9,
+        "mensal": 322.11,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Química - Licenciatura",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Licenciatura",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-quimica-licenciatura-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3303"
+      ],
+      "id": 133,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 322.11,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 357.9,
+        "mensal": 322.11,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Redes de Computadores",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-redes-de-computadores-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3368"
+      ],
+      "id": 134,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Relações Internacionais",
+      "modalidade": "EAD",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-relacoes-internacionais-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3314"
+      ],
+      "id": 135,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 208.35,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 231.5,
+        "mensal": 208.35,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Relações Públicas",
+      "modalidade": "EAD",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-relacoes-publicas-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3365"
+      ],
+      "id": 136,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 179.91,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 199.9,
+        "mensal": 179.91,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Secretariado",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-secretariado-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3362"
+      ],
+      "id": 137,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Segurança Cibernética",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-seguranca-cibernetica-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "4494"
+      ],
+      "id": 138,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": null,
+      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "polo": "Todos os polos",
+      "turno": "Flexível"
+    },
+    {
+      "curso": "Segurança da Informação",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-seguranca-da-informacao-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3304"
+      ],
+      "id": 139,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.46,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.4,
+        "mensal": 170.46,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Segurança no Trabalho",
+      "modalidade": "EAD",
+      "duracao": "6 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-seguranca-no-trabalho-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3361"
+      ],
+      "id": 140,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 161.01,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 178.9,
+        "mensal": 161.01,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Segurança no Trânsito",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-seguranca-no-transito-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3387"
+      ],
+      "id": 141,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Segurança Pública",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-seguranca-publica-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3346"
+      ],
+      "id": 142,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Serviços Penais",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-servicos-penais-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3298"
+      ],
+      "id": 143,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Sistemas de Informação",
+      "modalidade": "EAD",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-sistemas-de-informacao-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3292"
+      ],
+      "id": 144,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 170.55,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.5,
+        "mensal": 170.55,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Sistemas para Internet",
+      "modalidade": "EAD",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-sistemas-para-internet-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3377"
+      ],
+      "id": 145,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 151.56,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 168.4,
+        "mensal": 151.56,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Teologia",
+      "modalidade": "EAD",
+      "duracao": "6 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-teologia-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3407"
+      ],
+      "id": 146,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 161.01,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "polo": "Todos os polos",
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 178.9,
+        "mensal": 161.01,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Terapia Ocupacional",
+      "modalidade": "Semipresencial",
+      "duracao": "8 semestres",
+      "grau": "Bacharelado",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-terapia-ocupacional-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3374"
+      ],
+      "id": 147,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 378.99,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 421.1,
+        "mensal": 378.99,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
+    },
+    {
+      "curso": "Terapias Integrativas e Complementares",
+      "modalidade": "Semipresencial",
+      "duracao": "4 semestres",
+      "grau": "Tecnológico",
+      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-terapias-integrativas-e-complementares-semipresencial-cruzeiro-do-sul-virtual/p",
+      "produtos_publicos": [
+        "3301"
+      ],
+      "id": 148,
+      "nivel": "Graduação",
+      "disponivel": true,
+      "mensalidade": 284.22,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "turno": "A confirmar",
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 315.8,
+        "mensal": 284.22,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     }
   ],
   "cursos_nao_ofertados": [
-    "CST Gestão do Agronegócio",
     "Enfermagem",
     "Psicologia",
     "Direito",
@@ -2662,7 +5165,8 @@
       "Pedir dados de cartão ou senha pelo chat"
     ],
     "cancelamento": "Não há multa de cancelamento: o aluno pode cancelar pelo Portal do Aluno, inclusive antes da primeira mensalidade.",
-    "turma_e_vencimentos": "Turma de fevereiro. Acesso à plataforma em até 48 horas após a matrícula. 1ª mensalidade vence em 25/02; as demais têm desconto pagando até o dia 10."
+    "turma_e_vencimentos": "Cenário da graduação: turma de fevereiro. Cenário da pós: turma de janeiro e primeira mensalidade em 25/01. Consulte as condições do negócio no Portal antes de enviá-las. Acesso à plataforma em até 48 horas após a matrícula.",
+    "referencia_bwipo": "Nas ofertas com condicao_bwipo, a cobrança imediata é anunciada como primeira mensalidade. A mensalidade de referência é a cota anunciada. Onde o cadastro não documenta vencimentos, regem o exercício simulado. Os produtos sem condicao_bwipo usam as condições fictícias do exercício, quando preenchidas."
   },
   "ingresso": {
     "formas": [
@@ -2676,7 +5180,7 @@
     "ingresso_mensal": "Matrículas feitas agora entram na turma de fevereiro; não há cobrança retroativa de mensalidades anteriores ao ingresso.",
     "disciplinas_anteriores": "As disciplinas anteriores ao ingresso são incluídas ao longo do curso, não no semestre de ingresso.",
     "aproveitamento": "Aproveitamento de disciplinas depende de análise acadêmica do histórico e das ementas; não prometer semestre de entrada antes da análise.",
-    "pos_requisito": "Pós-graduação e MBA exigem graduação concluída com colação de grau.",
+    "pos_requisito": "Pós-graduação e MBA exigem graduação concluída com colação de grau; ingresso direto após a inscrição, sem etapa de análise documental do processo seletivo.",
     "vestibular_detalhes": "Vestibular on-line de 25 questões de múltipla escolha (conhecimentos gerais). Aprova com cerca de 5 a 6 acertos; pode consultar; leva 10 a 15 minutos. O link expira em 30 minutos e, depois de aberto, o cronômetro dá 60 minutos; ao final aparece um código para informar ao consultor.",
     "enem": "Vale a nota do ENEM dos últimos 10 anos (o consultor pergunta o ano da prova).",
     "segunda_graduacao": "Segunda graduação passa por análise (2 a 5 dias úteis) e pode ter duração reduzida."
@@ -2726,7 +5230,7 @@
       "Formulário enviado",
       "Dados completos",
       "Inscrição realizada",
-      "Análise documental",
+      "Ingresso direto com graduação concluída",
       "Aprovação",
       "Condições finais enviadas",
       "Autorização expressa",
@@ -2947,6 +5451,13 @@
   "locais": {
     "ead": "O curso EAD vale para todos os polos: o aluno escolhe o polo mais conveniente.",
     "semipresencial": "Os encontros presenciais do semipresencial acontecem no CAMPUS, não no polo. Em vários cursos (ex.: Pedagogia) o campus e o horário ainda não foram definidos: o consultor informa que serão divulgados, sem inventar.",
-    "cursos_com_local_definido": "Têm campus e horário definidos (modelo \"/<curso> 4.0\" no Bwipo): Agronomia, Biomedicina, Engenharia Civil, Engenharia de Produção, Estética e Cosmética, Farmácia, Fisioterapia, Fonoaudiologia, Nutrição, Radiologia, Zootecnia. Nos demais cursos semipresenciais (ex.: Pedagogia, ADS, Administração, Gestão Hospitalar) o campus e o horário ainda serão divulgados."
+    "cursos_com_local_definido": "Modelos 4.0 conferidos no Bwipo: Agronomia, Arquitetura e Urbanismo, Biomedicina, Engenharia Ambiental, Engenharia Civil, Engenharia de Produção, Engenharia Elétrica, Engenharia Mecânica, Engenharia Mecatrônica, Estética e Cosmética, Farmácia, Fisioterapia, Fonoaudiologia, Gerontologia, Nutrição, Óptica e Optometria, Radiologia, Zootecnia. Gerontologia tem previsão para o início das práticas, com campus e horário a confirmar."
+  },
+  "catalogo_publico": {
+    "fonte": "https://cursos.cruzeirodosulvirtual.com.br/graduacao",
+    "consultado_em": "2026-12-04",
+    "produtos": 134,
+    "ofertas_por_curso_e_formato": 134,
+    "observacao": "Agrupado por curso e formato. Cursos sem preço simulado exigem consulta da condição comercial."
   }
 }

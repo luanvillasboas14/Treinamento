@@ -25,7 +25,7 @@ class NossosPolos(unittest.TestCase):
 
     def test_lista_na_base(self):
         self.assertEqual({p['nome'] for p in KB['polos']}, NOSSOS)
-        self.assertEqual(KB['versao'], 'KB-V25-1.9')
+        self.assertEqual(KB['versao'], 'KB-V25-1.11')
 
     def test_polo_filtrado_pela_cidade(self):
         self.assertIn('const poles=poles_all().filter(p=>loc.cidade&&poleCity(p)===loc.cidade);', HTML)

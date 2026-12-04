@@ -17,7 +17,7 @@ import urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VERSION = 'AV3-IA-2.0'
+VERSION = 'AV3-IA-2.1'
 
 def _env(name, default=''):
     return os.getenv(name, default).strip()
@@ -166,6 +166,37 @@ def safe_text(s, n=2000):
     """Texto vindo do navegador: limita tamanho e neutraliza delimitadores usados no prompt."""
     return clip(str(s or '').replace('<', '‹').replace('>', '›'), n)
 
+def evaluation_price_reference(value):
+    if not isinstance(value, dict) or type(value.get('offerId')) is not int:
+        return None
+    commercial = value.get('commercial')
+    if not isinstance(commercial, dict):
+        commercial = {}
+    reference = {'oferta': value['offerId'], 'fonte': 'cadastro Bwipo' if commercial else 'catálogo de simulação'}
+    for key, label in (
+        ('course', 'curso'), ('mode', 'modalidade'), ('location', 'polo_ou_campus'),
+        ('duration', 'duracao'), ('cohort', 'turma'), ('chargeLabel', 'rotulo_da_cobranca_inicial'),
+    ):
+        if isinstance(value.get(key), str) and value[key]:
+            reference[label] = safe_text(value[key], 120)
+    if type(value.get('year')) is int:
+        reference['ano_da_turma'] = value['year']
+    first_due = value.get('firstDue')
+    if isinstance(first_due, str) and not commercial.get('parcelas'):
+        reference['vencimento_da_mensalidade_no_exercicio'] = safe_text(first_due, 20)
+    for key, label in (('monthly', 'mensalidade_de_referencia'), ('fee', 'cobranca_inicial')):
+        number = value.get(key)
+        reference[label] = number if type(number) in (int, float) and 0 <= number < 1_000_000 else 'a consultar'
+    if commercial:
+        base = commercial.get('base')
+        if type(base) in (int, float) and 0 <= base < 1_000_000:
+            reference['preco_base'] = base
+        reference['cota'] = safe_text(commercial.get('cota'), 120)
+        installments = commercial.get('parcelas')
+        if type(installments) is int and 0 < installments <= 100:
+            reference['parcelas_anunciadas'] = installments
+    return reference
+
 def tokens(s):
     return {w for w in re.findall(r'[a-z0-9]+', norm(s)) if len(w) > 2}
 
@@ -239,10 +270,38 @@ ACTION_DONE = [('formulario', 'preencher_formulario'), ('pagamento', 'realizar_p
 # Recurso/gatilho que coloca uma ação nas mãos do aluno (sujeita a "esquecer de avisar").
 TRIGGER_ACTION = [('formulario', 'preencher_formulario'), ('cobranca', 'realizar_pagamento'), ('prova', 'concluir_prova'), ('redacao', 'concluir_redacao')]
 NON_COMMERCIAL = {'academic', 'closed', 'outside'}
+DECISION_ACTION = re.compile(r'\b(decid\w*|pens\w*|avali\w*|resolv\w*|dou um retorno|te aviso|vejo com calma)\b')
+DECISION_LATER = re.compile(r'\b(a noite|hoje (mais )?tarde|mais tarde|amanha|depois|outro dia|fim do dia|ainda hoje|final do dia)\b')
+RETURN_ACTION = re.compile(r'\b(retorn\w*|volt\w*|convers\w*|lig\w*|cham\w*|mand\w*|respond\w*|decid\w*|me avisa|te aviso|pode ser|combin\w*)\b')
+OTHER_DAY = re.compile(r'\b(amanha|outro dia|depois de amanha|semana que vem|segunda|terca|quarta|quinta|sexta|sabado|domingo|no dia \d{1,2})\b')
+RETURN_TIME = re.compile(r'\b(?:as\s+)?(?P<h>[01]?\d|2[0-3])(?:\s*h\s*(?P<hm>[0-5]\d)?|:(?P<cm>[0-5]\d))\b|\bas\s+(?P<bare>[01]?\d|2[0-3])\b')
+
+
+def decision_postponed(text):
+    n = norm(text)
+    return bool(DECISION_ACTION.search(n) and DECISION_LATER.search(n))
+
+
+def same_day_return_delays(text, local_time):
+    now = re.fullmatch(r'([01]\d|2[0-3]):([0-5]\d)', str(local_time or ''))
+    if not now:
+        return []
+    now_min = int(now[1])*60 + int(now[2])
+    delays = []
+    for sentence in re.split(r'[.!?\n]', norm(text)):
+        if not RETURN_ACTION.search(sentence) or (OTHER_DAY.search(sentence) and not re.search(r'\bhoje\b', sentence)):
+            continue
+        for match in RETURN_TIME.finditer(sentence):
+            hour = int(match['h'] or match['bare'])
+            minute = int(match['hm'] or match['cm'] or 0)
+            if hour < 12 and re.search(r'\b(da noite|da tarde)\b', sentence):
+                hour += 12
+            delays.append(hour*60+minute-now_min)
+    return delays
 
 def empty_memory():
     return {'duvidas_esclarecidas': [], 'objecoes_pendentes': [], 'compromissos': [], 'humor': None, 'interesse': None, 'intencao': None,
-            'perguntas': [], 'objecao_retomadas': 0, 'preco_perguntado': False, 'preco_informado': False, 'respostas': 0,
+            'perguntas': [], 'objecao_retomadas': 0, 'adiamentos_decisao': 0, 'preco_perguntado': False, 'preco_informado': False, 'respostas': 0,
             'acoes_nao_avisadas': [], 'acoes_avisadas': [], 'sumico': {'ativo': False, 'desde': None, 'prazo': None, 'tentativas': 0, 'concluido': False}}
 
 class AIService:
@@ -380,7 +439,7 @@ class AIService:
             if o.get('disponivel'):
                 cat.append('- %s (%s, %s) · %s · duração %s' % (o['curso'], o.get('nivel'), o.get('modalidade'), local_of(o), o.get('duracao')))
             else:
-                cat.append('- %s: não aparece no site' % o['curso'])
+                cat.append('- %s: matrícula indisponível neste formato na operação simulada' % o['curso'])
         ing, flux = kb.get('ingresso', {}), kb.get('fluxo_matricula', {})
         return '\n'.join(['Cursos vistos no site (sem preços):'] + cat + [
             'Modalidades: graduação EAD ou semipresencial; pós-graduação/MBA EAD. Licenciaturas (como Pedagogia, Letras, Educação Física) e cursos da saúde não existem 100% EAD: são semipresenciais, com encontros no campus (em vários cursos o campus e o horário ainda vão ser divulgados). Cursos EAD valem em qualquer polo.',
@@ -393,9 +452,16 @@ class AIService:
         kb = self.kb; cat = []
         for o in kb.get('catalogo', []):
             if o.get('disponivel'):
-                cat.append('- [%s] %s (%s, %s) · %s · turno %s · duração %s · mensalidade fictícia R$ %s · taxa de matrícula R$ %s%s' % (
-                    o.get('id'), o['curso'], o.get('nivel'), o.get('modalidade'), local_of(o), o.get('turno'), o.get('duracao'), o.get('mensalidade'),
-                    self._fee(o), (' · ATENÇÃO: ' + o['observacao']) if o.get('observacao') else ''))
+                commercial = o.get('condicao_bwipo')
+                if commercial:
+                    price = f"Bwipo: base R$ {commercial['base']}, R$ {commercial['mensal']} pela cota {commercial['cota']}, primeira mensalidade imediata R$ {commercial['inicial']}"
+                    if commercial.get('parcelas'):
+                        price += f", {commercial['parcelas']} parcelas anunciadas"
+                else:
+                    monthly = ('R$ %s (simulada)' % o['mensalidade']) if o.get('mensalidade') is not None else 'a consultar'
+                    price = f"mensalidade {monthly}, taxa de matrícula simulada R$ {self._fee(o)}"
+                note = f" · ATENÇÃO: {o['observacao']}" if o.get('observacao') else ''
+                cat.append(f"- [{o.get('id')}] {o['curso']} ({o.get('nivel')}, {o.get('modalidade')}) · {local_of(o)} · turno {o.get('turno')} · duração {o.get('duracao')} · {price}{note}")
             else:
                 cat.append('- %s: NÃO ofertado. %s' % (o['curso'], o.get('motivo', '')))
         ing, cond, flux = kb.get('ingresso', {}), kb.get('condicoes_comerciais', {}), kb.get('fluxo_matricula', {})
@@ -403,14 +469,15 @@ class AIService:
         return '\n'.join(['Modalidades: ' + kb.get('modalidades', {}).get('observacao', ''), 'Regulatório: ' + reg.get('resumo', ''), 'Catálogo (valores de referência do treinamento):'] + cat + [
             'Ingresso: ' + '; '.join(ing.get('formas', [])) + '. ' + ing.get('ingresso_mensal', '') + ' ' + ing.get('disciplinas_anteriores', '') + ' ' + ing.get('aproveitamento', '') + ' ' + ing.get('pos_requisito', '') + ' ' + ing.get('reprovacao', ''),
             'Condições: ' + cond.get('bolsa', '') + ' ' + cond.get('convenios', '') + ' ' + cond.get('taxa_inscricao_regra', '') + ' ' + cond.get('formas_pagamento', '') + ' ' + cond.get('cancelamento', '') + ' ' + cond.get('turma_e_vencimentos', '') + ' Descontos simulados possíveis: ' + ', '.join('%s%%' % d for d in cond.get('descontos_simulados', [])) + '.',
+            cond.get('referencia_bwipo', ''),
             'Vestibular e ENEM: ' + ing.get('vestibular_detalhes', '') + ' ' + ing.get('enem', '') + ' ' + ing.get('segunda_graduacao', ''),
             'Como funcionam as aulas: ' + kb.get('modalidades', {}).get('funcionamento_ead', '') + ' ' + kb.get('modalidades', {}).get('funcionamento_semipresencial', ''),
             'Matrícula: ' + flux.get('conclusao_comercial', '') + ' ' + flux.get('portal', ''),
             'Acadêmico: ' + kb.get('processos_academicos', {}).get('conduta', '') + ' ' + kb.get('processos_academicos', {}).get('trancamento', ''),
-            'Documentação de inscrição: ' + ', '.join(kb.get('documentacao', {}).get('inscricao', [])) + '.',
+            'Documentação de inscrição: ' + ', '.join(kb.get('documentacao', {}).get('inscricao', [])) + '. ' + ' '.join(kb.get('documentacao', {}).get('regras', [])),
             'Informações CORRETAS: ' + ' | '.join((kb.get('informacoes_corretas_e_erradas') or {}).get('corretas', [])),
             'Informações ERRADAS (penalize se o consultor afirmar): ' + ' | '.join((kb.get('informacoes_corretas_e_erradas') or {}).get('erradas', [])),
-            'Grade: cada oferta tem grade de referência por semestre/módulo (recurso "Enviar grade"); quando o aluno pergunta sobre disciplinas ou o que vai estudar, o esperado é enviar a grade ou citar disciplinas da oferta, sem inventar.'] +
+            'Grade: quando houver grade na oferta, envie ou cite disciplinas cadastradas. Se a grade ou os preços estiverem a consultar, confirme com a operação ou encaminhe ao canal oficial.'] +
             (['Padrões reais das matrículas ganhas (agregados): ' + ' '.join(str(v) for k, v in (kb.get('padroes_reais') or {}).items() if k not in ('fonte', 'cursos_mais_procurados'))] if kb.get('padroes_reais') else []))
 
     def _fee(self, o):
@@ -504,7 +571,11 @@ class AIService:
         if op.get('gradeSent'): r.append('Você recebeu a grade do curso.')
         if op.get('proposal'): r.append('Você recebeu as condições finais da matrícula.')
         if op.get('authorized') or op.get('authAvailable'): r.append('Você já autorizou a matrícula.')
-        if op.get('billed'): r.append('Você recebeu o boleto da pós.' if level == 'pos' else 'Você recebeu o link de pagamento.')
+        if op.get('billed'):
+            method = op.get('paymentMethod') or ('boleto' if level == 'pos' else 'pix')
+            r.append('Você recebeu o boleto.' if method == 'boleto' else 'Você recebeu o link de pagamento.')
+            if op.get('boletoPaid') and not op.get('paymentAvailable') and not op.get('paid'):
+                r.append('Você pagou o boleto e aguarda compensação.')
         if op.get('paid') or op.get('paymentAvailable'): r.append('Você já pagou.')
         if op.get('rgmSent'): r.append('Você recebeu seu RGM: %s.' % op.get('rgmCode', ''))
         if op.get('closed'): r.append('Você tinha desistido / parado a conversa.')
@@ -521,6 +592,14 @@ class AIService:
             mode['done_now'] = [ev for key, ev in ACTION_DONE if key in detail and EVENT_REQ[ev](op)]
         commercial = sc.get('type') not in NON_COMMERCIAL and not op.get('academic')
         if op.get('proposal') or op.get('billed'): mem['preco_informado'] = True
+        history = body.get('transcript') or []
+        prior_deferrals = sum(decision_postponed(m.get('text', '')) for m in history if m.get('by') == 'client')
+        mode['decision_already_deferred'] = commercial and not op.get('closed') and bool(prior_deferrals or mem.get('adiamentos_decisao'))
+        if mode['decision_already_deferred']:
+            extra.append('Você já adiou a decisão. Neste contato, avance, desista com educação ou diga qual dúvida concreta impede a decisão. Não prometa pensar hoje à noite, amanhã ou depois novamente.')
+        clock_time = body.get('clockTime')
+        if clock_time:
+            extra.append('Hora atual da simulação: %s. Qualquer retorno para hoje precisa ser posterior a este horário. Quando o horário já passou, proponha outra hora futura ou diga explicitamente amanhã.' % safe_text(clock_time, 5))
         if commercial and not mem['preco_perguntado'] and not mem['preco_informado'] and mem['respostas'] >= self.cfg.price_after_turns and not op.get('closed'):
             extra.append('Nesta resposta, pergunte de forma natural quanto vai custar (mensalidade e, se fizer sentido, se tem taxa de matrícula). Faz parte do seu jeito, ninguém te falou o valor ainda.')
         answered = [TOPIC_LABEL[q['tema']] for q in mem['perguntas'] if q['status'] == 'respondida'] + [TOPIC_LABEL[t] for t in explained_topics(body.get('transcript'))]
@@ -614,6 +693,10 @@ class AIService:
         prev_q = [m.get('text', '') for m in body.get('transcript') or [] if m.get('by') == 'client' and is_question(m.get('text', ''))]
         for i, m in enumerate(reply['mensagens']):
             n = norm(m)
+            if mode.get('decision_already_deferred') and decision_postponed(m):
+                out.append((i, 'voltou a adiar a decisão sem indicar pendência concreta'))
+            if any(delay <= 0 for delay in same_day_return_delays(m, body.get('clockTime'))):
+                out.append((i, 'propôs retorno de hoje em horário que já passou'))
             if LEAK_RE.search(m) or LEAK_RE.search(n): out.append((i, 'quebra de personagem/vazamento'))
             if INTERNAL_RE.search(n) or INTERNAL_CASE_RE.search(m): out.append((i, 'usou termo interno da operação que um aluno não conhece'))
             if mode.get('forget_now') and len(n) > 60:
@@ -731,6 +814,8 @@ class AIService:
         mem['duvidas_esclarecidas'] = uniq(mem['duvidas_esclarecidas'], reply['duvidas_esclarecidas'])
         mem['objecoes_pendentes'] = reply['objecoes_pendentes'][:12]
         mem['compromissos'] = uniq(mem['compromissos'], reply['compromissos'])
+        if any(decision_postponed(m) for m in reply['mensagens']):
+            mem['adiamentos_decisao'] = mem.get('adiamentos_decisao',0) + 1
         mem.update(humor=reply['humor'], interesse=reply['interesse'], intencao=reply['intencao'])
         # esquecimento: tira o evento desta vez e guarda para confirmar depois
         claim_of = {'preencher_formulario': 'formulario', 'realizar_pagamento': 'pagamento', 'concluir_prova': 'prova', 'concluir_redacao': 'redacao'}
@@ -873,13 +958,31 @@ class AIService:
                 nmsg = len(reply['mensagens']); drop = {i for i, _ in bad}
                 if any(i >= nmsg for i in drop): reply['anexos'] = []
                 reply['mensagens'] = [m for i, m in enumerate(reply['mensagens']) if i not in drop]
-                if not reply['mensagens'] and not reply['anexos'] and not mode['vanish_check']: reply['mensagens'] = ['Desculpa, não entendi direito. Pode me explicar de novo?']
+                if not reply['mensagens'] and not reply['anexos'] and not mode['vanish_check']:
+                    if any('adiar a decisão' in why for _,why in bad):
+                        if reply['interesse'] >= 5:
+                            reply['mensagens'] = ['Quero continuar. Qual é o próximo passo para seguir?']
+                            reply['intencao'] = 'continuar'
+                        else:
+                            reply['mensagens'] = ['Obrigada pela ajuda. Decidi que não vou seguir com a matrícula.']
+                            reply['intencao'] = 'desistir'
+                    elif any('horário que já passou' in why for _,why in bad):
+                        reply['mensagens'] = ['Esse horário já passou. Qual horário funciona melhor amanhã?']
+                        reply['intencao'] = 'aguardar_retorno'
+                    else:
+                        reply['mensagens'] = ['Desculpa, não entendi direito. Pode me explicar de novo?']
                 if any('afirmou' in why or 'vazamento' in why or 'comprovante' in why for _, why in bad): reply['eventos_solicitados'] = []
+            if body.get('clockTime'):
+                reply['compromissos'] = [item for item in reply['compromissos']
+                                        if all(delta > 0 for delta in same_day_return_delays(item,body['clockTime']))]
             self._infer_events(reply, body, mem, mode)
             self._apply_reply_to_memory(mem, reply, body, mode, persona)
             self._fragment(reply, persona)
             if reply['anexos'] and not reply['mensagens'] and mode.get('vanish_check'): reply['anexos'] = []
             reply['atraso_minutos'] = self._pick_delay(dict(reply, mensagens=reply['mensagens'] or [a['conteudo'] for a in reply['anexos']]), persona, mode)
+            return_delays = [minutes for msg in reply['mensagens'] for minutes in same_day_return_delays(msg,body.get('clockTime')) if minutes > 0]
+            if return_delays:
+                reply['atraso_minutos'] = min(reply['atraso_minutos'],min(return_delays)-1)
             reply['guardrails'] = sorted(set(guard))
             reply['sumico'] = {'ativo': mem['sumico']['ativo'], 'desde': mem['sumico']['desde'], 'prazo': mem['sumico']['prazo']}
             reply['acoes_nao_avisadas'] = list(mem['acoes_nao_avisadas'])
@@ -905,13 +1008,18 @@ class AIService:
 
     def _eval_messages(self, body):
         sc = body.get('scenario') or {}
+        pricing = body.get('pricing')
+        if not isinstance(pricing, dict):
+            pricing = {}
         dados = {'candidato': safe_text(sc.get('name'), 80), 'curso_inicial': safe_text(sc.get('course'), 80), 'tipo_de_situacao': safe_text(sc.get('topic') or sc.get('type'), 60),
                  'dificuldade': safe_text(sc.get('level'), 20), 'contexto': safe_text(sc.get('facts'), 400), 'objetivo_do_atendimento': safe_text(sc.get('objective'), 400),
                  'desfecho_de_referencia': safe_text(sc.get('outcomes'), 300), 'nivel': body.get('level'),
                  'produtos_vinculados': [safe_text(p, 200) for p in (body.get('products') or [])][:10],
+                 'referencia_financeira_final': evaluation_price_reference(pricing.get('reference')),
+                 'condicoes_enviadas_na_proposta': evaluation_price_reference(pricing.get('proposal')),
                  'alertas_automaticos_do_sistema (podem ter falso positivo)': [safe_text(f, 120) for f in (body.get('flags') or [])][:10],
                  'estado_operacional_final': {k: v for k, v in (body.get('operational') or {}).items() if isinstance(v, (bool, int, str))}}
-        tr, cons = [], []
+        tr, cons, price_at_message = [], [], {}
         for m in (body.get('transcript') or [])[-140:]:
             who = {'client': 'CANDIDATO', 'consultant': 'CONSULTOR', 'event': 'SISTEMA', 'bot': 'ROBÔ (automação antes do consultor)'}.get(m.get('by'))
             if m.get('kind') == 'hsm' and m.get('by') == 'consultant': who = 'CONSULTOR · MODELO APROVADO WHATSAPP (janela de 24h fechada)'
@@ -920,10 +1028,18 @@ class AIService:
             if m.get('kind') == 'media' and m.get('by') == 'consultant': who = 'CONSULTOR · ÁUDIO (transcrição)'
             if m.get('by') == 'consultant' and m.get('kind') != 'resource': cons.append(str(m.get('text', '')))
             tr.append('[%s] %s: %s' % (safe_text(m.get('time'), 20), who, safe_text(m.get('text'), 1500)))
+            reference = evaluation_price_reference(m.get('priceReference')) if m.get('by') == 'consultant' else None
+            if reference:
+                price_at_message[len(tr)] = reference
         acts = ['- ' + safe_text(a, 200) for a in (body.get('actions') or [])[-140:]]
         transcript = '\n'.join(tr)[-45000:]
+        transcript_with_prices = '\n'.join(
+            line + ('\n  REFERÊNCIA DA MENSAGEM (sistema, não enviada): ' + json.dumps(price_at_message[i], ensure_ascii=False)
+                    if i in price_at_message else '')
+            for i, line in enumerate(tr, 1)
+        )[-45000:]
         user = '<dados>\n%s\n</dados>\n<transcricao>\n%s\n</transcricao>\n<acoes>\n%s\n</acoes>\nAvalie os oito critérios, liste as mensagens a melhorar e as exemplares, e responda apenas com o JSON do esquema.' % (
-            json.dumps(dados, ensure_ascii=False), transcript, '\n'.join(acts)[-12000:])
+            json.dumps(dados, ensure_ascii=False), transcript_with_prices, '\n'.join(acts)[-12000:])
         msgs = [{'role': 'system', 'content': self.prompt_eval}, {'role': 'system', 'content': 'REFERÊNCIA INSTITUCIONAL:\n' + self.kb_internal}]
         ex = self.eval_examples()
         if ex: msgs.append({'role': 'system', 'content': 'REFERÊNCIAS DE BOAS E MÁS PRÁTICAS (atendimentos anteriores; não são deste caso):\n' + json.dumps(ex, ensure_ascii=False)})
