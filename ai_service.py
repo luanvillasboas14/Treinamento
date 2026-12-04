@@ -17,7 +17,7 @@ import urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VERSION = 'AV3-IA-2.1'
+VERSION = 'AV3-IA-2.2'
 
 def _env(name, default=''):
     return os.getenv(name, default).strip()
@@ -136,19 +136,47 @@ CANDIDATE_SCHEMA = {
                    'properties': {'tipo': {'type': 'string', 'enum': ['audio', 'foto', 'documento', 'figurinha']}, 'conteudo': {'type': 'string'}}}},
     }}
 MEDIA_LABEL = {'audio': 'áudio', 'foto': 'foto', 'documento': 'documento', 'figurinha': 'figurinha'}
+# V25.16 · critérios que sempre se aplicam (há conversa); os demais podem ficar "não se aplica" e saem da média.
+ALWAYS_APPLY = {'Comunicação e oratória', 'Clareza nas explicações', 'Humanização dos atendimentos', 'Atenção aos detalhes'}
+CRITICAL_TYPES = ['informacao_incorreta', 'promessa_sem_respaldo', 'preco_ou_condicao_inventada', 'oferta_indisponivel_como_disponivel',
+                  'pressao_ou_desrespeito', 'pedido_de_senha_ou_dado_indevido']
+CRITICAL_LABEL = {'informacao_incorreta': 'Informação incorreta', 'promessa_sem_respaldo': 'Promessa sem respaldo',
+                  'preco_ou_condicao_inventada': 'Preço ou condição inventada', 'oferta_indisponivel_como_disponivel': 'Oferta indisponível apresentada como disponível',
+                  'pressao_ou_desrespeito': 'Pressão ou desrespeito', 'pedido_de_senha_ou_dado_indevido': 'Pedido de senha ou dado indevido'}
+# V25.16 · quando o candidato pergunta o preço por conta própria (número de respostas antes), por arquétipo.
+PRICE_TURNS = {'resistente_preco': 0, 'apressado': 0, 'objetivo': 1, 'interessado': 2, 'desconfiado': 2, 'indeciso': 3, 'pouco_comunicativo': 4}
+# V25.16 · preocupação por trás da objeção dita (só aparece se o consultor investigar).
+LAYERS = {'resistente_preco': 'medo de começar e não conseguir pagar até o fim se a mensalidade subir',
+          'desconfiado': 'já teve uma experiência ruim com um curso on-line e tem medo de cair em promessa que não se cumpre',
+          'indeciso': 'insegurança de não dar conta dos estudos depois de muito tempo sem estudar',
+          'interessado': 'receio de não conseguir conciliar o curso com o trabalho e a família',
+          'apressado': 'precisa do diploma para uma promoção no trabalho e tem medo de atrasar',
+          'objetivo': 'quer ter certeza de que o diploma EAD/semipresencial vale igual ao presencial',
+          'pouco_comunicativo': 'vergonha de perguntar coisas básicas sobre como funciona o estudo a distância'}
+FACTOR_TEXT = {
+    'conjuge': 'Antes de autorizar, você precisa conversar em casa (com quem divide as contas com você). Diga isso com naturalidade e combine um retorno; só autorize num próximo contato, depois de conversar.',
+    'salario': 'Antes de autorizar, conte que só consegue pagar a primeira cobrança depois que o salário cair (dia 5) e pergunte se dá para esperar ou como fica.',
+    'concorrente': 'Antes de autorizar, conte que outra faculdade te ligou hoje oferecendo um valor menor e pergunte por que você deveria ficar com a Cruzeiro do Sul.'}
+INCIDENT_TEXT = {
+    'cpf_errado': 'Sem perceber, você digitou o CPF errado no formulário. Se o consultor disser que o CPF não foi encontrado ou pedir para conferir, peça desculpa e mande o certo.',
+    'rg_ilegivel': 'A primeira foto do RG que você mandou saiu borrada (você não percebeu). Se o consultor reclamar, peça desculpa e diga que manda outra.'}
+REPUTATION_ASK = 'Em algum momento natural desta resposta, pergunte sobre a reputação da faculdade (escolha UMA: se o curso é reconhecido pelo MEC, se o diploma vale igual ao presencial, ou se é verdade o que viu no Reclame Aqui). Faça isso só uma vez na conversa.'
+REPUTATION_RE = re.compile(r'(\bmec\b|reclame|reconhecid|diploma (vale|e valido|tem validade)|nota (do|no) mec)')
 EVAL_SCHEMA = {
     'type': 'object', 'additionalProperties': False,
-    'required': ['criterios', 'pontos_positivos', 'pontos_negativos', 'resumo', 'conversao_possivel', 'mensagens_a_melhorar', 'mensagens_exemplares'],
+    'required': ['criterios', 'pontos_positivos', 'pontos_negativos', 'resumo', 'conversao_possivel', 'mensagens_a_melhorar', 'mensagens_exemplares', 'erros_criticos'],
     'properties': {
         'criterios': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False,
-                      'required': ['criterio', 'nota', 'justificativa', 'evidencia', 'melhoria'],
-                      'properties': {'criterio': {'type': 'string', 'enum': CRITERIA}, 'nota': {'type': 'number'},
+                      'required': ['criterio', 'aplica', 'nota', 'justificativa', 'evidencia', 'melhoria'],
+                      'properties': {'criterio': {'type': 'string', 'enum': CRITERIA}, 'aplica': {'type': 'boolean'}, 'nota': {'type': 'number'},
                                      'justificativa': {'type': 'string'}, 'evidencia': {'type': 'string'}, 'melhoria': {'type': 'string'}}}},
         'pontos_positivos': _str_list, 'pontos_negativos': _str_list, 'resumo': {'type': 'string'}, 'conversao_possivel': {'type': 'boolean'},
         'mensagens_a_melhorar': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['trecho', 'problema', 'criterio', 'sugestao'],
                                  'properties': {'trecho': {'type': 'string'}, 'problema': {'type': 'string'}, 'criterio': {'type': 'string', 'enum': CRITERIA}, 'sugestao': {'type': 'string'}}}},
         'mensagens_exemplares': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['trecho', 'motivo'],
                                  'properties': {'trecho': {'type': 'string'}, 'motivo': {'type': 'string'}}}},
+        'erros_criticos': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['tipo', 'trecho', 'explicacao'],
+                           'properties': {'tipo': {'type': 'string', 'enum': CRITICAL_TYPES}, 'trecho': {'type': 'string'}, 'explicacao': {'type': 'string'}}}},
     }}
 
 class AIError(Exception):
@@ -298,6 +326,29 @@ def same_day_return_delays(text, local_time):
                 hour += 12
             delays.append(hour*60+minute-now_min)
     return delays
+
+def day_of(minute):
+    """Dia da simulação (o minuto 0 é 09:00 do primeiro dia)."""
+    return int((float(minute) + 9 * 60) // 1440)
+
+def hour_of(clock_time):
+    m = re.fullmatch(r'(\d{1,2}):(\d{2})', str(clock_time or ''))
+    return (int(m.group(1)) * 60 + int(m.group(2))) if m else None
+
+def minutes_until(clock_time, target):
+    now = hour_of(clock_time)
+    return 0 if now is None else (target - now) % 1440
+
+def agenda(persona, clock_time):
+    """'noite' (22h–7h), 'trabalho' (dentro do horário da rotina, fora do almoço) ou 'livre'."""
+    now = hour_of(clock_time)
+    if now is None: return 'livre'
+    if now >= 22 * 60 or now < 7 * 60: return 'noite'
+    m = re.search(r'(\d{1,2})\s*h?\s*(?:as|a|ate|-)\s*(\d{1,2})\s*h', norm(persona.get('rotina')))
+    if m:
+        start, end = int(m.group(1)) * 60, int(m.group(2)) * 60
+        if start <= now < end and not (12 * 60 <= now < 13 * 60): return 'trabalho'
+    return 'livre'
 
 def empty_memory():
     return {'duvidas_esclarecidas': [], 'objecoes_pendentes': [], 'compromissos': [], 'humor': None, 'interesse': None, 'intencao': None,
@@ -504,7 +555,7 @@ class AIService:
     def style_examples(self, persona, n=2):
         ex = [e for e in (self.examples.get('exemplos') or []) if e.get('perfil') == persona.get('arquetipo')] or (self.examples.get('exemplos') or [])
         out = []
-        for e in ex[:n]:
+        for e in self.rng.sample(ex, min(n, len(ex))):
             out.append(' | '.join(t['texto'] for t in e.get('trechos', []) if t.get('papel') == 'aluno'))
         return [x for x in out if x]
 
@@ -600,7 +651,9 @@ class AIService:
         clock_time = body.get('clockTime')
         if clock_time:
             extra.append('Hora atual da simulação: %s. Qualquer retorno para hoje precisa ser posterior a este horário. Quando o horário já passou, proponha outra hora futura ou diga explicitamente amanhã.' % safe_text(clock_time, 5))
-        if commercial and not mem['preco_perguntado'] and not mem['preco_informado'] and mem['respostas'] >= self.cfg.price_after_turns and not op.get('closed'):
+        knows_price = 'r$' in norm(persona.get('conhecimento_produto'))
+        price_turns = persona.get('pergunta_preco_apos', PRICE_TURNS.get(persona.get('arquetipo'), self.cfg.price_after_turns))
+        if commercial and not knows_price and not mem['preco_perguntado'] and not mem['preco_informado'] and mem['respostas'] >= int(price_turns) and not op.get('closed'):
             extra.append('Nesta resposta, pergunte de forma natural quanto vai custar (mensalidade e, se fizer sentido, se tem taxa de matrícula). Faz parte do seu jeito, ninguém te falou o valor ainda.')
         answered = [TOPIC_LABEL[q['tema']] for q in mem['perguntas'] if q['status'] == 'respondida'] + [TOPIC_LABEL[t] for t in explained_topics(body.get('transcript'))]
         if answered: extra.append('Assuntos que o consultor JÁ respondeu (não pergunte de novo; se quiser, comente ou siga para outro ponto): ' + '; '.join(sorted(set(answered))) + '.')
@@ -635,6 +688,27 @@ class AIService:
         elif sum_cfg and not s['ativo'] and not s['concluido'] and commercial and mem['respostas'] + 1 >= int(sum_cfg.get('apos_respostas', 2)) and not op.get('closed'):
             mode['vanish_start'] = True
             extra.append('Depois desta resposta você vai sumir por um tempo (correria, esqueceu, ficou sem tempo). Responda normalmente agora, sem avisar que vai sumir.')
+        # V25.16: rotina (trabalho/noite), reputação, retomada em outro dia, fatores externos e imprevistos
+        mode['agenda'] = agenda(persona, clock_time)
+        if mode['agenda'] == 'noite': mode['ate_manha'] = minutes_until(clock_time, 7 * 60)
+        if mode['agenda'] == 'trabalho':
+            extra.append('Agora (%s) você está na sua rotina (%s). Responda curto, do celular, ou diga que vê com calma mais tarde; não precisa resolver tudo agora.' % (safe_text(clock_time, 5), safe_text(persona.get('rotina'), 80)))
+        real = body.get('realism') if isinstance(body.get('realism'), dict) else {}
+        if commercial and (real.get('reputacao') or persona.get('arquetipo') == 'desconfiado') and not mem.get('reputacao_perguntada') and mem['respostas'] >= 2 and not op.get('closed'):
+            extra.append(REPUTATION_ASK); mode['ask_reputation'] = True
+        last_client = next((m for m in reversed(history) if m.get('by') == 'client' and isinstance(m.get('minute'), (int, float))), None)
+        now = body.get('clockMinute')
+        if last_client and isinstance(now, (int, float)) and day_of(now) > day_of(last_client['minute']) and mem.get('dia_retomado') != day_of(now):
+            mode['new_day'] = day_of(now)
+            extra.append('Já é outro dia desde a sua última mensagem. Retome como quem volta depois ("oi, lembra de mim? falei com vc ontem sobre..."). Você pode ter esquecido um detalhe pequeno (ex.: o valor exato) e pedir para confirmar de leve.')
+        factor = real.get('fator')
+        if commercial and factor in FACTOR_TEXT and op.get('proposal') and not (op.get('authorized') or op.get('authAvailable')) and not mem.get('fator_usado') and not op.get('closed'):
+            extra.append(FACTOR_TEXT[factor]); mode['use_factor'] = True
+        inc = real.get('incidente')
+        if inc in INCIDENT_TEXT and not (inc == 'rg_ilegivel' and not real.get('rg_borrado_enviado')) and not (inc == 'cpf_errado' and real.get('cpf_corrigido')):
+            extra.append(INCIDENT_TEXT[inc])
+        if 'incidente' in types:
+            extra.append('Aconteceu um imprevisto (veja o gatilho). Conte ao consultor com as suas palavras, do seu jeito, e siga a orientação do gatilho.')
         # V25.3: jeito real de escrever e mídia
         estilo = persona.get('estilo_escrita') or []
         if estilo: extra.append('Seu jeito de escrever no WhatsApp: ' + '; '.join(estilo) + '.')
@@ -659,6 +733,12 @@ class AIService:
             'informacao_pessoal_relevante': safe_text(sc.get('hidden'), 400),
             'perfil': {k: v for k, v in persona.items() if k not in ('sumico', 'esquece_de_avisar', 'manda_midia')},
         }
+        prof = body.get('profile') if isinstance(body.get('profile'), dict) else {}
+        dados = {k: safe_text(prof.get(k), 60) for k in ('cidade', 'nascimento', 'ensino_medio', 'email', 'cpf_digitado_no_formulario', 'cpf_correto') if prof.get(k)}
+        if dados: ficha['dados_pessoais (os mesmos do formulário; use estes, não invente outros)'] = dados
+        layer = persona.get('preocupacao_por_tras') or LAYERS.get(persona.get('arquetipo'))
+        if layer and (sc.get('type') not in NON_COMMERCIAL):
+            ficha['preocupacao_por_tras_da_objecao'] = layer + ' (só revele se o consultor perguntar de forma aberta e acolhedora o que te preocupa ou por que; até lá, fale só da preocupação principal)'
         state = {
             'relogio': safe_text(body.get('clock'), 30),
             'o_que_voce_ja_recebeu_ou_fez': self._known_resources(op, body.get('level')),
@@ -707,7 +787,7 @@ class AIService:
                     before, after = n[max(0, mt.start() - 18):mt.start()], n[mt.end():mt.end() + 2]
                     if re.search(r'\b(nao|nem|ainda nao|sem)\b\s*(\w+\s*){0,2}$', before) or after.startswith('?'): continue
                     out.append((i, 'afirmou %s que não aconteceu' % name)); break
-            if is_question(m):
+            if is_question(m) and not mode.get('new_day'):
                 explained = explained_topics(body.get('transcript'), FACT_TOPICS)
                 for t in topics_of(m):
                     q = next((x for x in mem['perguntas'] if x['tema'] == t), None)
@@ -817,6 +897,12 @@ class AIService:
         if any(decision_postponed(m) for m in reply['mensagens']):
             mem['adiamentos_decisao'] = mem.get('adiamentos_decisao',0) + 1
         mem.update(humor=reply['humor'], interesse=reply['interesse'], intencao=reply['intencao'])
+        said_all = norm(' '.join(reply['mensagens'] + [x['conteudo'] for x in reply.get('anexos') or [] if x['tipo'] == 'audio']))
+        if REPUTATION_RE.search(said_all): mem['reputacao_perguntada'] = True
+        if mode.get('use_factor') and reply['mensagens']: mem['fator_usado'] = True
+        if mode.get('new_day') and reply['mensagens']: mem['dia_retomado'] = mode['new_day']
+        layer = persona.get('preocupacao_por_tras') or LAYERS.get(persona.get('arquetipo'))
+        if layer and similar(said_all, layer) >= 0.25: mem['camada_revelada'] = True
         # esquecimento: tira o evento desta vez e guarda para confirmar depois
         claim_of = {'preencher_formulario': 'formulario', 'realizar_pagamento': 'pagamento', 'concluir_prova': 'prova', 'concluir_redacao': 'redacao'}
         said = norm(' '.join(reply['mensagens']))
@@ -849,7 +935,11 @@ class AIService:
         if not reply['mensagens']: return 0
         lo, hi = self.delay_range(persona)
         model = min(max(reply['atraso_minutos'], lo), hi)
-        return int(round((model + self.rng.randint(lo, hi)) / 2))
+        delay = int(round((model + self.rng.randint(lo, hi)) / 2))
+        # V25.16: no trabalho, a maioria das respostas demora mais; de madrugada, só de manhã.
+        if mode.get('agenda') == 'trabalho' and self.rng.random() < 0.6: delay = max(delay, self.rng.randint(15, 45))
+        elif mode.get('agenda') == 'noite': delay = max(delay, mode.get('ate_manha', 0) + self.rng.randint(0, 60))
+        return delay
 
     def _validate_eval(self, raw, transcript_text, consultant_text):
         if not isinstance(raw, dict) or not isinstance(raw.get('criterios'), list): raise AIError(502, 'api_json_invalido', 'Avaliação fora do formato.', True)
@@ -864,7 +954,8 @@ class AIService:
                 ev_n = norm(ev.strip('"“”\''))
                 if ev and ev_n and not ev_n.startswith('sem evidencia') and ev_n[:40] not in norm(transcript_text):
                     ev = '(paráfrase) ' + ev
-                by[name] = {'name': name, 'score': round(max(0.0, min(10.0, score)), 1), 'reason': clip(c.get('justificativa', ''), 600),
+                applies = name in ALWAYS_APPLY or c.get('aplica') is not False
+                by[name] = {'name': name, 'score': round(max(0.0, min(10.0, score)), 1), 'applies': applies, 'reason': clip(c.get('justificativa', ''), 600),
                             'evidence': ev, 'improvement': clip(c.get('melhoria', ''), 600)}
         if len(by) != 8: raise AIError(502, 'avaliacao_incompleta', 'A IA não avaliou os oito critérios.', True)
         lst = lambda k: [clip(str(x), 300) for x in (raw.get(k) or []) if str(x).strip()][:5]
@@ -879,7 +970,14 @@ class AIService:
                             'criterion': m.get('criterio') if m.get('criterio') in CRITERIA else '', 'suggestion': clip(m.get('sugestao', ''), 700)})
         exemplary = [{'excerpt': clip(m['trecho'], 500), 'verbatim': found(m['trecho']), 'reason': clip(m.get('motivo', ''), 400)}
                      for m in (raw.get('mensagens_exemplares') or [])[:5] if isinstance(m, dict) and str(m.get('trecho', '')).strip()]
+        # Erro crítico só vale com trecho copiado de uma mensagem do consultor (evita punição por alucinação).
+        critical, discarded = [], 0
+        for e in (raw.get('erros_criticos') or [])[:6]:
+            if not isinstance(e, dict) or e.get('tipo') not in CRITICAL_TYPES or not str(e.get('trecho', '')).strip(): continue
+            if not found(e['trecho']): discarded += 1; continue
+            critical.append({'type': e['tipo'], 'label': CRITICAL_LABEL[e['tipo']], 'excerpt': clip(e['trecho'], 400), 'explanation': clip(e.get('explicacao', ''), 400)})
         return {'criteria': [by[n] for n in CRITERIA], 'positive': lst('pontos_positivos'), 'negative': lst('pontos_negativos'),
+                'criticalErrors': critical, 'criticalDiscarded': discarded,
                 'summary': clip(raw.get('resumo', ''), 900), 'conversionPossible': bool(raw.get('conversao_possivel')),
                 'messagesToImprove': improve, 'exemplaryMessages': exemplary}
 
@@ -1006,7 +1104,7 @@ class AIService:
             row = c.execute('SELECT memory FROM ai_memory WHERE session_id=? AND lead_id=?', (sid, lead)).fetchone()
         return {'ok': True, 'memory': json.loads(row[0]) if row else None}
 
-    def _eval_messages(self, body):
+    def _eval_messages(self, body, signals=None):
         sc = body.get('scenario') or {}
         pricing = body.get('pricing')
         if not isinstance(pricing, dict):
@@ -1019,6 +1117,10 @@ class AIService:
                  'condicoes_enviadas_na_proposta': evaluation_price_reference(pricing.get('proposal')),
                  'alertas_automaticos_do_sistema (podem ter falso positivo)': [safe_text(f, 120) for f in (body.get('flags') or [])][:10],
                  'estado_operacional_final': {k: v for k, v in (body.get('operational') or {}).items() if isinstance(v, (bool, int, str))}}
+        if signals: dados['sinais_do_candidato (registro automático do personagem; confirme na transcrição antes de usar)'] = signals
+        real = body.get('realism') if isinstance(body.get('realism'), dict) else {}
+        events = [safe_text(x, 160) for x in (real.get('eventos') or [])][:6]
+        if events: dados['imprevistos_e_fatores_do_caso (gerados pelo simulador)'] = events
         tr, cons, price_at_message = [], [], {}
         for m in (body.get('transcript') or [])[-140:]:
             who = {'client': 'CANDIDATO', 'consultant': 'CONSULTOR', 'event': 'SISTEMA', 'bot': 'ROBÔ (automação antes do consultor)'}.get(m.get('by'))
@@ -1046,6 +1148,16 @@ class AIService:
         msgs.append({'role': 'user', 'content': user})
         return msgs, transcript, '\n'.join(cons)
 
+    def _eval_signals(self, sid, lead):
+        """V25.16: o que a memória do candidato registrou (perguntas sem resposta, objeções pendentes, estado final)."""
+        mem = self.load_memory(sid, lead)
+        if not mem.get('respostas'): return None
+        pend = [{'tema': TOPIC_LABEL.get(q['tema'], q['tema']), 'pergunta': clip(q.get('texto', ''), 160), 'situacao': 'sem resposta' if q['status'] == 'pendente' else 'respondida em parte'}
+                for q in mem.get('perguntas', []) if q.get('status') in ('pendente', 'parcial')][:8]
+        return {'perguntas_do_candidato_sem_resposta_completa': pend, 'objecoes_pendentes_no_fim': mem.get('objecoes_pendentes', [])[:6],
+                'interesse_final_0a10': mem.get('interesse'), 'humor_final': mem.get('humor'), 'intencao_final': mem.get('intencao'),
+                'preocupacao_por_tras_revelada': bool(mem.get('camada_revelada'))}
+
     def evaluate(self, body):
         sid, row, lead, turn = self._common(body, 'eval')
         cached = self._cached(sid, turn)
@@ -1059,7 +1171,7 @@ class AIService:
             if cached: return dict(cached, duplicate=True, usage=self.usage(sid))
             with self._db() as c: row = c.execute('SELECT calls, tokens_in, tokens_out, cost FROM ai_sessions WHERE id=?', (sid,)).fetchone()
             self._check_budget(row)
-            msgs, transcript, consultant_text = self._eval_messages(body)
+            msgs, transcript, consultant_text = self._eval_messages(body, self._eval_signals(sid, lead))
             if self.cfg.provider == 'mock': raw, tin, tout = mock_eval(body), 0, 0; self._add_usage(sid, 0, 0)
             else: raw, tin, tout = self._complete(sid, msgs, 'avaliacao_comercial', EVAL_SCHEMA, self.cfg.max_tokens_eval, self.cfg.eval_model)
             ev = self._validate_eval(raw, transcript, consultant_text)
@@ -1131,6 +1243,13 @@ def mock_candidate(body, mem=None, extra=None):
         say('como não tive retorno, resolvi deixar pra depois'); out['intencao'] = 'desistir'; return out
     if 'cobranca' in trig:
         say('oi, ainda consegue me ajudar?'); out['humor'] = 'ansioso'; return out
+    if 'incidente' in trig:
+        if 'cpf' in det: say('nossa, acho que digitei errado o cpf, vou conferir')
+        elif 'link' in det: say('o link da prova não abre aqui, dá erro')
+        elif 'e-mail' in det or 'email' in det: say('não chegou nada no meu e-mail')
+        elif 'pagamento' in det or 'pix' in det or 'cartao' in det: say('deu erro na hora de pagar, pode mandar outro?')
+        else: say('deu um probleminha aqui')
+        return out
     if 'lembrete' in trig and 'cobranca pendente' in det:
         if op.get('billed') and not op.get('paid') and not op.get('closed'):
             say('pronto, paguei! pode conferir?'); ev('realizar_pagamento')
@@ -1174,9 +1293,10 @@ def mock_eval(body):
     crit = []
     for i, n in enumerate(CRITERIA):
         s = max(0.0, min(10.0, base + (0.5 if i % 2 else -0.5)))
-        crit.append({'criterio': n, 'nota': round(s, 1), 'justificativa': 'Avaliação simulada localmente (sem IA real).',
+        crit.append({'criterio': n, 'aplica': not (n == 'Follow-up e recuperação de leads' and 'retorn' not in allt), 'nota': round(s, 1), 'justificativa': 'Avaliação simulada localmente (sem IA real).',
                      'evidencia': ' '.join(first.split()[:12]) or 'Sem evidência na conversa', 'melhoria': 'Teste — configure a OpenAI para correção real.'})
     improve = [{'trecho': m, 'problema': 'Mensagem curta sem próximo passo (simulado).', 'criterio': 'Condução e fechamento de vendas', 'sugestao': m + ' Posso te enviar o formulário agora?'} for m in msgs if len(m) < 80][:2]
     return {'criterios': crit, 'pontos_positivos': ['Respondeu ao candidato.'] if msgs else [], 'pontos_negativos': ['Correção simulada.'],
             'resumo': 'Correção gerada pelo simulador local para testes.', 'conversao_possivel': 'inscri' in allt,
-            'mensagens_a_melhorar': improve, 'mensagens_exemplares': [{'trecho': first, 'motivo': 'Abertura cordial (simulado).'}] if first else []}
+            'mensagens_a_melhorar': improve, 'mensagens_exemplares': [{'trecho': first, 'motivo': 'Abertura cordial (simulado).'}] if first else [],
+            'erros_criticos': [{'tipo': 'promessa_sem_respaldo', 'trecho': m, 'explicacao': 'Prometeu valor fixo (simulado).'} for m in msgs if 'nunca muda' in norm(m)][:1]}

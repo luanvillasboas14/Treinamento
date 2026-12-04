@@ -57,7 +57,9 @@ class DocumentoObrigatorio(unittest.TestCase):
         self.assertIn('id==="enroll"&&!(l.portal?.dataOk&&l.portal?.docsOk)', HTML)
 
     def test_candidato_envia_foto_quando_pedem(self):
-        self.assertIn('media:{tipo:"foto",docKind:"id",conteudo:"Foto do RG (frente e verso)', HTML)
+        # V25.16: o texto da foto passou para rgPhotoText (pode sair borrada uma vez, como imprevisto)
+        self.assertIn('media:{tipo:"foto",docKind:"id",conteudo:rgPhotoText(s,l)}', HTML)
+        self.assertIn("'Foto do RG (frente e verso), dados legíveis — documento fictício'", HTML)
         self.assertIn('aluno_envia_documento:20', HTML)
 
 
