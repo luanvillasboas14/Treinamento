@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.11",
+  "versao": "KB-V25-1.12",
   "aviso": "Base de treinamento. Parte das ofertas usa a condição de referência do cadastro Bwipo em 04/12/2026, identificada no campo condicao_bwipo. As demais condições financeiras, endereços, grades e calendários do exercício são simulados. Mantenha os IDs do catálogo referenciados pelos cenários.",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -2988,10 +2988,16 @@
       "id": 50,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 341.1,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 379.0,
+        "mensal": 341.1,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Ciências Biológicas 2.0",
@@ -3373,10 +3379,16 @@
       "id": 67,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 416.88,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 463.2,
+        "mensal": 416.88,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Engenharia Ambiental",
@@ -3414,10 +3426,16 @@
       "id": 69,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 378.99,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Engenharia Ambiental (P/ Egresso Eng Prod Elétrica Mecânica)\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 421.1,
+        "mensal": 378.99,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Engenharia Ambiental 2.0 (Para Egressos de Eng. Civil)",
@@ -3431,10 +3449,16 @@
       "id": 70,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 378.99,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Engenharia Ambiental (P/ Egresso Eng Civil)\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 421.1,
+        "mensal": 378.99,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Engenharia Ambiental 2.0 (Para Egressos de Gestão Ambiental)",
@@ -3448,10 +3472,16 @@
       "id": 71,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 378.99,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Engenharia Ambiental (P/ Egresso De Gestão Ambiental)\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 421.1,
+        "mensal": 378.99,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Engenharia de Computação",
@@ -3488,10 +3518,16 @@
       "id": 73,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 388.53,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Engenharia De Produção (P/ Egresso Civil, Elétrica Mecânica)\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 431.7,
+        "mensal": 388.53,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Engenharia de Produção 2.0 (P/ Egressos de Eng. Ambiental",
@@ -3505,10 +3541,16 @@
       "id": 74,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 388.53,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Engenharia De Produção (P/ Egresso Eng Ambiental)\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 431.7,
+        "mensal": 388.53,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Engenharia de Produção 2.0 (Para Egressos de CST em GPI)",
@@ -3522,10 +3564,16 @@
       "id": 75,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 388.53,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Engenharia De Produção (P/ Egresso Cst Em Gpi)\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 431.7,
+        "mensal": 388.53,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Engenharia de Software",
@@ -3634,10 +3682,16 @@
       "id": 80,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 131.6,
+      "confirmacao": "Valor da mensagem do produto no Bwipo em 04/12/2026 (a cota tem título de 10%, mas está cadastrada com 50%: R$ 131,60 sobre R$ 263,20). Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
-      "turno": "Flexível"
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 263.2,
+        "mensal": 131.6,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Filosofia",
@@ -3766,10 +3820,16 @@
       "id": 86,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 255.78,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 284.2,
+        "mensal": 255.78,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Form. Ped. Grad. Não Licenciados em Filosofia",
@@ -3783,10 +3843,16 @@
       "id": 87,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 234.9,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 261.0,
+        "mensal": 234.9,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Form. Ped. Grad. Não Licenciados em Geografia",
@@ -3800,10 +3866,16 @@
       "id": 88,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 255.78,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 284.2,
+        "mensal": 255.78,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Form. Ped. Grad. Não Licenciados em História",
@@ -3817,10 +3889,16 @@
       "id": 89,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 255.78,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 284.2,
+        "mensal": 255.78,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Form. Ped. Grad. Não Licenciados em Letras - Português e Inglês",
@@ -3834,10 +3912,16 @@
       "id": 90,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 255.78,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 284.2,
+        "mensal": 255.78,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Fotografia",
@@ -3966,10 +4050,16 @@
       "id": 96,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 293.76,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "turno": "A confirmar",
-      "campus": null
+      "campus": null,
+      "condicao_bwipo": {
+        "base": 326.4,
+        "mensal": 293.76,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Gestão Ambiental",
@@ -4052,10 +4142,16 @@
       "id": 100,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 142.02,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
-      "turno": "Flexível"
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 157.8,
+        "mensal": 142.02,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Gestão de Eventos",
@@ -4115,10 +4211,16 @@
       "id": 103,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 142.02,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Serviços Jurídicos e Notariais\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
-      "turno": "Flexível"
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 157.8,
+        "mensal": 142.02,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Gestão de Tecnologia da Informação",
@@ -4132,10 +4234,16 @@
       "id": 104,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 170.46,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Gestão da Tecnologia da Informação\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
-      "turno": "Flexível"
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 189.4,
+        "mensal": 170.46,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Gestão de Turismo",
@@ -4379,10 +4487,16 @@
       "id": 115,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 180.0,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Perícia Judicial e Extrajudicial\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
-      "turno": "Flexível"
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 200.0,
+        "mensal": 180.0,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Jogos Digitais",
@@ -4695,9 +4809,9 @@
       ],
       "id": 129,
       "nivel": "Graduação",
-      "disponivel": true,
+      "disponivel": false,
       "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "confirmacao": "Catálogo público confirmado, mas sem produto cadastrado no Bwipo em 04/12/2026; oferta indisponível no exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível"
     },
@@ -4897,10 +5011,16 @@
       "id": 138,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado; preço e oferta no polo a consultar.",
+      "mensalidade": 189.45,
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Cibersegurança\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
-      "turno": "Flexível"
+      "turno": "Flexível",
+      "condicao_bwipo": {
+        "base": 210.5,
+        "mensal": 189.45,
+        "inicial": 49,
+        "cota": "Balcão | Comercial 10%PS/5%DS"
+      }
     },
     {
       "curso": "Segurança da Informação",

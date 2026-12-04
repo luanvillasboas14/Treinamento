@@ -25,7 +25,20 @@ class NossosPolos(unittest.TestCase):
 
     def test_lista_na_base(self):
         self.assertEqual({p['nome'] for p in KB['polos']}, NOSSOS)
-        self.assertEqual(KB['versao'], 'KB-V25-1.11')
+        self.assertEqual(KB['versao'], 'KB-V25-1.12')
+
+    def test_graduacoes_disponiveis_tem_preco(self):
+        # Nenhuma graduação disponível fica "a consultar": todas têm a condição do Bwipo.
+        pendentes = [o['curso'] for o in KB['catalogo']
+                     if o.get('disponivel') and o.get('nivel') != 'Pós-graduação' and o.get('mensalidade') is None]
+        self.assertEqual(pendentes, [])
+        bio = next(o for o in KB['catalogo'] if o['id'] == 50)
+        self.assertEqual((bio['condicao_bwipo']['base'], bio['mensalidade'], bio['condicao_bwipo']['inicial']), (379.0, 341.1, 49))
+        self.assertFalse(next(o for o in KB['catalogo'] if o['id'] == 129)['disponivel'])  # sem produto no Bwipo
+
+    def test_proposta_exige_produto_vinculado(self):
+        self.assertIn("if(!l.products?.length)return deny('Vincule uma oferta antes da proposta.')", HTML)
+        self.assertIn("'Então, ficou assim:\\n'", HTML)
 
     def test_polo_filtrado_pela_cidade(self):
         self.assertIn('const poles=poles_all().filter(p=>loc.cidade&&poleCity(p)===loc.cidade);', HTML)

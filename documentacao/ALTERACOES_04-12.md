@@ -76,6 +76,37 @@ Quando o cadastro tem preço, cota, descrição comercial, duração ou grau div
 
 [Modelos internos do Bwipo](https://comercialcruzeiro.bwipo.com/settings/message-models?tab=internal) · [Produtos no Bwipo](https://comercialcruzeiro.bwipo.com/settings/products)
 
+## Ajuste posterior (04/12/2026, KB-V25-1.12)
+
+**Proposta.** A mudança da proposta foi desfeita. Ela volta a exigir uma oferta vinculada ao negócio no CRM ("Vincule uma oferta antes da proposta.") e a usar o formato "Então, ficou assim:". Também continua barrando um produto diferente do curso da inscrição.
+
+**Preços.** As 20 graduações listadas acima receberam a condição do cadastro do Bwipo (consulta somente leitura em 04/12/2026). A regra é a das outras ofertas conferidas:
+
+- mensalidade = valor anunciado na mensagem do produto (cota Balcão | Comercial 10%PS/5%DS);
+- primeira mensalidade = R$ 49,00.
+
+| Curso | Base | Mensalidade |
+|---|---|---|
+| Ciências Biológicas (Bacharelado) | 379,00 | 341,10 |
+| Educação Física - Licenciatura | 463,20 | 416,88 |
+| Engenharia Ambiental 2.0 (3 variantes para egressos) | 421,10 | 378,99 |
+| Engenharia de Produção 2.0 (3 variantes para egressos) | 431,70 | 388,53 |
+| Estudos Teóricos Psicanalíticos e Sociais | 263,20 | 131,60 |
+| Form. Ped. Não Licenciados: Biologia, Geografia, História, Letras | 284,20 | 255,78 |
+| Form. Ped. Não Licenciados: Filosofia | 261,00 | 234,90 |
+| Gerontologia | 326,40 | 293,76 |
+| Gestão de Cooperativas | 157,80 | 142,02 |
+| Gestão de Serviços Judiciais e Notariais (no Bwipo: Serviços Jurídicos e Notariais) | 157,80 | 142,02 |
+| Gestão de Tecnologia da Informação | 189,40 | 170,46 |
+| Investigação e Perícia Judicial (no Bwipo: Perícia Judicial e Extrajudicial) | 200,00 | 180,00 |
+| Segurança Cibernética (no Bwipo: Cibersegurança) | 210,50 | 189,45 |
+
+Observações:
+
+- **Estudos Teóricos Psicanalíticos e Sociais.** A mensagem do produto anuncia R$ 131,60, porque a cota de título 10% está cadastrada com 50%. O exercício usa o valor anunciado, que é o que o consultor envia ao candidato.
+- **Gestão de Cooperativas.** Hoje a cota e a mensagem do produto mostram o mesmo valor, R$ 142,02.
+- **Produção Multimídia.** Não há produto no Bwipo, então o curso fica indisponível no exercício, sem preço inventado.
+
 ## Fontes públicas consultadas
 
 - [Catálogo oficial de graduação](https://cursos.cruzeirodosulvirtual.com.br/graduacao)

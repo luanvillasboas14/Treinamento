@@ -58,8 +58,13 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(known['condicao_bwipo']['base'], 200)
         self.assertEqual(known['condicao_bwipo']['inicial'], 49)
         self.assertTrue(known['fonte_url'].startswith('https://cursos.cruzeirodosulvirtual.com.br/'))
-        conflict = next(o for o in offers if o['curso'] == 'Gestão de Cooperativas')
-        self.assertIsNone(conflict['mensalidade'])
+        # Conferido no Bwipo em 04/12/2026: base 157,80, cota 10% = 142,02 (mesmo valor da mensagem do produto).
+        coop = next(o for o in offers if o['curso'] == 'Gestão de Cooperativas')
+        self.assertEqual((coop['condicao_bwipo']['base'], coop['mensalidade']), (157.8, 142.02))
+        # Curso sem produto no Bwipo não recebe preço inventado: fica indisponível.
+        sem_produto = next(o for o in offers if o['curso'] == 'Produção Multimídia')
+        self.assertIsNone(sem_produto['mensalidade'])
+        self.assertFalse(sem_produto['disponivel'])
         post = next(o for o in offers if o['id'] == 9)
         self.assertEqual((post['condicao_bwipo']['parcelas'], post['mensalidade']), (12, 179.96))
         self.assertIn('ingresso direto', kb['ingresso']['pos_requisito'].lower())
