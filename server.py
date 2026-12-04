@@ -4,7 +4,7 @@ V24: rotas /api/ai/* para a Avaliação 03 com IA (OpenAI somente pelo servidor)
 V25: /api/config (relógio, prazos, reprovação, modo da devolutiva), /api/results/released e /api/supervisor/release.
 Sem OPENAI_API_KEY (ou com AI_PROVIDER=off) a plataforma funciona como antes, em modo offline.
 """
-import os, sqlite3, json, hmac, base64, re, datetime, sys
+import os, sqlite3, json, hmac, hashlib, secrets, base64, re, datetime, sys, time
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 ROOT=Path(__file__).resolve().parent
@@ -20,6 +20,20 @@ DB.parent.mkdir(parents=True,exist_ok=True); AI_DB.parent.mkdir(parents=True,exi
 with sqlite3.connect(DB) as db:
     db.execute('CREATE TABLE IF NOT EXISTS attempts (id TEXT PRIMARY KEY, data TEXT NOT NULL, received TEXT NOT NULL)')
     db.execute('CREATE TABLE IF NOT EXISTS feedback_releases (attempt_id TEXT PRIMARY KEY, released_at TEXT NOT NULL)')
+    db.execute('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
+    # V25.15 (A3): segredo para assinar as tentativas da Avaliação 03. Pode vir de RESULTS_SECRET; senão é gerado e guardado no banco.
+    _row=db.execute("SELECT value FROM settings WHERE key='results_secret'").fetchone()
+    if not _row: db.execute("INSERT INTO settings VALUES ('results_secret',?)",(secrets.token_hex(32),)); _row=db.execute("SELECT value FROM settings WHERE key='results_secret'").fetchone()
+RESULTS_SECRET=(os.getenv('RESULTS_SECRET','') or _row[0]).encode()
+ATTEMPT_MIN_SECONDS=int(os.getenv('AV3_MIN_SECONDS','180')); ATTEMPT_MAX_SECONDS=14*24*3600
+def attempt_token(aid): return hmac.new(RESULTS_SECRET,aid.encode(),hashlib.sha256).hexdigest()
+def new_attempt():
+    aid=f'av3-{int(time.time())}-{secrets.token_hex(8)}'; return {'ok':True,'attemptId':aid,'token':attempt_token(aid)}
+def attempt_ok(aid,token):
+    """Tentativa da Avaliação 03 aberta pela própria central, assinada e entregue num prazo plausível."""
+    m=re.fullmatch(r'av3-(\d{9,11})-[0-9a-f]{16}',aid or '')
+    if not m or not isinstance(token,str) or not hmac.compare_digest(token,attempt_token(aid)): return False
+    age=time.time()-int(m.group(1)); return ATTEMPT_MIN_SECONDS<=age<=ATTEMPT_MAX_SECONDS
 def sim_config():
     """Regras da simulação (relógio, prazos, reprovação, devolutiva). Base: conhecimento/base_conhecimento.json; variáveis de ambiente têm prioridade."""
     try: r=json.loads((ROOT/'conhecimento'/'base_conhecimento.json').read_text(encoding='utf-8')).get('regras_simulacao',{})
@@ -102,6 +116,7 @@ class Handler(BaseHTTPRequestHandler):
                 if b.get('released',True): db.execute('INSERT OR IGNORE INTO feedback_releases VALUES (?,?)',(aid,datetime.datetime.now(datetime.timezone.utc).isoformat()))
                 else: db.execute('DELETE FROM feedback_releases WHERE attempt_id=?',(aid,))
             return self.reply(200,{'ok':True,'released':released(aid)})
+        if path=='/api/attempts/start': return self.reply(200,new_attempt())
         if path not in ('/api/results','/api/supervisor/import'):return self.reply(404,{'error':'Não encontrado'})
         if path.endswith('/import') and not self.authorized():return
         try:
@@ -110,6 +125,11 @@ class Handler(BaseHTTPRequestHandler):
             assert type(a) is int and a in (1,2,3,4) and isinstance(name,str) and 0<len(name.strip())<=100 and isinstance(aid,str) and 0<len(aid)<=200 and type(grade) in (int,float) and 0<=grade<=10
             datetime.datetime.fromisoformat(date.replace('Z','+00:00')); r['name']=name.strip()
         except Exception:return self.reply(400,{'error':'Resultado inválido'})
+        token=r.pop('attemptToken',None)
+        # V25.15 (A3): o envio automático da Avaliação 03 (simulador de carteira) só vale para tentativa aberta pela central.
+        # AV01, AV02 e AV04 seguem como antes; a importação do supervisor (com senha) continua aceitando o JSON exportado.
+        if path=='/api/results' and a==3 and r.get('source')=='simulador-carteira' and not attempt_ok(aid,token):
+            return self.reply(403,{'ok':False,'error':'Tentativa não reconhecida pela central. Exporte o JSON e entregue ao supervisor.'})
         with sqlite3.connect(DB) as db:
             cur=db.execute('INSERT OR IGNORE INTO attempts VALUES (?,?,?)',(aid,json.dumps(r,ensure_ascii=False),datetime.datetime.now(datetime.timezone.utc).isoformat()))
         self.reply(200,{'ok':True,'inserted':bool(cur.rowcount)})

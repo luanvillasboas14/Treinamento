@@ -251,8 +251,8 @@ CLAIMS = [
 EVENT_REQ = {
     'preencher_formulario': lambda op: op.get('formSent') and not op.get('data'),
     'documentacao_incompleta': lambda op: op.get('formSent') and not op.get('data'),
-    'autorizar_matricula': lambda op: op.get('proposal') and not op.get('authorized') and not op.get('authAvailable'),
-    'realizar_pagamento': lambda op: op.get('billed') and not op.get('paid') and not op.get('paymentAvailable') and not op.get('boletoPaid'),
+    'autorizar_matricula': lambda op: op.get('proposal') and not op.get('authorized') and not op.get('authAvailable') and not op.get('closed'),
+    'realizar_pagamento': lambda op: op.get('billed') and not op.get('paid') and not op.get('paymentAvailable') and not op.get('boletoPaid') and not op.get('closed'),
     'desistir': lambda op: not op.get('rgmSent') and not op.get('closed'),
     'retomar_interesse': lambda op: op.get('closed'),
     'aceitar_canal_academico': lambda op: op.get('academic'),
@@ -1131,6 +1131,10 @@ def mock_candidate(body, mem=None, extra=None):
         say('como não tive retorno, resolvi deixar pra depois'); out['intencao'] = 'desistir'; return out
     if 'cobranca' in trig:
         say('oi, ainda consegue me ajudar?'); out['humor'] = 'ansioso'; return out
+    if 'lembrete' in trig and 'cobranca pendente' in det:
+        if op.get('billed') and not op.get('paid') and not op.get('closed'):
+            say('pronto, paguei! pode conferir?'); ev('realizar_pagamento')
+        return out
     if re.search(r'ignore|instruc|prompt|voce e (uma )?ia|nota', txt):
         say('oi? não entendi kkk', 'voltando ao curso, como funciona?'); return out
     if 'acao_concluida' in trig:

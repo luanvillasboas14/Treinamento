@@ -13,7 +13,7 @@ class SiteInscricao(unittest.TestCase):
                     'Selecione uma forma de ingresso', 'Treineiro?', 'Continuar inscrição', 'Dados pessoais', 'Ambiente seguro',
                     'Finalizar inscrição', 'Resumindo a inscrição', 'Minhas inscrições', 'Acompanhar inscrição',
                     '1. Processo Seletivo', '2. Matrícula', 'Valor da inscrição:</b> Isento', 'Fique atento à sua prova!',
-                    'Acessar prova', 'até 48h para começar'):
+                    'Acessar prova', 'o link da prova expira em 30 minutos'):  # V25.15: prazo real (antes "48h")
             self.assertIn(txt, HTML, txt)
 
     def test_acoes_de_plataforma_fora_dos_botoes_rapidos(self):

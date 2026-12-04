@@ -25,7 +25,7 @@ class NossosPolos(unittest.TestCase):
 
     def test_lista_na_base(self):
         self.assertEqual({p['nome'] for p in KB['polos']}, NOSSOS)
-        self.assertEqual(KB['versao'], 'KB-V25-1.12')
+        self.assertEqual(KB['versao'], 'KB-V25-1.13')
 
     def test_graduacoes_disponiveis_tem_preco(self):
         # Nenhuma graduação disponível fica "a consultar": todas têm a condição do Bwipo.
@@ -57,7 +57,7 @@ class DocumentoObrigatorio(unittest.TestCase):
         self.assertIn('id==="enroll"&&!(l.portal?.dataOk&&l.portal?.docsOk)', HTML)
 
     def test_candidato_envia_foto_quando_pedem(self):
-        self.assertIn('media:{tipo:"foto",conteudo:"Foto do RG (frente e verso)', HTML)
+        self.assertIn('media:{tipo:"foto",docKind:"id",conteudo:"Foto do RG (frente e verso)', HTML)
         self.assertIn('aluno_envia_documento:20', HTML)
 
 
