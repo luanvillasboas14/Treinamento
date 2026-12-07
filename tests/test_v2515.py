@@ -103,13 +103,14 @@ class CandidatoIA(unittest.TestCase):
 
 class PrecosBwipo(unittest.TestCase):
     def test_cursos_dos_cenarios(self):
-        self.assertEqual(KB['versao'], 'KB-V25-1.13')
+        self.assertEqual(KB['versao'], 'KB-V25-1.14')
         self.assertEqual((CAT[1]['mensalidade'], CAT[1]['condicao_bwipo']['base']), (156.15, 173.5))
         self.assertEqual((CAT[0]['mensalidade'], CAT[0]['condicao_bwipo']['base']), (273.15, 303.5))
         self.assertEqual((CAT[29]['condicao_bwipo']['parcelas'], CAT[29]['mensalidade']), (15, 151.53))
         for i in (16, 27):
             self.assertFalse(CAT[i]['disponivel'])
-        for i in (2, 6, 12, 13, 28):
+        # V25.17: 2, 6, 13 e 28 saíram da base (não existem no site da Cruzeiro do Sul Virtual)
+        for i in (12,):
             self.assertIn('Valor fictício do exercício', CAT[i]['confirmacao'])
 
     def test_html_offline_igual_a_base(self):

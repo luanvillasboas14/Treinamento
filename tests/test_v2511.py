@@ -22,24 +22,27 @@ class TestBwipoAlignment(unittest.TestCase):
         self.assertIn('mec-semipresencial', self.html)
         self.assertEqual(len(self.kb['padroes_reais']['conversas_ganhas_dez2026']), 10)
 
-    def test_radiologia_zootecnia_offered_semipresencial(self):
+    def test_radiologia_offered_semipresencial(self):
+        # V25.17: Zootecnia saiu (não existe no site da Cruzeiro do Sul Virtual em 07/12/2026)
         by = {o['id']: o for o in self.kb['catalogo']}
-        for i, c in ((12, 'Radiologia'), (13, 'Zootecnia')):
-            self.assertEqual((by[i]['curso'], by[i]['modalidade'], by[i]['disponivel']), (c, 'Semipresencial', True))
-            self.assertEqual(by[i]['campus'], 'Tatuapé')
-            self.assertNotIn(c, self.kb['cursos_nao_ofertados'])
+        self.assertEqual((by[12]['curso'], by[12]['modalidade'], by[12]['disponivel']), ('Radiologia', 'Semipresencial', True))
+        self.assertEqual(by[12]['campus'], 'Tatuapé')
+        self.assertNotIn('Radiologia', self.kb['cursos_nao_ofertados'])
+        self.assertNotIn(13, by)
+        self.assertIn('Zootecnia', self.kb['cursos_nao_ofertados'])
 
     def test_scenarios_keep_their_purpose(self):
         self.assertIn('["Ana Assis","Enfermagem",12,4,17,"outside"', self.html)
         self.assertIn('Enfermagem', self.kb['cursos_nao_ofertados'])
-        self.assertIn('Zootecnia 100% EAD', self.html)
+        self.assertIn('["Otávio Luz","Zootecnia",13,4,17,"closed","Tenho interesse só em Zootecnia', self.html)
 
-    def test_mock_closed_student_leaves_when_told_only_semipresencial(self):
+    def test_mock_closed_student_leaves_when_told_not_offered(self):
         import re
-        rx = r'nao (temos|ofertamos)|indisponiv|nao e ofertad|(nao (tem|existe|ha|oferecemos)|sem)\b.{0,30}(100% )?ead|(so|somente|apenas) (no )?semipresencial'
+        rx = r'nao (temos|ofertamos|oferecemos|tem|existe|ha)|indisponiv|nao e ofertad|fora do catalogo'
         self.assertIn(rx, (ROOT / 'ai_service.py').read_text(encoding='utf-8'))
-        for t in ('Zootecnia não tem EAD, é só no semipresencial', 'Não existe Zootecnia 100% EAD'):
+        for t in ('Não temos Zootecnia, infelizmente', 'Zootecnia não é ofertada pela Cruzeiro do Sul Virtual'):
             self.assertTrue(re.search(rx, ai_service.norm(t)), t)
+        self.assertIsNone(re.search(rx, ai_service.norm('Zootecnia é só no semipresencial')))
 
 
 if __name__ == '__main__':

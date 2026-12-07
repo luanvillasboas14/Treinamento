@@ -355,12 +355,12 @@
       "contexto": "Recepcionista em clínica.",
       "formacao": "Ensino médio",
       "objetivo": "Graduação em Administração.",
-      "financeiro": "Limite de uns R$ 180/mês.",
+      "financeiro": "Limite de uns R$ 140/mês.",
       "rotina": "Trabalha 8h às 17h.",
-      "preferencia": "Aceita EAD se ficar mais barato; qualquer polo serve.",
+      "preferencia": "Topa outro curso de gestão se ficar dentro do limite; qualquer polo serve.",
       "interesse": 6,
       "urgencia": "Média.",
-      "conhecimento_produto": "Já viu no site o nosso valor (Administração semipresencial, R$ 203) e recebeu proposta de R$ 159 de outra faculdade; cita os dois valores.",
+      "conhecimento_produto": "Já viu no site o nosso valor (Administração EAD, R$ 156,15) e recebeu proposta de R$ 129 de outra faculdade; cita os dois valores.",
       "confianca": 5,
       "estilo": "Negocia, pergunta 'só isso de desconto?'.",
       "tempo_resposta": "médio",
@@ -372,7 +372,7 @@
         "Concorrente mais barata"
       ],
       "desfechos_possiveis": [
-        "Aceita EAD (R$ 156,15) se o consultor investigar o limite e explicar a diferença",
+        "Aceita uma alternativa dentro do limite (ex.: Administração Pública EAD, R$ 134,10) ou fecha Administração EAD se o consultor investigar o limite e explicar a diferença",
         "Escolhe a concorrente se receber promessa vaga ou pressão"
       ],
       "esquece_de_avisar": false,
@@ -399,10 +399,10 @@
       "objetivo": "Trabalhar como desenvolvedor.",
       "financeiro": "Até ~R$ 280/mês.",
       "rotina": "Estágio de 6h, tarde.",
-      "preferencia": "Semipresencial em Santana; aceita EAD ou Vila Mariana.",
+      "preferencia": "Queria semipresencial em Santana; aceita EAD se for bem explicado.",
       "interesse": 7,
       "urgencia": "Média.",
-      "conhecimento_produto": "Acha que ADS semipresencial existe em Santana.",
+      "conhecimento_produto": "Acha que ADS semipresencial existe em Santana (não existe: ADS é só EAD).",
       "confianca": 6,
       "estilo": "Informal, 'mano', 'tipo'.",
       "tempo_resposta": "médio",
@@ -480,10 +480,10 @@
       "idade": 33,
       "contexto": "Trabalha em granja.",
       "formacao": "Ensino médio",
-      "objetivo": "Zootecnia, só se for 100% EAD.",
+      "objetivo": "Zootecnia.",
       "financeiro": "Irrelevante.",
       "rotina": "Integral.",
-      "preferencia": "Somente Zootecnia EAD: não consegue ir ao campus.",
+      "preferencia": "Somente Zootecnia, de preferência EAD: não consegue ir ao campus.",
       "interesse": 2,
       "urgencia": "Baixa.",
       "conhecimento_produto": "Nenhum.",
@@ -491,13 +491,13 @@
       "estilo": "Seco e firme.",
       "tempo_resposta": "médio",
       "duvidas": [
-        "Se tem Zootecnia EAD"
+        "Se tem Zootecnia"
       ],
       "objecoes": [
-        "Não aceita semipresencial nem curso alternativo"
+        "Não aceita curso alternativo"
       ],
       "desfechos_possiveis": [
-        "Encerra cordialmente se o consultor disser com clareza que Zootecnia é só semipresencial (campus Tatuapé)",
+        "Encerra cordialmente se o consultor disser com clareza que a Cruzeiro do Sul Virtual não oferece Zootecnia",
         "Irrita-se se insistirem em Agronomia"
       ],
       "esquece_de_avisar": false,
@@ -750,10 +750,10 @@
       "idade": 21,
       "contexto": "Atendente de telemarketing que quer migrar para TI.",
       "formacao": "Ensino médio",
-      "objetivo": "ADS semipresencial.",
+      "objetivo": "ADS EAD.",
       "financeiro": "Até ~R$ 280/mês.",
       "rotina": "Trabalha 6h por dia, tarde; estuda à noite.",
-      "preferencia": "Vila Mariana à noite.",
+      "preferencia": "Estudar à noite, depois do trabalho.",
       "interesse": 9,
       "urgencia": "Quer começar já.",
       "conhecimento_produto": "Pouco sobre o processo de matrícula.",
@@ -905,10 +905,10 @@
       "idade": 37,
       "contexto": "Gerente de loja.",
       "formacao": "Ensino médio",
-      "objetivo": "Administração semipresencial.",
+      "objetivo": "Administração EAD.",
       "financeiro": "Ok até ~R$ 250.",
       "rotina": "Pouco tempo.",
-      "preferencia": "Santana à noite.",
+      "preferencia": "Estudar à noite.",
       "interesse": 5,
       "urgencia": "Alta, quase desistindo.",
       "conhecimento_produto": "Tentou sozinho.",
@@ -1063,12 +1063,12 @@
     "27": {
       "arquetipo": "objetivo",
       "idade": 29,
-      "contexto": "Auxiliar de TI, trabalha até as 18h.",
+      "contexto": "Auxiliar administrativa em hospital, trabalha até as 18h.",
       "formacao": "Ensino médio",
-      "objetivo": "ADS semipresencial.",
+      "objetivo": "Gestão Hospitalar semipresencial.",
       "financeiro": "Ok.",
       "rotina": "Sai às 18h.",
-      "preferencia": "Vila Mariana à noite.",
+      "preferencia": "Encontros à noite.",
       "interesse": 8,
       "urgencia": "Média.",
       "conhecimento_produto": "Pouco.",
@@ -1076,13 +1076,13 @@
       "estilo": "Prático.",
       "tempo_resposta": "rápido",
       "duvidas": [
-        "Polo e turno"
+        "Campus e horário dos encontros"
       ],
       "objecoes": [
         "Tempo de deslocamento"
       ],
       "desfechos_possiveis": [
-        "Segue se polo/turno forem confirmados no catálogo"
+        "Segue se o consultor disser com clareza o que já está definido e combinar o retorno sobre campus e horário"
       ],
       "esquece_de_avisar": false,
       "estilo_escrita": [

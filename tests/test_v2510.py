@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import ai_service
 
 DEFINED = {'Fisioterapia', 'Nutrição', 'Farmácia', 'Biomedicina', 'Fonoaudiologia', 'Estética e Cosmética',
-           'Engenharia Civil', 'Engenharia de Produção', 'Agronomia', 'Radiologia', 'Zootecnia',
+           'Engenharia Civil', 'Engenharia de Produção', 'Agronomia', 'Radiologia',
            'Arquitetura e Urbanismo', 'Engenharia Ambiental', 'Engenharia Elétrica', 'Engenharia Mecânica',
            'Engenharia Mecatrônica', 'Óptica e Optometria'}
 

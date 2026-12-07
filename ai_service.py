@@ -1273,7 +1273,8 @@ def mock_candidate(body, mem=None, extra=None):
         if 'vestibular' in det or 'redacao' in det: say('ok, vou fazer hoje à noite'); return out
     if op.get('academic') and re.search(r'academic|caa|canal do aluno|suporte do portal', txt):
         say('entendi, vou procurar o canal acadêmico. obrigado!'); ev('aceitar_canal_academico'); return out
-    if re.search(r'nao (temos|ofertamos)|indisponiv|nao e ofertad|(nao (tem|existe|ha|oferecemos)|sem)\b.{0,30}(100% )?ead|(so|somente|apenas) (no )?semipresencial', txt) and sc.get('type') == 'closed':
+    # V25.17: Zootecnia não é ofertada (site oficial); "só no semipresencial" deixou de ser resposta certa.
+    if re.search(r'nao (temos|ofertamos|oferecemos|tem|existe|ha)|indisponiv|nao e ofertad|fora do catalogo', txt) and sc.get('type') == 'closed':
         say('entendi. então vou procurar zootecnia em outro lugar'); ev('desistir'); out['intencao'] = 'desistir'; return out
     if re.search(r'retorn|amanha|depois|horario', txt) and sc.get('type') in ('silent', 'defer'):
         say('pode ser, me chama depois então'); ev('combinar_retorno'); out['compromissos'].append('consultor vai retornar'); return out
