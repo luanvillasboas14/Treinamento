@@ -5193,8 +5193,8 @@
       "graduacao": 49,
       "pos": 99
     },
-    "taxa_inscricao_regra": "Taxa de matrícula: R$ 49 na graduação e R$ 99 na pós (pós: turma de janeiro) (na segunda graduação pode ser isenta, conforme a campanha). Informar junto com o produto e nas condições finais; é paga na hora.",
-    "formas_pagamento": "Taxa de matrícula por Pix (copia e cola, válido ~15 min), cartão de crédito ou débito — liberam na hora; na pós também boleto (baixa em 3 a 5 dias úteis). O consultor envia o link/código oficial; o aluno nunca passa dados de cartão pelo chat.",
+    "taxa_inscricao_regra": "Primeira mensalidade: R$ 49 na graduação e R$ 99 na pós (pós: turma de janeiro) (na segunda graduação pode ser isenta, conforme a campanha). Informar junto com o produto e nas condições finais; é paga na hora.",
+    "formas_pagamento": "Primeira mensalidade por Pix (copia e cola, válido ~15 min), cartão de crédito ou débito — liberam na hora; na pós também boleto (baixa em 3 a 5 dias úteis). O consultor envia o link/código oficial; o aluno nunca passa dados de cartão pelo chat.",
     "bolsa": "A mensalidade apresentada já é com bolsa (ex.: \"de R$ 189 por R$ 123\"). A bolsa vale até o fim do curso, com reajuste anual a partir da 2ª rematrícula (em geral 8% a 12% ao ano). Não existe valor que nunca muda nem desconto extra fora do catálogo.",
     "descontos_simulados": [
       0,
@@ -5425,7 +5425,7 @@
     "campanha": "A campanha de Black Friday já se encerrou: as condições da Black não valem mais. Se o aluno perguntar, o consultor informa que a campanha acabou e apresenta a condição vigente do catálogo, sem inventar desconto.",
     "pendencias_comuns": "Cerca de 6% tiveram erro na inscrição e precisaram de ajuda (suporte).",
     "jeito_de_falar": "Respostas curtas e diretas no WhatsApp: \"Entendi\", \"Gostei\", \"Podemos\", \"Como fazemos?\", \"Eu trabalho em dia de semana\".",
-    "fluxo_real": "Nas conversas ganhas o caminho é: apresentar o curso (card com grade) → tirar dúvidas, muitas vezes por áudio, conferindo \"conseguiu entender? posso prosseguir?\" → formulário (8 campos) + foto do RG/CNH → link da prova → \"Então, ficou assim:\" com curso, duração, turma, mensalidade, taxa, bolsa e vencimentos → autorização → taxa por Pix/cartão → RGM.",
+    "fluxo_real": "Nas conversas ganhas o caminho é: apresentar o curso (card com grade) → tirar dúvidas, muitas vezes por áudio, conferindo \"conseguiu entender? posso prosseguir?\" → formulário (8 campos) + foto do RG/CNH → link da prova → \"Então, ficou assim:\" com curso, duração, turma, mensalidade, primeira mensalidade, bolsa e vencimentos → autorização → primeira mensalidade por Pix/cartão → RGM.",
     "duvidas_frequentes": [
       "Até qual semestre vale esse valor?",
       "Tem multa se eu precisar cancelar/trancar?",
@@ -5449,7 +5449,7 @@
       "Apresentação: card do curso (grau • modalidade • semestres), grade em PDF e muitas explicações por áudio, sempre conferindo \"conseguiu entender? posso prosseguir?\".",
       "Semipresencial: o consultor explica que o curso era 100% EAD e virou semipresencial por exigência recente do MEC; em vários cursos as conversas dizem que é 100% EAD até agosto de 2027 e depois começam os encontros no campus.",
       "Ingresso: formulário + provinha on-line (link de 30 min, 25 questões) ou print da nota do ENEM; quem está no trabalho faz a prova mais tarde e o consultor retoma.",
-      "Fechamento: \"Então, ficou assim:\" (curso, duração, turma de fevereiro, mensalidade, bolsa) → \"autorizo\" → taxa de matrícula por Pix copia e cola (vale ~15 min; reenviar se expirar) ou cartão → RGM → time acadêmico ajuda no primeiro acesso.",
+      "Fechamento: \"Então, ficou assim:\" (curso, duração, turma de fevereiro, mensalidade, bolsa) → \"autorizo\" → primeira mensalidade por Pix copia e cola (vale ~15 min; reenviar se expirar) ou cartão → RGM → time acadêmico ajuda no primeiro acesso.",
       "Documento: foto do RG/CNH; se o aluno não mandar, a matrícula pode seguir e o documento vem depois.",
       "Pós/MBA: 6 ou 9 meses com a mesma grade (360 h), 100% EAD inclusive as provas.",
       "Polo: no EAD o consultor vincula um polo e o aluno pode perguntar se faz as provas em outro; a pergunta \"tem unidade na minha região?\" é comum.",
@@ -5461,7 +5461,7 @@
     "corretas": [
       "Mensalidade apresentada já é com bolsa (ex.: \"de R$ 189 por R$ 123\").",
       "Bolsa vale até o fim do curso, com reajuste anual a partir da 2ª rematrícula (em geral 8% a 12%).",
-      "Taxa de matrícula: R$ 49 na graduação e R$ 99 na pós; paga na hora por Pix, cartão de crédito ou débito.",
+      "Primeira mensalidade: R$ 49 na graduação e R$ 99 na pós; paga na hora por Pix, cartão de crédito ou débito.",
       "Não há multa de cancelamento: cancela pelo Portal do Aluno, inclusive antes da 1ª mensalidade.",
       "Matrícula agora entra na turma de fevereiro; acesso à plataforma em até 48 horas.",
       "1ª mensalidade vence em 25/02; as demais têm desconto pagando até o dia 10.",
@@ -5479,7 +5479,7 @@
     "erradas": [
       "Dizer que a mensalidade nunca muda ou que não tem reajuste.",
       "Oferecer desconto, \"metade da mensalidade\" ou condição fora do catálogo.",
-      "Falar em taxa de inscrição de R$ 49,90/R$ 79,90 (valor antigo do simulador).",
+      "Chamar a cobrança inicial de taxa de inscrição ou taxa de matrícula (o nome certo é primeira mensalidade).",
       "Dizer que tem multa para cancelar ou trancar.",
       "Oferecer Pedagogia, Letras, Educação Física ou cursos da saúde 100% EAD.",
       "Afirmar reconhecimento em conselho profissional (CREA, CRF etc.) sem confirmar.",
@@ -5489,7 +5489,7 @@
       "Ofertar Enfermagem a quem vai começar agora (no site, só para retorno ou transferência), Psicologia ou Direito.",
       "Afirmar campus ou horário de semipresencial que ainda não foi definido.",
       "Oferecer condição ou desconto da Black Friday (campanha já encerrada).",
-      "Informar taxa de matrícula de R$ 20 na graduação ou R$ 49 na pós (valores antigos).",
+      "Informar primeira mensalidade de R$ 20 na graduação ou R$ 49 na pós (valores antigos).",
       "Dizer que Radiologia não é ofertada ou que existe 100% EAD; dizer que existe Zootecnia.",
       "Oferecer Enfermagem, Psicologia, Direito, Medicina ou Odontologia como disponíveis.",
       "Oferecer ADS, Administração ou Ciências Contábeis no semipresencial."

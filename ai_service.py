@@ -75,7 +75,7 @@ INTENTS = ['continuar', 'aceitar_proposta', 'pedir_desconto', 'comparar_concorre
            'encerrar_satisfeito', 'sem_resposta']
 TOPICS = ['preco', 'taxa', 'duracao', 'modalidade', 'polo', 'horario', 'inicio', 'prova', 'documentos', 'reconhecimento', 'grade',
           'pagamento', 'bolsa', 'acesso', 'resultado', 'outro']
-TOPIC_LABEL = {'preco': 'valor/mensalidade', 'taxa': 'taxa de matrícula', 'duracao': 'duração do curso', 'modalidade': 'modalidade (EAD/semipresencial)',
+TOPIC_LABEL = {'preco': 'valor/mensalidade', 'taxa': 'primeira mensalidade', 'duracao': 'duração do curso', 'modalidade': 'modalidade (EAD/semipresencial)',
                'polo': 'polo/local', 'horario': 'horário/turno/rotina', 'inicio': 'quando começa', 'prova': 'prova/vestibular/ENEM/redação',
                'documentos': 'documentos', 'reconhecimento': 'reconhecimento do curso', 'grade': 'grade/disciplinas', 'pagamento': 'pagamento/boleto/vencimento',
                'bolsa': 'bolsa/desconto/convênio', 'acesso': 'acesso ao portal/RGM', 'resultado': 'resultado do processo', 'outro': 'outro assunto'}
@@ -510,7 +510,7 @@ class AIService:
                         price += f", {commercial['parcelas']} parcelas anunciadas"
                 else:
                     monthly = ('R$ %s (simulada)' % o['mensalidade']) if o.get('mensalidade') is not None else 'a consultar'
-                    price = f"mensalidade {monthly}, taxa de matrícula simulada R$ {self._fee(o)}"
+                    price = f"mensalidade {monthly}, primeira mensalidade simulada R$ {self._fee(o)}"
                 note = f" · ATENÇÃO: {o['observacao']}" if o.get('observacao') else ''
                 cat.append(f"- [{o.get('id')}] {o['curso']} ({o.get('nivel')}, {o.get('modalidade')}) · {local_of(o)} · turno {o.get('turno')} · duração {o.get('duracao')} · {price}{note}")
             else:
@@ -654,7 +654,7 @@ class AIService:
         knows_price = 'r$' in norm(persona.get('conhecimento_produto'))
         price_turns = persona.get('pergunta_preco_apos', PRICE_TURNS.get(persona.get('arquetipo'), self.cfg.price_after_turns))
         if commercial and not knows_price and not mem['preco_perguntado'] and not mem['preco_informado'] and mem['respostas'] >= int(price_turns) and not op.get('closed'):
-            extra.append('Nesta resposta, pergunte de forma natural quanto vai custar (mensalidade e, se fizer sentido, se tem taxa de matrícula). Faz parte do seu jeito, ninguém te falou o valor ainda.')
+            extra.append('Nesta resposta, pergunte de forma natural quanto vai custar (mensalidade e, se fizer sentido, quanto é a primeira mensalidade). Faz parte do seu jeito, ninguém te falou o valor ainda.')
         answered = [TOPIC_LABEL[q['tema']] for q in mem['perguntas'] if q['status'] == 'respondida'] + [TOPIC_LABEL[t] for t in explained_topics(body.get('transcript'))]
         if answered: extra.append('Assuntos que o consultor JÁ respondeu (não pergunte de novo; se quiser, comente ou siga para outro ponto): ' + '; '.join(sorted(set(answered))) + '.')
         partial = [TOPIC_LABEL[q['tema']] for q in mem['perguntas'] if q['status'] == 'parcial' and q.get('esclarecimentos', 0) < 1]

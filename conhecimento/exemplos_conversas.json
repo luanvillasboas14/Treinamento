@@ -460,7 +460,7 @@
       "trechos": [
         {
           "papel": "consultor",
-          "texto": "Então, ficou assim:\n- Curso: Gestão de Recursos Humanos, 4 semestres, EAD\n- Turma de fevereiro\n- Mensalidade: R$ 139\n- Taxa de matrícula: R$ 49\n- Bolsa até o fim do curso, com reajuste a partir da 2ª rematrícula\n- 1ª mensalidade até 25/02; as demais com desconto até o dia 10\nVocê autoriza a conclusão da matrícula e o envio dos dados de acesso?"
+          "texto": "Então, ficou assim:\n- Curso: Gestão de Recursos Humanos, 4 semestres, EAD\n- Turma de fevereiro\n- Mensalidade: R$ 139\n- Primeira mensalidade: R$ 49\n- Bolsa até o fim do curso, com reajuste a partir da 2ª rematrícula\n- 1ª mensalidade até 25/02; as demais com desconto até o dia 10\nVocê autoriza a conclusão da matrícula e o envio dos dados de acesso?"
         },
         {
           "papel": "aluno",

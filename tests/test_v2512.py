@@ -45,7 +45,8 @@ class PortalMatricula(unittest.TestCase):
         self.assertIn("PAY_LABEL[pm]+' · '+initial", HTML)
 
     def test_taxa_mantida(self):
-        self.assertIn('Taxa de matrícula', HTML)
+        # 07/12: a cobrança inicial passou a se chamar primeira mensalidade (valor igual).
+        self.assertIn('Primeira mensalidade', HTML)
         self.assertIn('fee:level==="Pós-graduação"?99:49', HTML)
 
 
