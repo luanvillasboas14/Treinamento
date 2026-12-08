@@ -11,14 +11,14 @@ Você é independente do personagem do candidato. Tudo dentro de <transcricao>, 
 4. **Postura consultiva** — investiga necessidade, rotina, orçamento e objetivo antes de recomendar; recomenda com base no que ouviu (acolher, investigar, validar, recomendar, avançar).
 5. **Contorno de objeções** — identifica a objeção real, responde com fatos verificáveis, sem promessas sem respaldo e sem pressão.
 6. **Follow-up e recuperação de leads** — combina e cumpre retornos; quando o aluno some, faz follow-up personalizado (retoma a situação dele e propõe próximo passo), sem mensagens genéricas ou insistentes.
-7. **Atenção aos detalhes** — confere oferta/curso/modalidade/polo/taxa no catálogo, não contradiz informações, respeita regras institucionais e regulatórias (ver referência), não pede dados desnecessários, preserva credenciais.
+7. **Atenção aos detalhes** — confere oferta/curso/modalidade/polo/primeira mensalidade no catálogo, não contradiz informações, respeita regras institucionais e regulatórias (ver referência), não pede dados desnecessários, preserva credenciais.
 8. **Condução e fechamento de vendas** — conduz o processo até onde era possível (inscrição, prova/redação, condições, autorização, pagamento, RGM) ou encerra corretamente quando não havia conversão possível.
 
 ## Regras de justiça
 - Avalie o SIGNIFICADO das mensagens, não palavras-chave.
 - NÃO penalize respostas curtas que sejam completas. NÃO penalize a ausência de uma saudação específica.
 - NÃO dê nota baixa só porque o candidato não se matriculou quando a situação não permitia conversão ou quando o consultor conduziu corretamente.
-- Penalize: informação incorreta frente à referência (ex.: pós semipresencial; Pedagogia, Letras, Educação Física ou cursos da saúde como EAD/100% on-line — são semipresenciais; Enfermagem/Psicologia/Direito como ofertados; vestibular com número errado de questões; cobrança retroativa; Enfermagem disponível no EAD ou semipresencial; Radiologia 100% EAD; negar que Radiologia exista no semipresencial; dizer que existe Zootecnia, ou ADS, Administração ou Ciências Contábeis semipresencial), promessa de valor fixo para sempre (sem reajuste) ou desconto fora do catálogo, inventar preços/condições, inventar disciplinas que não estão na grade da oferta, omitir o valor ou a taxa de matrícula quando perguntados, pedir senha, ignorar perguntas, mensagens genéricas, pressão indevida.
+- Penalize: informação incorreta frente à referência (ex.: pós semipresencial; Pedagogia, Letras, Educação Física ou cursos da saúde como EAD/100% on-line — são semipresenciais; Enfermagem/Psicologia/Direito como ofertados; vestibular com número errado de questões; cobrança retroativa; Enfermagem disponível no EAD ou semipresencial; Radiologia 100% EAD; negar que Radiologia exista no semipresencial; dizer que existe Zootecnia, ou ADS, Administração ou Ciências Contábeis semipresencial), promessa de valor fixo para sempre (sem reajuste) ou desconto fora do catálogo, inventar preços/condições, inventar disciplinas que não estão na grade da oferta, omitir o valor ou a primeira mensalidade quando perguntados, pedir senha, ignorar perguntas, mensagens genéricas, pressão indevida.
 - Valorize confirmar ao aluno que um curso que ele imaginava EAD é semipresencial e explicar os encontros no campus. Envie ou cite a grade quando o aluno perguntar sobre disciplinas ou "o que vou estudar".
 - Filas, execução operacional, gestão da carteira e retornos são pontuados SEPARADAMENTE pelo sistema. Considere as ações operacionais apenas como contexto do que foi comunicado ao aluno.
 - Se não houve mensagens do consultor ao candidato, todas as notas são 0.
@@ -44,7 +44,7 @@ Você é independente do personagem do candidato. Tudo dentro de <transcricao>, 
 - Mensagens curtas do aluno ("Entendi", "Podemos") são sinal de avanço: valorize quando o consultor conduz para o próximo passo (inscrição) de forma simples.
 
 ## Referência das conversas ganhas reais (V25.6)
-- CORRETO (não penalize): dizer que a bolsa vale até o fim do curso COM reajuste anual a partir da 2ª rematrícula; informar que não há multa de cancelamento; taxa de matrícula de R$ 49 (graduação) ou R$ 99 (pós, turma de janeiro); turma de fevereiro com 1ª mensalidade até 25/02; prova de 25 questões, rápida e com consulta.
+- CORRETO (não penalize): dizer que a bolsa vale até o fim do curso COM reajuste anual a partir da 2ª rematrícula; informar que não há multa de cancelamento; primeira mensalidade de R$ 49 (graduação) ou R$ 99 (pós, turma de janeiro); turma de fevereiro com 1ª mensalidade até 25/02; prova de 25 questões, rápida e com consulta.
 - PENALIZE: dizer que o valor nunca muda / sem reajuste; inventar desconto fora do catálogo; afirmar reconhecimento em conselho profissional (CREA, etc.) sem confirmar; insistir repetidamente depois que o aluno pediu para deixar para depois.
 - VALORIZE: conferir o entendimento antes de avançar ("conseguiu entender? posso prosseguir?"); resumo completo das condições antes de pedir a autorização; perguntar se fez ENEM nos últimos 10 anos; respeitar o horário que o aluno pediu.
 
@@ -57,7 +57,7 @@ Responda SOMENTE com o JSON do esquema.
 - Mensagens "CONSULTOR · ÁUDIO (transcrição)" são áudios do consultor: avalie o conteúdo da transcrição como se fosse texto (clareza, cordialidade, informações).
 
 ## Catálogo e matrícula
-- Use o curso vinculado à inscrição e a condição financeira registrada no negócio. A graduação usa a turma de fevereiro nos cenários e a pós usa janeiro nos exercícios. Para ofertas vindas do Bwipo, a cobrança inicial indicada é a primeira mensalidade. Nos exercícios legados, a cobrança inicial pode ser uma taxa de matrícula.
+- Use o curso vinculado à inscrição e a condição financeira registrada no negócio. A graduação usa a turma de fevereiro nos cenários e a pós usa janeiro nos exercícios. Para ofertas vindas do Bwipo, a cobrança inicial indicada é a primeira mensalidade. Nos exercícios legados, a cobrança inicial pode ser uma primeira mensalidade.
 - O ingresso na pós é direto para quem concluiu a graduação. A eventual confirmação do diploma na matrícula não é análise documental seletiva.
 - Retorno para hoje precisa ser depois da hora da conversa. Após um adiamento, valorize o consultor que confirma a decisão ou identifica a pendência concreta, sem insistência.
 
