@@ -103,7 +103,7 @@ class CandidatoIA(unittest.TestCase):
 
 class PrecosBwipo(unittest.TestCase):
     def test_cursos_dos_cenarios(self):
-        self.assertEqual(KB['versao'], 'KB-V25-1.14')
+        self.assertEqual(KB['versao'], 'KB-V25-1.15')
         self.assertEqual((CAT[1]['mensalidade'], CAT[1]['condicao_bwipo']['base']), (156.15, 173.5))
         self.assertEqual((CAT[0]['mensalidade'], CAT[0]['condicao_bwipo']['base']), (273.15, 303.5))
         self.assertEqual((CAT[29]['condicao_bwipo']['parcelas'], CAT[29]['mensalidade']), (15, 151.53))
@@ -115,7 +115,7 @@ class PrecosBwipo(unittest.TestCase):
 
     def test_html_offline_igual_a_base(self):
         m = re.search(r'const bwipoPricing=\{\n(.*?)\n\};', HTML, re.S)
-        html = {int(k): json.loads(v) for k, v in re.findall(r'^\s*(\d+):(\{.*?\})', m.group(1), re.M)}
+        html = {int(k): json.loads(v) for k, v in re.findall(r'^ *(\d+):(\{.*\}),?$', m.group(1), re.M)}
         kb = {i: o['condicao_bwipo'] for i, o in CAT.items() if isinstance(o.get('condicao_bwipo'), dict)}
         self.assertEqual(html, kb)
         unav = json.loads(re.search(r'const kbUnavailable=(\[[^\]]*\]);', HTML).group(1))
@@ -129,7 +129,8 @@ class FluxoRealista(unittest.TestCase):
     def test_desistencia_registrada_e_bloqueio(self):
         self.assertIn('const lossOk=!!o.closed&&', HTML)
         self.assertIn("'O candidato desistiu. Retome o interesse pela conversa antes de seguir com a matrícula.'", HTML)
-        self.assertIn('autorizar_matricula:()=>{if(!o.proposal||o.authorized||o.authAvailable||o.closed)return false;', HTML)
+        self.assertIn('autorizar_matricula:()=>recordCandidateAuthorization(l),', HTML)
+        self.assertIn('if(!o.proposal||o.authorized||o.closed)return false;', HTML)
 
     def test_proposta_e_portal(self):
         self.assertIn('as demais vencem no dia 10, já com o desconto de pontualidade', HTML)

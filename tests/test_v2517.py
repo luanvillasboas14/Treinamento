@@ -19,7 +19,7 @@ class CatalogoDoSite(unittest.TestCase):
         for c in ('Análise e Desenvolvimento de Sistemas', 'Administração', 'Ciências Contábeis', 'Zootecnia'):
             self.assertNotIn(c, semi)
         self.assertEqual((BY[5]['curso'], BY[5]['modalidade']), ('Análise e Desenvolvimento de Sistemas', 'EAD'))
-        self.assertEqual(KB['versao'], 'KB-V25-1.14')
+        self.assertEqual(KB['versao'], 'KB-V25-1.15')
 
     def test_frontend_tira_do_catalogo_sem_renumerar(self):
         self.assertIn('const REMOVED_OFFER_IDS=new Set([2,6,13,28]);', HTML)

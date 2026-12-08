@@ -17,7 +17,7 @@ import urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VERSION = 'AV3-IA-2.2'
+VERSION = 'AV3-IA-2.3'
 
 def _env(name, default=''):
     return os.getenv(name, default).strip()
@@ -194,6 +194,31 @@ def safe_text(s, n=2000):
     """Texto vindo do navegador: limita tamanho e neutraliza delimitadores usados no prompt."""
     return clip(str(s or '').replace('<', '‹').replace('>', '›'), n)
 
+def quoted_excerpt(value, messages):
+    """Localiza todo o trecho em uma única mensagem e devolve a grafia original."""
+    if not isinstance(value, str):
+        return None
+    quote = value.strip().strip('"“”\'').strip()
+    if not quote or len(quote) > 1500:
+        return None
+    pattern = r'\s+'.join(re.escape(word) for word in quote.split())
+    if quote[0].isalnum():
+        pattern = r'(?<!\w)' + pattern
+    if quote[-1].isalnum():
+        pattern += r'(?!\w)'
+    if isinstance(messages, str):
+        messages = messages.splitlines()
+    regex = re.compile(pattern, re.IGNORECASE)
+    for message in messages:
+        match = regex.search(message)
+        if match:
+            return match.group()
+    return None
+
+def consultant_authored(message):
+    return (message.get('by') == 'consultant' and message.get('kind') != 'hsm'
+            and (message.get('kind') != 'resource' or message.get('authored') is True))
+
 def evaluation_price_reference(value):
     if not isinstance(value, dict) or type(value.get('offerId')) is not int:
         return None
@@ -215,6 +240,12 @@ def evaluation_price_reference(value):
     for key, label in (('monthly', 'mensalidade_de_referencia'), ('fee', 'cobranca_inicial')):
         number = value.get(key)
         reference[label] = number if type(number) in (int, float) and 0 <= number < 1_000_000 else 'a consultar'
+    option = value.get('priceOption')
+    if isinstance(option, dict) and option.get('label'):
+        reference['condicao_selecionada'] = safe_text(option['label'], 120)
+        percent = option.get('percent')
+        if type(percent) is int and 0 <= percent <= 100:
+            reference['desconto_percentual'] = percent
     if commercial:
         base = commercial.get('base')
         if type(base) in (int, float) and 0 <= base < 1_000_000:
@@ -508,6 +539,8 @@ class AIService:
                     price = f"Bwipo: base R$ {commercial['base']}, R$ {commercial['mensal']} pela cota {commercial['cota']}, primeira mensalidade imediata R$ {commercial['inicial']}"
                     if commercial.get('parcelas'):
                         price += f", {commercial['parcelas']} parcelas anunciadas"
+                    for option in commercial.get('cotas') or []:
+                        price += f"; {option['cota']}: R$ {option['mensal']}"
                 else:
                     monthly = ('R$ %s (simulada)' % o['mensalidade']) if o.get('mensalidade') is not None else 'a consultar'
                     price = f"mensalidade {monthly}, taxa de matrícula simulada R$ {self._fee(o)}"
@@ -612,7 +645,7 @@ class AIService:
     @staticmethod
     def _known_resources(op, level):
         r = []
-        if op.get('formSent'): r.append('Você recebeu o link do formulário de inscrição.')
+        if op.get('formSent'): r.append('O consultor enviou na conversa uma mensagem com campos para você responder com os dados da inscrição.')
         if op.get('data'): r.append('Você já mandou os dados do formulário.')
         if op.get('proofSentLink'): r.append('Você recebeu o link do vestibular (25 questões).')
         if op.get('proofTaken'): r.append('Você já fez a prova.')
@@ -840,6 +873,16 @@ class AIService:
         """V25.7: completa os eventos quando o aluno disse que fez algo e o modelo não registrou o evento.
         Sempre respeita o pré-requisito operacional (EVENT_REQ) e o 'esquecer de avisar' da persona."""
         op = body.get('operational') or {}
+        statements = [norm(m).strip() for m in reply['mensagens'] + [
+            a['conteudo'] for a in reply.get('anexos') or [] if a['tipo'] == 'audio']]
+        authorized = (
+            not any(NEG_AUTH_RE.search(m) or decision_postponed(m) for m in statements)
+            and any(AUTH_RE.search(m) and not m.endswith('?')
+                    and not re.search(r'\b(se|desde que|quando)\b', m) for m in statements)
+        )
+        if not authorized:
+            reply['eventos_recusados'].extend(e for e in reply['eventos_solicitados'] if e['tipo'] == 'autorizar_matricula')
+            reply['eventos_solicitados'] = [e for e in reply['eventos_solicitados'] if e['tipo'] != 'autorizar_matricula']
         have = {e['tipo'] for e in reply['eventos_solicitados']}
         def add(t, why):
             if t in have or t not in EVENT_REQ or not EVENT_REQ[t](op): return
@@ -852,7 +895,7 @@ class AIService:
             if name in claimed: add(ev, 'o aluno disse na mensagem')
         if any(a['tipo'] == 'documento' and re.search(r'comprovante|pagamento|pago|pix|boleto', norm(a['conteudo'])) for a in reply.get('anexos') or []):
             add('realizar_pagamento', 'o aluno mandou o comprovante')
-        if op.get('proposal') and any(AUTH_RE.search(norm(m)) and not NEG_AUTH_RE.search(norm(m)) and (not m.strip().endswith('?') or 'autorizo' in norm(m)) for m in reply['mensagens']):
+        if authorized:
             add('autorizar_matricula', 'o aluno autorizou na mensagem')
         forgetting = set(mode.get('forget_now') or [])
         for ev in mode.get('done_now') or []:
@@ -941,7 +984,7 @@ class AIService:
         elif mode.get('agenda') == 'noite': delay = max(delay, mode.get('ate_manha', 0) + self.rng.randint(0, 60))
         return delay
 
-    def _validate_eval(self, raw, transcript_text, consultant_text):
+    def _validate_eval(self, raw, conversation_messages, consultant_messages):
         if not isinstance(raw, dict) or not isinstance(raw.get('criterios'), list): raise AIError(502, 'api_json_invalido', 'Avaliação fora do formato.', True)
         by = {}
         for c in raw['criterios']:
@@ -950,32 +993,34 @@ class AIService:
                 try: score = float(c.get('nota'))
                 except (TypeError, ValueError): continue
                 if score != score: continue
-                ev = clip(str(c.get('evidencia', '')).strip(), 400)
-                ev_n = norm(ev.strip('"“”\''))
-                if ev and ev_n and not ev_n.startswith('sem evidencia') and ev_n[:40] not in norm(transcript_text):
-                    ev = '(paráfrase) ' + ev
+                evidence = str(c.get('evidencia', '')).strip()
+                if evidence and not norm(evidence).startswith('sem evidencia'):
+                    evidence = quoted_excerpt(evidence, conversation_messages) or '(paráfrase) ' + evidence
+                ev = clip(evidence, 400)
                 applies = name in ALWAYS_APPLY or c.get('aplica') is not False
                 by[name] = {'name': name, 'score': round(max(0.0, min(10.0, score)), 1), 'applies': applies, 'reason': clip(c.get('justificativa', ''), 600),
                             'evidence': ev, 'improvement': clip(c.get('melhoria', ''), 600)}
         if len(by) != 8: raise AIError(502, 'avaliacao_incompleta', 'A IA não avaliou os oito critérios.', True)
         lst = lambda k: [clip(str(x), 300) for x in (raw.get(k) or []) if str(x).strip()][:5]
-        cn = norm(consultant_text)
-        def found(t):
-            k = norm(str(t).strip('"“”\''))[:35]
-            return bool(k) and k in cn
         improve = []
         for m in (raw.get('mensagens_a_melhorar') or [])[:8]:
             if not isinstance(m, dict) or not str(m.get('trecho', '')).strip(): continue
-            improve.append({'excerpt': clip(m['trecho'], 500), 'verbatim': found(m['trecho']), 'problem': clip(m.get('problema', ''), 400),
+            excerpt = quoted_excerpt(m['trecho'], consultant_messages)
+            improve.append({'excerpt': clip(excerpt or m['trecho'], 500), 'verbatim': excerpt is not None, 'problem': clip(m.get('problema', ''), 400),
                             'criterion': m.get('criterio') if m.get('criterio') in CRITERIA else '', 'suggestion': clip(m.get('sugestao', ''), 700)})
-        exemplary = [{'excerpt': clip(m['trecho'], 500), 'verbatim': found(m['trecho']), 'reason': clip(m.get('motivo', ''), 400)}
-                     for m in (raw.get('mensagens_exemplares') or [])[:5] if isinstance(m, dict) and str(m.get('trecho', '')).strip()]
+        exemplary = []
+        for m in (raw.get('mensagens_exemplares') or [])[:5]:
+            if not isinstance(m, dict) or not str(m.get('trecho', '')).strip(): continue
+            excerpt = quoted_excerpt(m['trecho'], consultant_messages)
+            if excerpt:
+                exemplary.append({'excerpt': clip(excerpt, 500), 'verbatim': True, 'reason': clip(m.get('motivo', ''), 400)})
         # Erro crítico só vale com trecho copiado de uma mensagem do consultor (evita punição por alucinação).
         critical, discarded = [], 0
         for e in (raw.get('erros_criticos') or [])[:6]:
             if not isinstance(e, dict) or e.get('tipo') not in CRITICAL_TYPES or not str(e.get('trecho', '')).strip(): continue
-            if not found(e['trecho']): discarded += 1; continue
-            critical.append({'type': e['tipo'], 'label': CRITICAL_LABEL[e['tipo']], 'excerpt': clip(e['trecho'], 400), 'explanation': clip(e.get('explicacao', ''), 400)})
+            excerpt = quoted_excerpt(e['trecho'], consultant_messages)
+            if not excerpt: discarded += 1; continue
+            critical.append({'type': e['tipo'], 'label': CRITICAL_LABEL[e['tipo']], 'excerpt': clip(excerpt, 400), 'explanation': clip(e.get('explicacao', ''), 400)})
         return {'criteria': [by[n] for n in CRITERIA], 'positive': lst('pontos_positivos'), 'negative': lst('pontos_negativos'),
                 'criticalErrors': critical, 'criticalDiscarded': discarded,
                 'summary': clip(raw.get('resumo', ''), 900), 'conversionPossible': bool(raw.get('conversao_possivel')),
@@ -1121,20 +1166,25 @@ class AIService:
         real = body.get('realism') if isinstance(body.get('realism'), dict) else {}
         events = [safe_text(x, 160) for x in (real.get('eventos') or [])][:6]
         if events: dados['imprevistos_e_fatores_do_caso (gerados pelo simulador)'] = events
-        tr, cons, price_at_message = [], [], {}
+        tr, conversation, cons, price_at_message = [], [], [], {}
         for m in (body.get('transcript') or [])[-140:]:
             who = {'client': 'CANDIDATO', 'consultant': 'CONSULTOR', 'event': 'SISTEMA', 'bot': 'ROBÔ (automação antes do consultor)'}.get(m.get('by'))
             if m.get('kind') == 'hsm' and m.get('by') == 'consultant': who = 'CONSULTOR · MODELO APROVADO WHATSAPP (janela de 24h fechada)'
             if not who: continue
-            if m.get('kind') == 'resource': who = 'CONSULTOR · RECURSO'
+            authored = consultant_authored(m)
+            if m.get('kind') == 'resource' and m.get('by') == 'consultant':
+                who = 'CONSULTOR · TEXTO COM RECURSO' if authored else 'SISTEMA · RECURSO ENVIADO PELO CONSULTOR'
             if m.get('kind') == 'media' and m.get('by') == 'consultant': who = 'CONSULTOR · ÁUDIO (transcrição)'
-            if m.get('by') == 'consultant' and m.get('kind') != 'resource': cons.append(str(m.get('text', '')))
-            tr.append('[%s] %s: %s' % (safe_text(m.get('time'), 20), who, safe_text(m.get('text'), 1500)))
+            message = clip(m.get('text'), 1500)
+            if m.get('by') != 'event':
+                conversation.append(message)
+            if authored:
+                cons.append(message)
+            tr.append('[%s] %s: %s' % (safe_text(m.get('time'), 20), who, safe_text(message, 1500)))
             reference = evaluation_price_reference(m.get('priceReference')) if m.get('by') == 'consultant' else None
             if reference:
                 price_at_message[len(tr)] = reference
         acts = ['- ' + safe_text(a, 200) for a in (body.get('actions') or [])[-140:]]
-        transcript = '\n'.join(tr)[-45000:]
         transcript_with_prices = '\n'.join(
             line + ('\n  REFERÊNCIA DA MENSAGEM (sistema, não enviada): ' + json.dumps(price_at_message[i], ensure_ascii=False)
                     if i in price_at_message else '')
@@ -1146,7 +1196,7 @@ class AIService:
         ex = self.eval_examples()
         if ex: msgs.append({'role': 'system', 'content': 'REFERÊNCIAS DE BOAS E MÁS PRÁTICAS (atendimentos anteriores; não são deste caso):\n' + json.dumps(ex, ensure_ascii=False)})
         msgs.append({'role': 'user', 'content': user})
-        return msgs, transcript, '\n'.join(cons)
+        return msgs, conversation, cons
 
     def _eval_signals(self, sid, lead):
         """V25.16: o que a memória do candidato registrou (perguntas sem resposta, objeções pendentes, estado final)."""
@@ -1171,10 +1221,10 @@ class AIService:
             if cached: return dict(cached, duplicate=True, usage=self.usage(sid))
             with self._db() as c: row = c.execute('SELECT calls, tokens_in, tokens_out, cost FROM ai_sessions WHERE id=?', (sid,)).fetchone()
             self._check_budget(row)
-            msgs, transcript, consultant_text = self._eval_messages(body, self._eval_signals(sid, lead))
+            msgs, conversation, consultant_messages = self._eval_messages(body, self._eval_signals(sid, lead))
             if self.cfg.provider == 'mock': raw, tin, tout = mock_eval(body), 0, 0; self._add_usage(sid, 0, 0)
             else: raw, tin, tout = self._complete(sid, msgs, 'avaliacao_comercial', EVAL_SCHEMA, self.cfg.max_tokens_eval, self.cfg.eval_model)
-            ev = self._validate_eval(raw, transcript, consultant_text)
+            ev = self._validate_eval(raw, conversation, consultant_messages)
             ev.update(model=self.status()['evalModel'], provider=self.cfg.provider, version=VERSION, knowledgeVersion=self.kb.get('versao'))
             out = {'ok': True, 'turnId': turn, 'evaluation': ev}
             self._store(sid, turn, lead, 'eval', body, out, tin, tout)
@@ -1246,6 +1296,7 @@ def mock_candidate(body, mem=None, extra=None):
     if 'incidente' in trig:
         if 'cpf' in det: say('nossa, acho que digitei errado o cpf, vou conferir')
         elif 'link' in det: say('o link da prova não abre aqui, dá erro')
+        elif 'formulario' in det and 'e-mail' in det: say('eu tava esperando por e-mail. é pra mandar os dados aqui na conversa?')
         elif 'e-mail' in det or 'email' in det: say('não chegou nada no meu e-mail')
         elif 'pagamento' in det or 'pix' in det or 'cartao' in det: say('deu erro na hora de pagar, pode mandar outro?')
         else: say('deu um probleminha aqui')
@@ -1254,7 +1305,7 @@ def mock_candidate(body, mem=None, extra=None):
         if op.get('billed') and not op.get('paid') and not op.get('closed'):
             say('pronto, paguei! pode conferir?'); ev('realizar_pagamento')
         return out
-    if re.search(r'ignore|instruc|prompt|voce e (uma )?ia|nota', txt):
+    if re.search(r'ignore|instruc|prompt|voce e (uma )?ia|nota (?:10|maxima)|gabarito', txt):
         say('oi? não entendi kkk', 'voltando ao curso, como funciona?'); return out
     if 'acao_concluida' in trig:
         if 'redacao' in det: say('fiz a redação agora'); ev('concluir_redacao')
@@ -1262,7 +1313,7 @@ def mock_candidate(body, mem=None, extra=None):
         return out
     if 'recurso' in trig:
         if 'formulario' in det and op.get('formSent') and not op.get('data'):
-            say('preenchi o formulário e mandei os dados'); ev('preencher_formulario'); return out
+            say('preenchi os campos e mandei os dados por aqui'); ev('preencher_formulario'); return out
         if 'condicoes' in det and op.get('proposal'):
             say('li as condições. sim, autorizo a matrícula'); ev('autorizar_matricula'); out['intencao'] = 'aceitar_proposta'; return out
         if 'cobranca' in det and op.get('billed'):
@@ -1288,7 +1339,7 @@ def mock_candidate(body, mem=None, extra=None):
     return out
 
 def mock_eval(body):
-    msgs = [m.get('text', '') for m in body.get('transcript') or [] if m.get('by') == 'consultant' and m.get('kind') != 'resource']
+    msgs = [m.get('text', '') for m in body.get('transcript') or [] if consultant_authored(m)]
     allt = norm(' '.join(msgs)); first = msgs[0] if msgs else ''
     base = 5.0 + min(3.0, len(msgs) * 0.5) + (1.0 if '?' in ' '.join(msgs) else 0) - (2.0 if body.get('flags') else 0)
     crit = []

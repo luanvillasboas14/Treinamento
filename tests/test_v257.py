@@ -31,6 +31,16 @@ class TestInferredEvents(V25Base):
         r = self.call(op={'approved': True, 'proposal': True})
         self.assertEqual(kinds(r), [])
 
+    def test_event_requires_an_express_authorization(self):
+        responses = ['ok, vou pensar', 'ainda não autorizo', 'pode seguir se eu conseguir o dinheiro',
+                     'posso dizer que autorizo?', 'fechado, mas vou decidir mais tarde']
+        for i, response in enumerate(responses):
+            with self.subTest(response=response):
+                self.script.items = [completion(cand([response], ['autorizar_matricula']))]
+                r = self.call(op={'approved': True, 'proposal': True}, clock=150 + i)
+                self.assertEqual(kinds(r), [])
+                self.assertIn('autorizar_matricula', [e['tipo'] for e in r['reply']['eventos_recusados']])
+
     def test_authorization_needs_the_proposal(self):
         self.script.items = [completion(cand(['fechado, pode seguir']))]
         r = self.call(op={'approved': True})

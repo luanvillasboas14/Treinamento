@@ -25,7 +25,7 @@ class NossosPolos(unittest.TestCase):
 
     def test_lista_na_base(self):
         self.assertEqual({p['nome'] for p in KB['polos']}, NOSSOS)
-        self.assertEqual(KB['versao'], 'KB-V25-1.14')
+        self.assertEqual(KB['versao'], 'KB-V25-1.15')
 
     def test_graduacoes_disponiveis_tem_preco(self):
         # Nenhuma graduação disponível fica "a consultar": todas têm a condição do Bwipo.

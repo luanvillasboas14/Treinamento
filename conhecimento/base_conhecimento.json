@@ -1,5 +1,6 @@
 {
-  "versao": "KB-V25-1.14",
+  "versao": "KB-V25-1.15",
+  "nomenclatura_portal": {"atualizada_em": "2026-12-07", "observacao": "Novos nomes dos cursos no portal (comunicado interno). O nome antigo ainda pode aparecer na fala do candidato; trate como o mesmo curso.", "antigo_para_novo": {"Cibersegurança": "Segurança Cibernética", "Eventos": "Gestão de Eventos", "Perícia Judicial e Extrajudicial": "Investigação e Perícia Judicial", "Produção Midiática": "Produção Multimídia", "Serviços Jurídicos e Notariais": "Serviços Judiciais e Notariais"}},
   "aviso": "Base de treinamento. Parte das ofertas usa a condição de referência do cadastro Bwipo em 04/12/2026, identificada no campo condicao_bwipo. As demais condições financeiras, endereços, grades e calendários do exercício são simulados. Mantenha os IDs do catálogo referenciados pelos cenários.",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -1052,7 +1053,15 @@
         "base": 379.0,
         "mensal": 341.1,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão | Comercial 10%PS/5%DS",
+        "cotas": [
+          {
+            "id": "comercial-15",
+            "cota": "Balcão | Comercial 15%",
+            "mensal": 322.15
+          }
+        ],
+        "nome_base": "Valor SIAA"
       }
     },
     {
@@ -4088,7 +4097,7 @@
       "nivel": "Graduação",
       "disponivel": true,
       "mensalidade": 170.55,
-      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Nomenclatura do portal atualizada em 07/12/2026: Eventos → Gestão de Eventos. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
@@ -4122,7 +4131,7 @@
       }
     },
     {
-      "curso": "Gestão de Serviços Judiciais e Notariais",
+      "curso": "Serviços Judiciais e Notariais",
       "modalidade": "EAD",
       "duracao": "4 semestres",
       "grau": "Tecnológico",
@@ -4134,7 +4143,7 @@
       "nivel": "Graduação",
       "disponivel": true,
       "mensalidade": 142.02,
-      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Serviços Jurídicos e Notariais\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Serviços Jurídicos e Notariais\") em 04/12/2026. Nomenclatura do portal atualizada em 07/12/2026: Serviços Jurídicos e Notariais → Serviços Judiciais e Notariais. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
@@ -4410,7 +4419,7 @@
       "nivel": "Graduação",
       "disponivel": true,
       "mensalidade": 180.0,
-      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Perícia Judicial e Extrajudicial\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Perícia Judicial e Extrajudicial\") em 04/12/2026. Nomenclatura do portal atualizada em 07/12/2026: Perícia Judicial e Extrajudicial → Investigação e Perícia Judicial. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
@@ -4733,7 +4742,7 @@
       "nivel": "Graduação",
       "disponivel": false,
       "mensalidade": null,
-      "confirmacao": "Catálogo público confirmado, mas sem produto cadastrado no Bwipo em 04/12/2026; oferta indisponível no exercício.",
+      "confirmacao": "Catálogo público confirmado, mas sem produto cadastrado no Bwipo em 04/12/2026; oferta indisponível no exercício. Nomenclatura do portal atualizada em 07/12/2026: Produção Midiática → Produção Multimídia (sem preço confirmado; segue indisponível).",
       "polo": "Todos os polos",
       "turno": "Flexível"
     },
@@ -4934,7 +4943,7 @@
       "nivel": "Graduação",
       "disponivel": true,
       "mensalidade": 189.45,
-      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Cibersegurança\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
+      "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Cibersegurança\") em 04/12/2026. Nomenclatura do portal atualizada em 07/12/2026: Cibersegurança → Segurança Cibernética. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {

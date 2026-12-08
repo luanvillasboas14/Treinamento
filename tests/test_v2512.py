@@ -19,9 +19,12 @@ class PortalMatricula(unittest.TestCase):
             self.assertIn(txt, HTML, txt)
 
     def test_botoes_usam_as_acoes_existentes(self):
-        for op in ('result', 'proposal', 'authorize', 'verify-payment', 'payment', 'enroll', 'rgm'):
+        for op in ('result', 'verify-payment', 'payment', 'enroll', 'rgm'):
             self.assertIn(f"button('portal-op'", HTML)
             self.assertRegex(HTML, rf"button\('portal-op','[^']+','[^']*','{op}'\)")
+        for op in ('proposal', 'authorize'):
+            self.assertNotRegex(HTML, rf"button\('portal-op','[^']+','[^']*','{op}'\)")
+        self.assertIn('<code>/aceite</code>', HTML)
         self.assertIn('notice=perform(s,l,"bill")', HTML)
 
     def test_rgm_exige_dados_e_documentos_no_portal(self):

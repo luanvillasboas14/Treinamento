@@ -50,6 +50,32 @@ class Correcao(unittest.TestCase):
         self.assertEqual([e['type'] for e in ev['criticalErrors']], ['promessa_sem_respaldo'])
         self.assertEqual(ev['criticalDiscarded'], 1)
 
+    def test_erro_critico_exige_trecho_inteiro_da_mesma_mensagem(self):
+        start = 'Confira as condições simuladas desta oferta.'
+        errors = [
+            {'tipo': 'promessa_sem_respaldo', 'trecho': start + ' O valor nunca muda.', 'explicacao': 'e'},
+            {'tipo': 'promessa_sem_respaldo', 'trecho': 'Tem reajuste conforme o contrato.', 'explicacao': 'e'},
+        ]
+        messages = [start + ' Tem reajuste', 'conforme o contrato.']
+        ev = self.svc._validate_eval(raw_eval(erros=errors), messages, messages)
+        self.assertFalse(ev['criticalErrors'])
+        self.assertEqual(ev['criticalDiscarded'], 2)
+
+    def test_erro_critico_separa_modelo_recurso_e_texto_do_consultor(self):
+        body = {'transcript': [
+            {'by': 'client', 'text': 'O valor nunca muda.'},
+            {'by': 'consultant', 'kind': 'hsm', 'text': 'A aprovação é garantida.'},
+            {'by': 'consultant', 'kind': 'resource', 'text': 'Você jamais pagará reajuste.'},
+            {'by': 'consultant', 'kind': 'resource', 'authored': True, 'text': 'Não tem reajuste. Segue o link.'},
+        ]}
+        errors = [{'tipo': 'promessa_sem_respaldo', 'trecho': t, 'explicacao': 'e'} for t in (
+            'O valor nunca muda.', 'A aprovação é garantida.', 'Você jamais pagará reajuste.', 'não tem reajuste.',
+        )]
+        _, conversation, authored = self.svc._eval_messages(body)
+        ev = self.svc._validate_eval(raw_eval(erros=errors), conversation, authored)
+        self.assertEqual(['Não tem reajuste.'], [item['excerpt'] for item in ev['criticalErrors']])
+        self.assertEqual(ev['criticalDiscarded'], 3)
+
     def test_mock_eval_devolve_campos_novos(self):
         body = {'transcript': [{'by': 'consultant', 'text': 'Oi! O valor nunca muda.'}]}
         raw = ai_service.mock_eval(body)

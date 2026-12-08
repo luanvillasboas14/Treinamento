@@ -221,13 +221,34 @@ class TestEvaluation(Base):
         self.assertIn('"mensalidade_de_referencia": "a consultar"', prompt)
         self.assertIn('"mensalidade_de_referencia": 259.0', prompt)
         self.assertIn('"vencimento_da_mensalidade_no_exercicio": "25/02/2027"', prompt)
-        self.assertNotIn('a consultar', transcript)
+        self.assertNotIn('a consultar', '\n'.join(transcript))
+
+    def test_financial_context_uses_selected_hospital_management_price(self):
+        body = self.ebody()
+        selected = {
+            'offerId': 15, 'course': 'Gestão Hospitalar', 'monthly': 322.15, 'fee': 49,
+            'commercial': {'cota': 'Balcão | Comercial 15%', 'base': 379},
+            'priceOption': {'id': 'comercial-15', 'label': 'Balcão | Comercial 15%', 'percent': 15},
+        }
+        body['transcript'][1]['priceReference'] = selected
+        body['pricing'] = {'reference': selected, 'proposal': selected}
+        messages, _, _ = self.svc._eval_messages(body)
+        self.assertIn('Balcão | Comercial 15%: R$ 322.15', self.svc.kb_internal)
+        self.assertIn('"mensalidade_de_referencia": 322.15', messages[-1]['content'])
+        self.assertIn('"desconto_percentual": 15', messages[-1]['content'])
 
 class TestMockProvider(Base):
     provider = 'mock'
     def test_mock_full_resources(self):
-        st, r = self.post('/api/ai/candidate', self.body(op={'formSent': True}, triggers=[{'type': 'recurso', 'detail': 'formulario de inscricao recebido'}]))
-        self.assertEqual(r['reply']['eventos_solicitados'][0]['tipo'], 'preencher_formulario'); self.assertEqual(r['provider'], 'mock')
+        transcript = [{'by': 'consultant', 'text': 'Nome:\nCPF:\nE-mail:\nSe fez o ENEM, mande um print com suas notas.', 'time': 'D+0 · 09:00'}]
+        st, r = self.post('/api/ai/candidate', self.body(
+            msgs=transcript, op={'formSent': True},
+            triggers=[{'type': 'recurso', 'detail': 'formulario de inscricao recebido'}],
+        ))
+        self.assertEqual(st, 200)
+        self.assertEqual(r['reply']['eventos_solicitados'][0]['tipo'], 'preencher_formulario')
+        self.assertIn('por aqui', r['reply']['mensagens'][0])
+        self.assertEqual(r['provider'], 'mock')
 
 class FakeOpenAI(BaseHTTPRequestHandler):
     mode = 'ok'
