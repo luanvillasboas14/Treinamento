@@ -684,13 +684,13 @@
       "estilo": "Ansiosa, mensagens seguidas.",
       "tempo_resposta": "rápido",
       "duvidas": [
-        "Se o suporte resolve sem refazer tudo"
+        "Se dá para ver se a inscrição ficou registrada sem refazer tudo"
       ],
       "objecoes": [
         "Não quer preencher tudo de novo"
       ],
       "desfechos_possiveis": [
-        "Segue se o consultor acionar suporte e der retorno",
+        "Segue se o consultor conferir no sistema que a inscrição ficou registrada",
         "Desiste se ficar sem retorno"
       ],
       "esquece_de_avisar": false,
@@ -718,7 +718,7 @@
       "preferencia": "EAD.",
       "interesse": 6,
       "urgencia": "Média.",
-      "conhecimento_produto": "Recebeu informações conflitantes sobre o resultado.",
+      "conhecimento_produto": "Recebeu informações conflitantes sobre o resultado. Não lembra que deixou duas mensalidades em aberto quando trancou Gestão Comercial em 2025.",
       "confianca": 4,
       "estilo": "Questionador, cita o que outro atendente disse.",
       "tempo_resposta": "médio",
@@ -729,7 +729,7 @@
         "Não quer refazer prova à toa"
       ],
       "desfechos_possiveis": [
-        "Confia de novo se o consultor verificar e acionar suporte",
+        "Confia de novo se o consultor verificar, explicar o débito e disser com quem regularizar",
         "Desiste se receber mais uma informação contraditória"
       ],
       "esquece_de_avisar": false,
@@ -922,7 +922,7 @@
         "Pouco tempo"
       ],
       "desfechos_possiveis": [
-        "Segue se o consultor assumir o problema com suporte",
+        "Segue se o consultor confirmar no sistema que a inscrição consta",
         "Desiste se receber 'tenta de novo'"
       ],
       "esquece_de_avisar": true,
@@ -1299,7 +1299,7 @@
       ],
       "objecoes": [],
       "desfechos_possiveis": [
-        "Aguarda tranquila se o consultor conferir registro e acionar suporte"
+        "Fica tranquila se o consultor conferir no sistema o curso registrado no Aceite"
       ],
       "esquece_de_avisar": false,
       "estilo_escrita": [
@@ -1534,7 +1534,7 @@
       "preferencia": "Não refazer tudo.",
       "interesse": 7,
       "urgencia": "Média.",
-      "conhecimento_produto": "Cadastro ficou com nome antigo.",
+      "conhecimento_produto": "Acha que o cadastro ficou com o nome antigo.",
       "confianca": 5,
       "estilo": "Cuidadosa.",
       "tempo_resposta": "médio",
@@ -1545,7 +1545,7 @@
         "Medo de travar lá na frente"
       ],
       "desfechos_possiveis": [
-        "Aguarda correção pelo suporte",
+        "Segue tranquila se o consultor confirmar que o cadastro já foi atualizado",
         "Desiste se pedirem novo cadastro duplicado"
       ],
       "esquece_de_avisar": true,
@@ -1615,7 +1615,7 @@
         "Medo de ter perdido o dinheiro"
       ],
       "desfechos_possiveis": [
-        "Acalma-se com chamado aberto e retorno combinado; agradece ao receber o RGM",
+        "Acalma-se quando o consultor localiza a matrícula e envia o RGM; agradece",
         "Ameaça desistir se ficar sem retorno"
       ],
       "esquece_de_avisar": false,

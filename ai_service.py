@@ -663,6 +663,14 @@ class AIService:
         if op.get('paid') or op.get('paymentAvailable'): r.append('Você já pagou.')
         if op.get('rgmSent'): r.append('Você recebeu seu RGM: %s.' % op.get('rgmCode', ''))
         if op.get('closed'): r.append('Você tinha desistido / parado a conversa.')
+        # V25.20 · SIAA: débito antigo e campanha de bolsa.
+        if op.get('debtInformed') and not op.get('debtPaid'):
+            r.append('O consultor te explicou que existe um débito antigo e que a regularização é feita com %s.' % safe_text(op.get('debtPortador') or 'o portador indicado', 60))
+        if op.get('debtPaid'): r.append('Você já regularizou o débito antigo.')
+        if op.get('campaignIssue') == 'missing' and op.get('proposal') and not op.get('authorized'):
+            r.append('Ao conferir o seu cadastro, a bolsa prometida não aparece. Você só autoriza depois que o consultor corrigir.')
+        if op.get('campaignIssue') == 'wrong' and op.get('proposal') and not op.get('authorized'):
+            r.append('Ao conferir o seu cadastro, o desconto que aparece é diferente do enviado. Você só autoriza depois que o consultor corrigir.')
         return r or ['Você ainda não recebeu nenhum link, boleto ou documento.']
 
     def _candidate_plan(self, body, mem, persona):

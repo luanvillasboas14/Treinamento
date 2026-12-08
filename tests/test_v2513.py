@@ -8,7 +8,7 @@ HTML = (Path(__file__).resolve().parents[1] / '03_simulacoes_completas.html').re
 
 class SiteInscricao(unittest.TestCase):
     def test_aba_e_etapas(self):
-        self.assertIn("['Conversa','Inscrição','Portal','Tarefas','Notas','Timeline','Chamadas','Keeps']", HTML)
+        self.assertIn("['Conversa','Inscrição','Portal','SIAA','Tarefas','Notas','Timeline','Chamadas','Keeps']", HTML)
         for txt in ('cursos encontrados', 'Inscreva-se', 'Selecione um polo', 'Ver condição especial', '${esc(plan.chargeLabel)}',
                     'Selecione uma forma de ingresso', 'Treineiro?', 'Continuar inscrição', 'Dados pessoais', 'Ambiente seguro',
                     'Finalizar inscrição', 'Resumindo a inscrição', 'Minhas inscrições', 'Acompanhar inscrição',
@@ -20,7 +20,7 @@ class SiteInscricao(unittest.TestCase):
         m = re.search(r"const PLATFORM_OPS=\[([^\]]+)\]", HTML)
         ops = set(re.findall(r"'([\w-]+)'", m.group(1)))
         self.assertEqual(ops, {'register', 'proof', 'analysis', 'result', 'essay', 'bill', 'verify-payment', 'payment', 'enroll'})
-        self.assertIn("actions.filter(([id])=>!PLATFORM_OPS.includes(id))", HTML)
+        self.assertIn("actions.filter(([id])=>!PLATFORM_OPS.includes(id)&&!['support','resolve'].includes(id))", HTML)
         self.assertIn('notice=PLATFORM_OPS.includes(id)?"Essa ação é feita no Site de inscrição', HTML)
         self.assertIn("slashModels.filter(x=>!PLATFORM_OPS.includes(x[0]))", HTML)
         self.assertIn("PLATFORM_OPS.includes(model[0])?", HTML)
