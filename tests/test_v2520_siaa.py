@@ -49,8 +49,8 @@ class SubstituiSuporte(unittest.TestCase):
         self.assertNotIn("proposal:true,blocked:true}", HTML)
 
     def test_botoes_de_suporte_fora_das_acoes(self):
-        self.assertIn("!['support','resolve'].includes(id)", HTML)
-        self.assertIn('🏛 Abrir o SIAA', HTML)
+        self.assertNotIn('⚡ Ações operacionais', HTML)
+        self.assertIn("button('portal-op','📤 Enviar RGM ao candidato','primary','rgm')", HTML)
 
     def test_rgm_localizado_no_siaa(self):
         self.assertIn("function siaaReveal", HTML)

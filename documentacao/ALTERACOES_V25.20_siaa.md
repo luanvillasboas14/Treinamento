@@ -88,3 +88,10 @@ O avaliador com IA (`prompts/avaliador.md`) ganhou a seção "V25.20 · SIAA".
 - `tests/test_v2520_siaa.py`: novo arquivo, 18 testes.
 
 Resultado: 178 testes OK.
+
+## V25.21 · RGM só pelo Portal
+
+- O painel "⚡ Ações operacionais" (abaixo da conversa) foi removido; a única ação que restava nele era "Enviar RGM".
+- O RGM agora é enviado somente pelo 🎓 Portal de Matrícula (etapa 4, botão "📤 Enviar RGM ao candidato"). O modelo /rgm da conversa passa a indicar o Portal.
+- Testes ajustados (test_v2513 e test_v2520_siaa): 178 OK.
+

@@ -19,8 +19,8 @@ class SiteInscricao(unittest.TestCase):
     def test_acoes_de_plataforma_fora_dos_botoes_rapidos(self):
         m = re.search(r"const PLATFORM_OPS=\[([^\]]+)\]", HTML)
         ops = set(re.findall(r"'([\w-]+)'", m.group(1)))
-        self.assertEqual(ops, {'register', 'proof', 'analysis', 'result', 'essay', 'bill', 'verify-payment', 'payment', 'enroll'})
-        self.assertIn("actions.filter(([id])=>!PLATFORM_OPS.includes(id)&&!['support','resolve'].includes(id))", HTML)
+        self.assertEqual(ops, {'register', 'proof', 'analysis', 'result', 'essay', 'bill', 'verify-payment', 'payment', 'enroll', 'rgm'})
+        self.assertNotIn('⚡ Ações operacionais', HTML)  # V25.21: painel removido; RGM só pelo Portal
         self.assertIn('notice=PLATFORM_OPS.includes(id)?"Essa ação é feita no Site de inscrição', HTML)
         self.assertIn("slashModels.filter(x=>!PLATFORM_OPS.includes(x[0]))", HTML)
         self.assertIn("PLATFORM_OPS.includes(model[0])?", HTML)
