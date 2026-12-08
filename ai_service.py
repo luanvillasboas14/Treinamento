@@ -100,7 +100,7 @@ TOPIC_ASK = {
 # Indícios de que o consultor tratou do tema na resposta (não basta citar de passagem).
 TOPIC_ANSWER = {
     'preco': r'(r\$\s?\d|\d+,\d{2}|\d+\s*reais|mensalidade (e|eh|fica|de|sai)|valor (e|eh|fica|de))',
-    'taxa': r'(taxa de (inscricao|matricula)|taxa (e|eh|fica|de))',
+    'taxa': r'(primeira mensalidade (e|eh|fica|de|sai)|taxa de (inscricao|matricula)|taxa (e|eh|fica|de))',
     'duracao': r'(\d+\s*(semestres|anos|meses)|(quatro|cinco|oito|dez|seis|nove|dois|tres) (semestres|anos|meses))',
     'modalidade': r'(\bead\b|semipresencial|a distancia|presencia)',
     'polo': r'(\bpolos?\b|unidade|campus|a definir|sera(o)? divulgad)',
