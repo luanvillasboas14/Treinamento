@@ -1715,11 +1715,15 @@ async function aiPost(path,body,timeout=95000){
  if(!res.ok||!data.ok)throw Object.assign(new Error(data.error||`erro ${res.status}`),{retryable:data.retryable??res.status>=500,code:data.code||String(res.status)});
  return data;
 }
+// V25.22: a IA é chamada direto pela API do servidor, sem abrir sessão nem token e sem teto de consumo.
+// O identificador da tentativa (clientSessionId) só agrupa a memória dos candidatos e o consumo registrado.
+const aiClientId=session=>{const id=String(session.attemptId||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,100);return id.length>=8?id:String(attemptUid()).replace(/[^A-Za-z0-9_-]/g,'').slice(0,100);};
 async function connectAi(session,code){
- try{const r=await aiPost("/api/ai/session",{clientSessionId:session.attemptId,consultant:session.consultant,accessCode:code},20000);
-  session.ai={sessionId:r.sessionId,token:r.token,provider:r.status.provider,model:r.status.model,evalModel:r.status.evalModel,version:r.status.version,knowledgeVersion:r.status.knowledgeVersion,usage:r.usage,state:"ok",lastError:"",interruptions:session.ai?.interruptions||0};return true;}
- catch(e){if(session.ai){session.ai.state="error";session.ai.lastError=e.message;}notice="Não foi possível conectar à IA: "+e.message+". Tente novamente ou escolha o modo offline.";return false;}
+ if(!aiStatus?.available){notice="Não foi possível conectar à IA: IA indisponível neste servidor. Tente novamente ou escolha o modo offline.";if(session.ai){session.ai.state="error";session.ai.lastError="IA indisponível";}return false;}
+ const st=aiStatus,prev=session.ai||{};
+ session.ai={clientSessionId:prev.clientSessionId||aiClientId(session),accessCode:code||prev.accessCode||"",provider:st.provider,model:st.model,evalModel:st.evalModel,version:st.version,knowledgeVersion:st.knowledgeVersion,usage:prev.usage,state:"ok",lastError:"",interruptions:prev.interruptions||0};return true;
 }
+const aiIdent=s=>({sessionId:s.ai.sessionId,token:s.ai.token,clientSessionId:s.ai.clientSessionId,accessCode:s.ai.accessCode,consultant:s.consultant});
 function opSnapshot(l){const o=l.ops||{};return {formSent:!!o.formSent,data:!!o.data,registered:!!o.registered,proofSent:!!o.proofSent,proofSentLink:!!o.proofSent&&!o.analysis,analysis:!!o.analysis,proofDone:!!o.proofDone,approved:!!o.approved,proposal:!!o.proposal,authAvailable:!!o.authAvailable,authorized:!!o.authorized,billed:!!o.billed,paymentAvailable:!!o.paymentAvailable,boletoPaid:!!o.boletoPaid,paid:!!o.paid,rgm:!!o.rgm,rgmSent:!!o.rgmSent,rgmCode:o.rgmSent?o.rgm:"",blocked:!!o.blocked,supportOpened:l.supportAt!==undefined,supportResolved:!!o.supportResolved,closed:!!o.closed,academic:isAcademic(l),done:!!o.done,proofTaken:!!o.proofTaken,failedExam:!!o.failedExam,resultInformed:!!o.failedExam&&l.msgs.some(m=>m.by==='consultant'&&/reprov|redac/.test(norm(m.text))),essaySent:!!o.essaySent,essayTaken:!!o.essayTaken,essayDone:!!o.essayDone,gradeSent:!!o.gradeSent,debtPending:!!(l.debt?.bloqueia&&!l.debt.paid),debtInformed:l.debt?.portadorNamed!=null,debtPortador:l.debt?.portadorNamed!=null?l.debt.portadorCurto:"",debtPaid:!!l.debt?.paid,campaignIssue:l.siaa?.campaignIssue||"",siaaChecked:l.siaa?.cpfAt!=null||l.siaa?.cafAt!=null,paymentMethod:o.billed?(l.payMethod||(isGrad(l)?"pix":"boleto")):null};}
 // V25.16: realismo — imprevistos, fatores externos e reputação (sorteados por tentativa e caso; o consultor resolve pela conversa).
 const REAL_NONCOMM=['academic','closed','outside','support','rgm','rgmfailure'];
@@ -1759,7 +1763,7 @@ function realismOnConsultant(s,l,text){const r=realismOf(l),t=s.clock,o=l.ops||{
  if(r.incidente==='cpf_errado'&&!r.cpfFixed&&o.data&&includes(text,/cpf/)){r.cpfFixed=true;realismEvent(l,t,'Candidato corrigiu o CPF digitado errado');emit(s,l,`Nossa, acho que digitei o CPF errado no formulário. O certo é ${fakeCpf(l)}.`,10);return;}
  if(r.reputacao&&r.repAsked&&!r.repDone&&includes(text,/mec|reconhec|e-mec|nota|reclame|diploma|valid/)){r.repDone=true;emit(s,l,'Que bom, isso me tranquiliza.',5);return;}
  if(r.reputacao&&!r.repAsked&&l.hiddenShown&&!o.authorized&&!o.closed){r.repAsked=true;realismEvent(l,t,'Candidato perguntou sobre a reputação da instituição');emit(s,l,REP_ASK[portalHash(l,'realismo-rq')%REP_ASK.length],12);}}
-function aiCandidateBody(s,l,turnId,triggers){return {profile:candProfile(l),realism:realismBrief(l),sessionId:s.ai.sessionId,token:s.ai.token,leadId:l.s.id,turnId,
+function aiCandidateBody(s,l,turnId,triggers){return {profile:candProfile(l),realism:realismBrief(l),...aiIdent(s),leadId:l.s.id,turnId,
  scenario:{id:l.s.id,name:l.s.name,course:l.s.course,type:l.s.type,level:l.s.level,opening:l.s.opening,objection:l.s.objection,hidden:l.s.hidden,facts:l.s.facts},
  level:isGrad(l)?"graduacao":"pos",clock:stamp(s.clock),clockMinute:s.clock,clockTime:hhmm(s.clock),journey:!!s.journey,
  transcript:l.msgs.filter(m=>m.by!=="event").map(m=>({by:m.by,text:msgText(m),time:stamp(m.t),minute:m.t,kind:m.kind||"message"})),
@@ -1767,7 +1771,7 @@ function aiCandidateBody(s,l,turnId,triggers){return {profile:candProfile(l),rea
 function ensureAi(l){l.ai??={};const a=l.ai;a.memory??={};a.triggers??=[];a.log??=[];a.rejected??=[];a.inflight??=null;a.failed??=null;return a;}
 function queueAi(s,l,trigger){if(!isAI(s))return;ensureAi(l).triggers.push({...trigger,at:s.clock});setTimeout(()=>void pumpAi(s,l),0);}
 async function pumpAi(s,l){
- if(!isAI(s)||db.session!==s||!s.ai?.token||s.grading)return;const ai=ensureAi(l);if(ai.inflight||(!ai.triggers.length&&!ai.failed))return;
+ if(!isAI(s)||db.session!==s||!(s.ai?.token||s.ai?.clientSessionId)||s.grading)return;const ai=ensureAi(l);if(ai.inflight||(!ai.triggers.length&&!ai.failed))return;
  const fresh=ai.triggers.splice(0),prev=ai.failed,triggers=[...(prev?.triggers||[]),...fresh].slice(-6);
  const msgCount=l.msgs.length,turnId=prev&&!fresh.length&&prev.msgCount===msgCount?prev.turnId:attemptUid();
  ai.failed=null;ai.inflight={turnId,triggers,msgCount,since:Date.now()};save();softRefresh(l);
@@ -1862,7 +1866,7 @@ function evaluate(l,s){
  r.avg=Object.values(r.components).reduce((sum,v,i)=>sum+v*[.4,.25,.15,.1,.1][i],0);return r;
 }
 function evalHash(l){const str=JSON.stringify(['supervisao-evidencias',l.priceChoices,l.msgs.map(m=>[m.by,msgText(m),m.t,m.kind,m.authored,m.priceReference]),l.history.length,l.stage,l.products?.map(o=>[o.id,o.price]),l.financialQuote]);let n=2166136261;for(let i=0;i<str.length;i++)n=Math.imul(n^str.charCodeAt(i),16777619);return (n>>>0).toString(36);}
-function evalBody(s,l,h){return {realism:{eventos:(realismOf(l).eventos||[]).slice(-12)},sessionId:s.ai.sessionId,token:s.ai.token,leadId:l.s.id,turnId:`ev-${l.s.id}-${h}`,
+function evalBody(s,l,h){return {realism:{eventos:(realismOf(l).eventos||[]).slice(-12)},...aiIdent(s),leadId:l.s.id,turnId:`ev-${l.s.id}-${h}`,
  scenario:{id:l.s.id,name:l.s.name,course:l.s.course,type:l.s.type,topic:l.s.topic||l.s.type,level:l.s.level,facts:l.s.facts||l.s.opening,objective:l.s.objective,outcomes:l.s.outcomes||""},
  level:isGrad(l)?"graduacao":"pos",transcript:l.msgs.map(m=>({by:m.by,text:msgText(m),time:stamp(m.t),minute:m.t,kind:m.kind||"message",...(m.authored?{authored:true}:{}),...(m.priceReference?{priceReference:m.priceReference}:{})})),
  pricing:{reference:financialReference(s,l),proposal:l.financialQuote||null},

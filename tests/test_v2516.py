@@ -119,8 +119,8 @@ class Realismo(unittest.TestCase):
             self.assertIn(k, CAND_PROMPT)
 
     def test_frontend_envia_perfil_e_realismo(self):
-        self.assertIn('return {profile:candProfile(l),realism:realismBrief(l),sessionId:', HTML)
-        self.assertIn('return {realism:{eventos:(realismOf(l).eventos||[]).slice(-12)},sessionId:', HTML)
+        self.assertIn('return {profile:candProfile(l),realism:realismBrief(l),...aiIdent(s),', HTML)
+        self.assertIn('return {realism:{eventos:(realismOf(l).eventos||[]).slice(-12)},...aiIdent(s),', HTML)
 
     def test_frontend_imprevistos(self):
         for k in ('function formSpam(s,l,t)', 'function proofLinkFail(s,l)', 'function payFail(s,l,t,ai)', 'function rgPhotoText(s,l)',

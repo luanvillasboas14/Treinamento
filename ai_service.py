@@ -50,8 +50,9 @@ class Config:
         self.temperature = _env('OPENAI_TEMPERATURE')
         self.max_tokens_candidate = _int('AI_MAX_OUTPUT_TOKENS_CANDIDATE', 1400)
         self.max_tokens_eval = _int('AI_MAX_OUTPUT_TOKENS_EVAL', 5000)
-        self.session_token_limit = _int('AI_SESSION_TOKEN_LIMIT', 2_000_000)
-        self.session_call_limit = _int('AI_SESSION_CALL_LIMIT', 1200)
+        # V25.22: sem teto por padrão (0 = sem limite). Só limita se a variável for definida no ambiente.
+        self.session_token_limit = _int('AI_SESSION_TOKEN_LIMIT', 0)
+        self.session_call_limit = _int('AI_SESSION_CALL_LIMIT', 0)
         self.session_cost_limit = _float('AI_SESSION_COST_LIMIT_USD', 0)  # 0 = sem limite de custo
         self.price_in = _float('AI_PRICE_INPUT_PER_1M', 0.40)
         self.price_out = _float('AI_PRICE_OUTPUT_PER_1M', 1.60)
@@ -438,6 +439,21 @@ class AIService:
 
     def _auth(self, body):
         sid, tok = body.get('sessionId'), body.get('token')
+        if not tok:
+            # V25.22: chamada direta, sem abrir sessão. O identificador da tentativa (clientSessionId) só agrupa
+            # memória do candidato, cache de turnos e consumo; não há token nem etapa de "abrir sessão".
+            cs = body.get('clientSessionId')
+            if not isinstance(cs, str) or not re.fullmatch(r'[A-Za-z0-9_-]{8,100}', cs):
+                raise AIError(400, 'dados_invalidos', 'Identificador da tentativa inválido.')
+            if self.cfg.access_code and not hmac.compare_digest(str(body.get('accessCode', '')).encode(), self.cfg.access_code.encode()):
+                raise AIError(403, 'codigo_invalido', 'Código de acesso à IA inválido.')
+            name = body.get('consultant')
+            name = ' '.join(name.split())[:100] if isinstance(name, str) and name.strip() else 'Consultor'
+            with self._db() as c:
+                c.execute('INSERT OR IGNORE INTO ai_sessions (id, client_session, consultant, created) VALUES (?,?,?,?)',
+                          (secrets.token_hex(16), cs, name, time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+                found = c.execute('SELECT id, calls, tokens_in, tokens_out, cost FROM ai_sessions WHERE client_session=?', (cs,)).fetchone()
+            return found[0], found[1:]
         if not isinstance(sid, str) or not re.fullmatch(r'[a-f0-9]{32}', sid) or not isinstance(tok, str) or not hmac.compare_digest(tok, self._token(sid)):
             raise AIError(401, 'sessao_invalida', 'Sessão de IA inválida. Reinicie a conexão com a IA.')
         with self._db() as c:
@@ -447,7 +463,8 @@ class AIService:
 
     def _check_budget(self, row):
         calls, tin, tout, cost = row
-        if calls >= self.cfg.session_call_limit or tin + tout >= self.cfg.session_token_limit or (self.cfg.session_cost_limit and cost >= self.cfg.session_cost_limit):
+        cfg = self.cfg
+        if (cfg.session_call_limit and calls >= cfg.session_call_limit) or (cfg.session_token_limit and tin + tout >= cfg.session_token_limit) or (cfg.session_cost_limit and cost >= cfg.session_cost_limit):
             raise AIError(429, 'limite_consumo', 'Limite de consumo de IA desta sessão atingido. Avise o supervisor.')
 
     def _add_usage(self, sid, tin, tout, error=False):
@@ -460,7 +477,7 @@ class AIService:
         with self._db() as c:
             r = c.execute('SELECT calls, tokens_in, tokens_out, cost, errors FROM ai_sessions WHERE id=?', (sid,)).fetchone()
         return {'calls': r[0], 'tokensIn': r[1], 'tokensOut': r[2], 'costUsd': round(r[3], 6), 'errors': r[4],
-                'limits': {'tokens': self.cfg.session_token_limit, 'calls': self.cfg.session_call_limit, 'costUsd': self.cfg.session_cost_limit or None}} if r else None
+                'limits': {'tokens': self.cfg.session_token_limit or None, 'calls': self.cfg.session_call_limit or None, 'costUsd': self.cfg.session_cost_limit or None}} if r else None
 
     # ---------- transporte ----------
     def _http_transport(self, payload):
