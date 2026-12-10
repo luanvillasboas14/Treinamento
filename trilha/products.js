@@ -1,0 +1,26 @@
+const productCatalog = "https://www.eduit.com.br/";
+const productGroups = [
+ {title:"Licenciaturas",area:"Educação, linguagens e artes. O foco é aprender a ensinar, planejar aulas e acompanhar como os estudantes aprendem.",path:"graduacao-cruzeiro/",entries:[
+  ["Pedagogia",99,"Semipresencial · 8 semestres","Formação para trabalhar com o desenvolvimento e a aprendizagem na educação infantil e nos anos iniciais, com didática, alfabetização e organização do trabalho pedagógico.","Você quer atuar com crianças, planejamento pedagógico ou os dois?","pedagogia"],
+  ["Letras — Português e Inglês",13,"EAD · 8 semestres","Estudo de língua, literatura, leitura e produção de textos, com métodos para ensinar português e inglês.","Você quer ensinar os dois idiomas ou sua prioridade é um deles?","letras-portugues-e-ingles"],
+  ["Artes Visuais",6,"EAD · 8 semestres","Explora produção e leitura de imagens, história da arte e formas de ensinar artes em contextos educacionais.","Você procura formação para ensinar artes ou quer focar na criação artística?","artes-visuais"]
+ ]},
+ {title:"Bacharelados",area:"Negócios e saúde. Os destaques cobrem gestão de empresas, investigação de processos biológicos e informação contábil.",path:"graduacao-cruzeiro/",entries:[
+  ["Administração",84,"Semipresencial · 8 semestres na ficha consultada","Estuda como planejar e gerir organizações, com temas como estratégia, finanças, marketing, operações e pessoas.","Você quer uma visão ampla de gestão ou pretende trabalhar em uma área específica da empresa?","administracao"],
+  ["Biomedicina",70,"Semipresencial · 8 semestres","Estuda os processos biológicos ligados à saúde e à doença. O curso trabalha bases de biologia humana, análises laboratoriais e investigação científica.","Você se interessa mais por laboratório, pesquisa ou pela relação entre ciência e saúde?","biomedicina"],
+  ["Ciências Contábeis",68,"Semipresencial · 8 semestres na ficha consultada","Estuda como registrar e interpretar o patrimônio e os resultados das organizações, com temas como demonstrações contábeis, custos, tributos e auditoria.","Seu objetivo está mais ligado à contabilidade, à auditoria ou à área fiscal?","ciencias-contabeis"]
+ ]},
+ {title:"Tecnólogos",area:"Gestão e tecnologia aplicada. São graduações superiores com escopo profissional concentrado em uma área.",path:"graduacao-cruzeiro/",entries:[
+  ["Gestão de Recursos Humanos",82,"Semipresencial · 4 semestres na ficha consultada","Estuda seleção, desenvolvimento de pessoas, rotinas de RH e organização das relações de trabalho.","Você quer entrar em RH ou crescer em uma função que já exerce?","gestao-de-recursos-humanos"],
+  ["Logística",34,"EAD · 4 semestres","Trabalha compras, estoques, armazenagem, transporte e distribuição para organizar o fluxo de materiais e produtos.","Você quer atuar mais com estoque, transporte ou planejamento da operação?","logistica"],
+  ["Análise e Desenvolvimento de Sistemas",60,"EAD e semipresencial no catálogo · 4 semestres","Ensina a analisar necessidades, desenvolver aplicações e trabalhar com programação, arquitetura de software e bancos de dados.","Você quer entrar em programação, desenvolver aplicativos ou migrar de outra área de TI?","analise-desenvolvimento-de-sistemas"]
+ ]},
+ {title:"Pós-graduações | Especializações",area:"Aprofundamento profissional após a graduação. Estes destaques cobrem prevenção de riscos no trabalho e dificuldades de aprendizagem.",path:"",entries:[
+  ["Engenharia de Segurança do Trabalho",15,"Especialização listada na área de Engenharia. Confirme duração, modalidade e graduação exigida na oferta vigente","A área estuda identificação e prevenção de riscos ocupacionais, proteção do trabalhador e gestão de segurança em ambientes de trabalho.","Qual é a sua graduação e em que tipo de ambiente de trabalho você pretende aplicar a especialização?","pos-engenharia"],
+  ["Psicopedagogia",7,"Especialização EAD · 12 meses na vitrine de Educação consultada","Aprofunda avaliação e estratégias de apoio a dificuldades de aprendizagem. Confirme a graduação de origem e o contexto em que o candidato pretende atuar.","Você já concluiu qual graduação e busca aplicar a formação em contexto escolar ou em outro ambiente?","pos-educacao"]
+ ]},
+ {title:"MBAs",area:"Pós-graduações lato sensu voltadas a decisões de gestão. Os destaques têm foco em gestão geral da empresa e gestão estratégica de pessoas.",path:"",entries:[
+  ["MBA em Gestão Empresarial",4,"MBA EAD no catálogo de Gestão e Negócios. Confirme a duração da turma vigente","Integra estratégia, finanças, operações e gestão de pessoas para apoiar decisões que afetam várias áreas de uma empresa.","Você quer se preparar para liderar uma equipe, gerir um negócio ou ampliar sua visão da empresa?","pos-gestao-negocios"],
+  ["MBA em Gestão Estratégica de Pessoas",3,"MBA EAD · 360 horas. A Eduit informa opções de 6 ou 12 meses. Confirme a versão ofertada","Estuda como desenvolver talentos, liderar equipes e alinhar as decisões de RH à estratégia da organização.","Você quer desenvolver equipes ou assumir uma função mais estratégica em RH?","pos-gestao-negocios"]
+ ]}
+].map(({title,area,path,entries})=>({title,area,courses:entries.sort((a,b)=>b[1]-a[1]).map(([name,count,offer,study,ask,slug])=>({name,count,offer,study,ask,url:productCatalog+path+slug}))}));
