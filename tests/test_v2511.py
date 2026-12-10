@@ -22,17 +22,17 @@ class TestBwipoAlignment(unittest.TestCase):
         self.assertIn('mec-semipresencial', self.html)
         self.assertEqual(len(self.kb['padroes_reais']['conversas_ganhas_dez2026']), 10)
 
-    def test_radiologia_offered_semipresencial(self):
+    def test_radiologia_e_zootecnia_nao_ofertadas(self):
         # V25.17: Zootecnia saiu (não existe no site da Cruzeiro do Sul Virtual em 07/12/2026)
+        # V25.23: Radiologia descontinuada (não ofertamos mais)
         by = {o['id']: o for o in self.kb['catalogo']}
-        self.assertEqual((by[12]['curso'], by[12]['modalidade'], by[12]['disponivel']), ('Radiologia', 'Semipresencial', True))
-        self.assertEqual(by[12]['campus'], 'Tatuapé')
-        self.assertNotIn('Radiologia', self.kb['cursos_nao_ofertados'])
+        self.assertNotIn(12, by)
+        self.assertIn('Radiologia', self.kb['cursos_nao_ofertados'])
         self.assertNotIn(13, by)
         self.assertIn('Zootecnia', self.kb['cursos_nao_ofertados'])
 
     def test_scenarios_keep_their_purpose(self):
-        self.assertIn('["Ana Assis","Enfermagem",12,4,17,"outside"', self.html)
+        self.assertIn('["Ana Assis","Enfermagem",15,4,17,"outside"', self.html)
         self.assertIn('Enfermagem', self.kb['cursos_nao_ofertados'])
         self.assertIn('["Otávio Luz","Zootecnia",13,4,17,"closed","Tenho interesse só em Zootecnia', self.html)
 

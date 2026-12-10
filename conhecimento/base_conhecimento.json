@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.15",
+  "versao": "KB-V25-1.16",
   "nomenclatura_portal": {"atualizada_em": "2026-12-07", "observacao": "Novos nomes dos cursos no portal (comunicado interno). O nome antigo ainda pode aparecer na fala do candidato; trate como o mesmo curso.", "antigo_para_novo": {"Cibersegurança": "Segurança Cibernética", "Eventos": "Gestão de Eventos", "Perícia Judicial e Extrajudicial": "Investigação e Perícia Judicial", "Produção Midiática": "Produção Multimídia", "Serviços Jurídicos e Notariais": "Serviços Judiciais e Notariais"}},
   "aviso": "Base de treinamento. Parte das ofertas usa a condição de referência do cadastro Bwipo em 04/12/2026, identificada no campo condicao_bwipo. As demais condições financeiras, endereços, grades e calendários do exercício são simulados. Mantenha os IDs do catálogo referenciados pelos cenários.",
   "instituicao": {
@@ -942,24 +942,6 @@
         "inicial": 49,
         "cota": "Balcão | Comercial 10%PS/5%DS"
       }
-    },
-    {
-      "id": 12,
-      "disponivel": true,
-      "confirmacao": "Valor fictício do exercício: sem produto ativo correspondente no Bwipo em 04/12/2026.",
-      "curso": "Radiologia",
-      "nivel": "Graduação",
-      "grau": "Tecnológico",
-      "modalidade": "Semipresencial",
-      "turno": "aulas on-line às quintas, das 19h às 21h; encontros presenciais no campus a partir do 2º ano, com dias e horários ainda a definir",
-      "duracao": "6 semestres",
-      "mensalidade": 329,
-      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé.",
-      "campus": "Tatuapé",
-      "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-radiologia-semipresencial-cruzeiro-do-sul-virtual/p",
-      "produtos_publicos": [
-        "3373"
-      ]
     },
     {
       "id": 14,
@@ -5191,6 +5173,7 @@
     "Medicina",
     "Odontologia",
     "Zootecnia",
+    "Radiologia",
     "Análise e Desenvolvimento de Sistemas semipresencial",
     "Administração semipresencial",
     "Ciências Contábeis semipresencial"
@@ -5482,7 +5465,7 @@
       "Ingresso fora do início do semestre não gera cobrança retroativa.",
       "EAD: o curso vale em todos os polos; o aluno escolhe o polo mais perto.",
       "Semipresencial: encontros práticos no CAMPUS (não no polo); em vários cursos (ex.: Pedagogia) campus e horário ainda serão divulgados.",
-      "Radiologia é ofertada no semipresencial 4.0 (campus Tatuapé); não existe 100% EAD. Zootecnia não é ofertada.",
+      "Radiologia e Zootecnia não são ofertadas (Radiologia foi descontinuada em dez/2026).",
       "ADS, Administração e Ciências Contábeis são só EAD (não há versão semipresencial)."
     ],
     "erradas": [
@@ -5499,7 +5482,7 @@
       "Afirmar campus ou horário de semipresencial que ainda não foi definido.",
       "Oferecer condição ou desconto da Black Friday (campanha já encerrada).",
       "Informar primeira mensalidade de R$ 20 na graduação ou R$ 49 na pós (valores antigos).",
-      "Dizer que Radiologia não é ofertada ou que existe 100% EAD; dizer que existe Zootecnia.",
+      "Dizer que Radiologia ou Zootecnia são ofertadas.",
       "Oferecer Enfermagem, Psicologia, Direito, Medicina ou Odontologia como disponíveis.",
       "Oferecer ADS, Administração ou Ciências Contábeis no semipresencial."
     ]
@@ -5507,7 +5490,7 @@
   "locais": {
     "ead": "O curso EAD vale para todos os polos: o aluno escolhe o polo mais conveniente.",
     "semipresencial": "Os encontros presenciais do semipresencial acontecem no CAMPUS, não no polo. Em vários cursos (ex.: Pedagogia) o campus e o horário ainda não foram definidos: o consultor informa que serão divulgados, sem inventar.",
-    "cursos_com_local_definido": "Modelos 4.0 conferidos no Bwipo: Agronomia, Arquitetura e Urbanismo, Biomedicina, Engenharia Ambiental, Engenharia Civil, Engenharia de Produção, Engenharia Elétrica, Engenharia Mecânica, Engenharia Mecatrônica, Estética e Cosmética, Farmácia, Fisioterapia, Fonoaudiologia, Gerontologia, Nutrição, Óptica e Optometria, Radiologia. Gerontologia tem previsão para o início das práticas, com campus e horário a confirmar."
+    "cursos_com_local_definido": "Modelos 4.0 conferidos no Bwipo: Agronomia, Arquitetura e Urbanismo, Biomedicina, Engenharia Ambiental, Engenharia Civil, Engenharia de Produção, Engenharia Elétrica, Engenharia Mecânica, Engenharia Mecatrônica, Estética e Cosmética, Farmácia, Fisioterapia, Fonoaudiologia, Gerontologia, Nutrição, Óptica e Optometria. Gerontologia tem previsão para o início das práticas, com campus e horário a confirmar."
   },
   "catalogo_publico": {
     "fonte": "https://cursos.cruzeirodosulvirtual.com.br/graduacao",

@@ -14,7 +14,7 @@ ANTIGOS = ('Cibersegurança', 'Perícia Judicial e Extrajudicial', 'Produção M
 
 class NomenclaturaPortal(unittest.TestCase):
     def test_nomes_novos_na_base_e_no_html(self):
-        self.assertEqual(KB['versao'], 'KB-V25-1.15')
+        self.assertEqual(KB['versao'], 'KB-V25-1.16')
         for i, nome in NOVOS.items():
             self.assertEqual(BY[i]['curso'], nome)
             self.assertIn(f'[{i},"{nome}",', HTML)

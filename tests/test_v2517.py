@@ -19,10 +19,10 @@ class CatalogoDoSite(unittest.TestCase):
         for c in ('Análise e Desenvolvimento de Sistemas', 'Administração', 'Ciências Contábeis', 'Zootecnia'):
             self.assertNotIn(c, semi)
         self.assertEqual((BY[5]['curso'], BY[5]['modalidade']), ('Análise e Desenvolvimento de Sistemas', 'EAD'))
-        self.assertEqual(KB['versao'], 'KB-V25-1.15')
+        self.assertEqual(KB['versao'], 'KB-V25-1.16')
 
     def test_frontend_tira_do_catalogo_sem_renumerar(self):
-        self.assertIn('const REMOVED_OFFER_IDS=new Set([2,6,13,28]);', HTML)
+        self.assertIn('const REMOVED_OFFER_IDS=new Set([2,6,12,13,28]);', HTML)
         self.assertEqual(HTML.count('catalog:liveCatalog('), 3)
         self.assertIn('if(REMOVED_OFFER_IDS.has(o.id))continue;', HTML)
         # o array continua com as posições (o id é o índice usado por isGrad)
@@ -34,7 +34,7 @@ class CatalogoDoSite(unittest.TestCase):
         for name, course, offer in raw:
             if name in ('Otávio Luz', 'Ana Assis'):
                 continue  # casos de curso não ofertado
-            self.assertNotIn(int(offer), (2, 6, 13, 28), name)
+            self.assertNotIn(int(offer), (2, 6, 12, 13, 28), name)
         self.assertIn('"Quero fazer ADS EAD. Dá pra me ajudar desde o começo?"', HTML)
         self.assertIn('["Dora Fonseca","Gestão Hospitalar",15,', HTML)
         self.assertIn('Administração EAD com vocês sai R$ 156', HTML)
@@ -44,7 +44,11 @@ class CatalogoDoSite(unittest.TestCase):
         self.assertNotIn('"Zootecnia":{"campus"', HTML)
         self.assertNotIn('["zootecnia 4.0","Zootecnia"]', HTML)
         self.assertIn('Zootecnia', KB['cursos_nao_ofertados'])
-        self.assertIn('Zootecnia não é ofertada.', HTML)
+        self.assertIn('Radiologia e Zootecnia não são ofertadas', HTML)
+        # V25.23: Radiologia descontinuada
+        self.assertNotIn('"Radiologia":{"campus"', HTML)
+        self.assertNotIn('["radiologia 4.0","Radiologia"]', HTML)
+        self.assertNotIn('Radiologia', KB['locais']['cursos_com_local_definido'])
         self.assertNotIn('Zootecnia', KB['locais']['cursos_com_local_definido'])
         self.assertIn('não oferece Zootecnia', PERFIS['12']['desfechos_possiveis'][0])
 
