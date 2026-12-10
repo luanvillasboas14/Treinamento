@@ -2,12 +2,15 @@
 
 V24: rotas /api/ai/* para a Avaliação 03 com IA (OpenAI somente pelo servidor).
 V25: /api/config (relógio, prazos, reprovação, modo da devolutiva), /api/results/released e /api/supervisor/release.
+Trilha comercial (trilha/, trilha.py): /api/trilha/progresso, /api/trilha/atendimento-ia, /api/supervisor/trilha e /api/supervisor/trilha-release.
 Sem OPENAI_API_KEY (ou com AI_PROVIDER=off) a plataforma funciona como antes, em modo offline.
 """
 import os, sqlite3, json, hmac, hashlib, secrets, base64, re, datetime, sys, time
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 ROOT=Path(__file__).resolve().parent
+if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))  # python -I (testes) não põe a pasta do script no caminho
+import trilha
 DB=Path(os.getenv('BWIPO_DB',str(ROOT/'dados'/'resultados.sqlite3')))
 AI_DB=Path(os.getenv('BWIPO_AI_DB',str(DB.parent/'ia.sqlite3')))
 PASSWORD=os.getenv('SUPERVISOR_PASSWORD','')
@@ -21,6 +24,7 @@ with sqlite3.connect(DB) as db:
     db.execute('CREATE TABLE IF NOT EXISTS attempts (id TEXT PRIMARY KEY, data TEXT NOT NULL, received TEXT NOT NULL)')
     db.execute('CREATE TABLE IF NOT EXISTS feedback_releases (attempt_id TEXT PRIMARY KEY, released_at TEXT NOT NULL)')
     db.execute('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
+    trilha.init(db)
     # V25.15 (A3): segredo para assinar as tentativas da Avaliação 03. Pode vir de RESULTS_SECRET; senão é gerado e guardado no banco.
     _row=db.execute("SELECT value FROM settings WHERE key='results_secret'").fetchone()
     if not _row: db.execute("INSERT INTO settings VALUES ('results_secret',?)",(secrets.token_hex(32),)); _row=db.execute("SELECT value FROM settings WHERE key='results_secret'").fetchone()
@@ -52,7 +56,8 @@ try:
     st=AI.status(); print(f"IA: provedor={st['provider']} modelo={st['model']} base={st['knowledgeVersion']}",flush=True)
 except Exception as e:  # a plataforma continua disponível no modo offline
     AI=None; print(f'IA indisponível ({type(e).__name__}: {e}). Avaliação 03 seguirá apenas no modo offline.',file=sys.stderr,flush=True)
-PUBLIC={'/':'index.html','/index.html':'index.html','/01_conhecimentos_gerais.html':'01_conhecimentos_gerais.html','/02_situacoes_e_filas.html':'02_situacoes_e_filas.html','/03_simulacoes_completas.html':'03_simulacoes_completas.html','/04_gestao_de_filas.html':'04_gestao_de_filas.html','/results.js':'results.js'}
+PUBLIC={'/':'index.html','/index.html':'index.html','/01_conhecimentos_gerais.html':'01_conhecimentos_gerais.html','/02_situacoes_e_filas.html':'02_situacoes_e_filas.html','/03_simulacoes_completas.html':'03_simulacoes_completas.html','/04_gestao_de_filas.html':'04_gestao_de_filas.html','/results.js':'results.js',
+        '/trilha':'trilha/index.html','/trilha/':'trilha/index.html','/trilha/index.html':'trilha/index.html','/trilha/app.js':'trilha/app.js','/trilha/data.js':'trilha/data.js','/trilha/products.js':'trilha/products.js'}
 class Handler(BaseHTTPRequestHandler):
     server_version='Bwipo'; sys_version=''
     def log_message(self, fmt, *args):  # não registra corpo nem cabeçalhos
@@ -91,6 +96,10 @@ class Handler(BaseHTTPRequestHandler):
                 rows=[json.loads(x[0]) for x in db.execute('SELECT data FROM attempts ORDER BY received DESC')]
             for r in rows: r['feedbackReleased']=r.get('attemptId') in rel
             return self.reply(200,rows)
+        if path=='/api/supervisor/trilha':
+            if not self.authorized():return
+            return self.reply(200,trilha.supervisor_list(DB))
+        if path=='/api/trilha/atendimento-ia': return self.reply(200,{'ready':trilha.ready(AI)})
         if path=='/api/config': return self.reply(200,sim_config())
         if path=='/api/results/released':
             q=dict(x.split('=',1) for x in (self.path.split('?',1)[1] if '?' in self.path else '').split('&') if '=' in x)
@@ -117,6 +126,15 @@ class Handler(BaseHTTPRequestHandler):
                 else: db.execute('DELETE FROM feedback_releases WHERE attempt_id=?',(aid,))
             return self.reply(200,{'ok':True,'released':released(aid)})
         if path=='/api/attempts/start': return self.reply(200,new_attempt())
+        if path in ('/api/trilha/progresso','/api/trilha/atendimento-ia','/api/supervisor/trilha-release'):
+            if path.startswith('/api/supervisor/') and not self.authorized():return
+            try:
+                size=int(self.headers.get('Content-Length','0')); assert 0<size<=trilha.MAX_STATE+20_000
+                b=json.loads(self.rfile.read(size)); assert isinstance(b,dict)
+            except Exception: return self.reply(400,{'error':'Pedido inválido'})
+            if path=='/api/trilha/progresso': return self.reply(*trilha.save_progress(DB,b))
+            if path=='/api/supervisor/trilha-release': return self.reply(*trilha.supervisor_release(DB,b))
+            return self.reply(*trilha.reply(AI,b,self.client_ip()))
         if path not in ('/api/results','/api/supervisor/import'):return self.reply(404,{'error':'Não encontrado'})
         if path.endswith('/import') and not self.authorized():return
         try:
