@@ -102,4 +102,10 @@ T('trilha-search').oninput=tRender;T('trilha-filter').onchange=tRender;T('trilha
 if(typeof days==='undefined'){T('trilha-status').textContent='A trilha não carregou nesta página.'}else tLoad();
 })();
 </script>
+<script>
+/* ?parte=trilha | ?parte=simulacoes: abre só um dos painéis (Supervisão do portal Academia de Polos). */
+(function(){const parte=new URLSearchParams(location.search).get('parte'),h=s=>{const e=typeof s==='string'?document.getElementById(s):s;if(e)e.style.display="none"};
+if(parte==='trilha'){['mode','metrics','detail'].forEach(h);h(document.getElementById('rows').closest('section'));document.querySelector('header h1').textContent='Progresso da trilha';document.title='Progresso da trilha | Supervisão'}
+else if(parte==='simulacoes'){h('trilha');document.querySelector('header h1').textContent='Resultados das simulações';document.title='Resultados das simulações | Supervisão'}})();
+</script>
 </body></html>

@@ -12,6 +12,7 @@ O painel EDUIT mostra tudo na aba **Avaliação Comercial**: Trilha comercial, S
 - SQLite (`BWIPO_DB`): tabelas `trilha_progress` e `trilha_approvals`.
 - `supervisor.html` (agora "Supervisão"): seção **Progresso da trilha comercial** acima dos resultados (acertos, prática, simulador de decisões, conversas com a IA, botão Liberar/Retirar liberação por dia).
 - `index.html`: atalho para a trilha.
+- `supervisor.html?parte=trilha` ou `?parte=simulacoes`: abre só um dos painéis. São os dois cartões da Supervisão do portal "Academia de Polos", que fica no painel EDUIT.
 
 ## Regra do avanço (igual ao site anterior)
 O próximo dia só abre quando o colaborador cumpre os requisitos (90% no teste rápido, prática escrita e marcada; no Dia 5, também 80% no primeiro caso de cada atividade do simulador) **e** a supervisão libera.
