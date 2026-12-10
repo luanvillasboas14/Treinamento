@@ -180,13 +180,7 @@ const publicGraduation = [
  [66,"Educação Fisica 2.0","Semipresencial","4 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-educacao-fisica-2-0-semipresencial-cruzeiro-do-sul-virtual/p",null],
  [67,"Educação Física - Licenciatura","Semipresencial","8 semestres","Licenciatura","https://cursos.cruzeirodosulvirtual.com.br/grad-educacao-fisica-licenciatura-semipresencial-cruzeiro-do-sul-virtual/p",null],
  [68,"Engenharia Ambiental","Semipresencial","10 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-ambiental-semipresencial-cruzeiro-do-sul-virtual/p",null],
- [69,"Engenharia Ambiental 2.0 (P/ Egres Eng Produção, Elétrica e Mecânica)","Semipresencial","6 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-ambiental-2-0-p-egres-eng-producao-eletrica-e-mecanica-semipresencial-cruzeiro-do-sul-virtual/p",null],
- [70,"Engenharia Ambiental 2.0 (Para Egressos de Eng. Civil)","Semipresencial","5 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-ambiental-2-0-para-egressos-de-eng-civil-semipresencial-cruzeiro-do-sul-virtual/p",null],
- [71,"Engenharia Ambiental 2.0 (Para Egressos de Gestão Ambiental)","Semipresencial","6 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-ambiental-2-0-para-egressos-de-gestao-ambiental-semipresencial-cruzeiro-do-sul-virtual/p",null],
  [72,"Engenharia de Computação","Semipresencial","10 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-computacao-semipresencial-cruzeiro-do-sul-virtual/p",null],
- [73,"Engenharia de Produção 2.0 (P/ Egres Eng Civil, Elétr e Mecânica)","Semipresencial","5 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-producao-2-0-p-egres-eng-civil-eletr-e-mecanica-semipresencial-cruzeiro-do-sul-virtual/p",null],
- [74,"Engenharia de Produção 2.0 (P/ Egressos de Eng. Ambiental","Semipresencial","6 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-producao-2-0-p-egressos-de-eng-ambiental-semipresencial-cruzeiro-do-sul-virtual/p",null],
- [75,"Engenharia de Produção 2.0 (Para Egressos de CST em GPI)","Semipresencial","10 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-producao-2-0-para-egressos-de-cst-em-gpi-semipresencial-cruzeiro-do-sul-virtual/p",null],
  [76,"Engenharia de Software","EAD","8 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-software-cruzeiro-do-sul-virtual/p",null],
  [77,"Engenharia Elétrica","Semipresencial","10 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-eletrica-semipresencial-cruzeiro-do-sul-virtual/p",null],
  [78,"Engenharia Mecânica","Semipresencial","10 semestres","Bacharelado","https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-mecanica-semipresencial-cruzeiro-do-sul-virtual/p",null],
@@ -271,7 +265,9 @@ for (const [id,course,mode,duration,degree,source,price] of publicGraduation) {
 // Continuam no array (o id é a posição), mas ficam indisponíveis e fora do catálogo da sessão:
 // 2 Administração semipresencial, 6 ADS semipresencial, 13 Zootecnia, 28 Ciências Contábeis semipresencial.
 // V25.23: 12 Radiologia (curso descontinuado; não ofertamos mais).
-const REMOVED_OFFER_IDS=new Set([2,6,12,13,28]);
+// V25.24: 69, 70, 71 Engenharia Ambiental 2.0 e 73, 74, 75 Engenharia de Produção 2.0 para egressos
+// (produtos inativos no Bwipo em 10/12/2026).
+const REMOVED_OFFER_IDS=new Set([2,6,12,13,28,69,70,71,73,74,75]);
 const liveCatalog=list=>clone(list).filter(o=>!REMOVED_OFFER_IDS.has(o.id));
 REMOVED_OFFER_IDS.forEach(i=>{if(catalogSeed[i])Object.assign(catalogSeed[i],{available:false,removed:true});});
 const bwipoPricing={
@@ -334,13 +330,7 @@ const bwipoPricing={
  66:{"base":421.1,"mensal":378.99,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
  67:{"base":463.2,"mensal":416.88,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
  68:{"base":421,"mensal":378.9,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
- 69:{"base":421.1,"mensal":378.99,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
- 70:{"base":421.1,"mensal":378.99,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
- 71:{"base":421.1,"mensal":378.99,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
  72:{"base":400,"mensal":360,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
- 73:{"base":431.7,"mensal":388.53,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
- 74:{"base":431.7,"mensal":388.53,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
- 75:{"base":431.7,"mensal":388.53,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
  76:{"base":260.3,"mensal":234.27,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
  77:{"base":442.2,"mensal":397.98,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},
  78:{"base":442.2,"mensal":397.98,"inicial":49,"cota":"Balcão | Comercial 10%PS/5%DS"},

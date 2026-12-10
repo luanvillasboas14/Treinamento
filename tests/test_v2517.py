@@ -19,10 +19,10 @@ class CatalogoDoSite(unittest.TestCase):
         for c in ('Análise e Desenvolvimento de Sistemas', 'Administração', 'Ciências Contábeis', 'Zootecnia'):
             self.assertNotIn(c, semi)
         self.assertEqual((BY[5]['curso'], BY[5]['modalidade']), ('Análise e Desenvolvimento de Sistemas', 'EAD'))
-        self.assertEqual(KB['versao'], 'KB-V25-1.16')
+        self.assertEqual(KB['versao'], 'KB-V25-1.17')
 
     def test_frontend_tira_do_catalogo_sem_renumerar(self):
-        self.assertIn('const REMOVED_OFFER_IDS=new Set([2,6,12,13,28]);', HTML)
+        self.assertIn('const REMOVED_OFFER_IDS=new Set([2,6,12,13,28,69,70,71,73,74,75]);', HTML)
         self.assertEqual(HTML.count('catalog:liveCatalog('), 3)
         self.assertIn('if(REMOVED_OFFER_IDS.has(o.id))continue;', HTML)
         # o array continua com as posições (o id é o índice usado por isGrad)
@@ -34,7 +34,7 @@ class CatalogoDoSite(unittest.TestCase):
         for name, course, offer in raw:
             if name in ('Otávio Luz', 'Ana Assis'):
                 continue  # casos de curso não ofertado
-            self.assertNotIn(int(offer), (2, 6, 12, 13, 28), name)
+            self.assertNotIn(int(offer), (2, 6, 12, 13, 28, 69, 70, 71, 73, 74, 75), name)
         self.assertIn('"Quero fazer ADS EAD. Dá pra me ajudar desde o começo?"', HTML)
         self.assertIn('["Dora Fonseca","Gestão Hospitalar",15,', HTML)
         self.assertIn('Administração EAD com vocês sai R$ 156', HTML)
