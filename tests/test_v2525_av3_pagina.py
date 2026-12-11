@@ -16,6 +16,20 @@ class GradesEDuracao(unittest.TestCase):
             if o.get('grade') and o['nivel'] == 'Graduação' and m:
                 self.assertEqual(len(o['grade']), int(m.group(1)), o['curso'])
 
+    def test_semipresencial_pratica_no_campus_e_nao_no_polo(self):
+        # V25.25: o encontro prático do semipresencial é no campus (informação correta da base).
+        for o in KB['catalogo']:
+            for p in o.get('grade') or []:
+                for x in p['disciplinas']:
+                    self.assertNotIn('no polo', x, o['curso'])
+        gh = json.loads(re.search(r'gradeById=(\{.*?\});', HTML).group(1))
+        self.assertNotIn('no polo', json.dumps(gh, ensure_ascii=False))
+
+    def test_sem_grade_de_oferta_removida(self):
+        gh = json.loads(re.search(r'gradeById=(\{.*?\});', HTML).group(1))
+        for rid in ('2', '6', '12', '13', '28'):
+            self.assertNotIn(rid, gh)
+
     def test_grade_da_pagina_igual_a_base(self):
         gh = json.loads(re.search(r'gradeById=(\{.*?\});', HTML).group(1))
         for o in KB['catalogo']:

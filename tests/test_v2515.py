@@ -103,7 +103,7 @@ class CandidatoIA(unittest.TestCase):
 
 class PrecosBwipo(unittest.TestCase):
     def test_cursos_dos_cenarios(self):
-        self.assertEqual(KB['versao'], 'KB-V25-1.18')
+        self.assertEqual(KB['versao'], 'KB-V25-1.19')
         self.assertEqual((CAT[1]['mensalidade'], CAT[1]['condicao_bwipo']['base']), (156.15, 173.5))
         self.assertEqual((CAT[0]['mensalidade'], CAT[0]['condicao_bwipo']['base']), (273.15, 303.5))
         self.assertEqual((CAT[29]['condicao_bwipo']['parcelas'], CAT[29]['mensalidade']), (15, 151.53))

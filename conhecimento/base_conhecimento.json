@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.18",
+  "versao": "KB-V25-1.19",
   "nomenclatura_portal": {"atualizada_em": "2026-12-07", "observacao": "Novos nomes dos cursos no portal (comunicado interno). O nome antigo ainda pode aparecer na fala do candidato; trate como o mesmo curso.", "antigo_para_novo": {"Cibersegurança": "Segurança Cibernética", "Eventos": "Gestão de Eventos", "Perícia Judicial e Extrajudicial": "Investigação e Perícia Judicial", "Produção Midiática": "Produção Multimídia", "Serviços Jurídicos e Notariais": "Serviços Judiciais e Notariais"}},
   "aviso": "Base de treinamento. Parte das ofertas usa a condição de referência do cadastro Bwipo em 04/12/2026, identificada no campo condicao_bwipo. As demais condições financeiras, endereços, grades e calendários do exercício são simulados. Mantenha os IDs do catálogo referenciados pelos cenários.",
   "instituicao": {
@@ -439,7 +439,7 @@
           "periodo": "10º semestre",
           "disciplinas": [
             "Gestão do Agronegócio",
-            "Práticas de campo no polo",
+            "Práticas de campo no campus",
             "TCC II"
           ]
         }
@@ -919,7 +919,7 @@
           "periodo": "10º semestre",
           "disciplinas": [
             "Gestão Ambiental",
-            "Práticas de laboratório no polo",
+            "Práticas de laboratório no campus",
             "TCC II"
           ]
         }
@@ -1014,7 +1014,7 @@
         {
           "periodo": "6º semestre",
           "disciplinas": [
-            "Práticas no polo",
+            "Práticas no campus",
             "TCC II"
           ]
         }
@@ -1293,7 +1293,7 @@
           "periodo": "8º semestre",
           "disciplinas": [
             "Libras",
-            "Práticas corporais no polo",
+            "Práticas corporais no campus",
             "TCC II",
             "Estágio Supervisionado II"
           ]
@@ -1383,7 +1383,7 @@
           "periodo": "8º semestre",
           "disciplinas": [
             "Nutrição Esportiva",
-            "Práticas laboratoriais no polo",
+            "Práticas laboratoriais no campus",
             "TCC II",
             "Estágio Supervisionado II"
           ]
@@ -1474,7 +1474,7 @@
           "periodo": "8º semestre",
           "disciplinas": [
             "Saúde Pública",
-            "Práticas laboratoriais no polo",
+            "Práticas laboratoriais no campus",
             "TCC II",
             "Estágio Supervisionado II"
           ]
@@ -1579,7 +1579,7 @@
           "periodo": "10º semestre",
           "disciplinas": [
             "Saneamento",
-            "Práticas de laboratório no polo",
+            "Práticas de laboratório no campus",
             "TCC II"
           ]
         }
@@ -1851,7 +1851,7 @@
           "periodo": "8º semestre",
           "disciplinas": [
             "Políticas da Criança e do Idoso",
-            "Práticas no polo",
+            "Práticas no campus",
             "TCC II",
             "Estágio Supervisionado II"
           ]
@@ -2553,7 +2553,7 @@
           "periodo": "4º semestre",
           "disciplinas": [
             "Gestão de Negócios em Estética",
-            "Práticas no polo",
+            "Práticas no campus",
             "Projeto Integrador"
           ]
         }

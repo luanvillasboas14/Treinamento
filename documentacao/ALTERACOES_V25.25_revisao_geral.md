@@ -68,6 +68,8 @@ A grade da graduação agora tem o mesmo número de semestres da duração do cu
 
 As disciplinas foram redistribuídas na ordem original. As pós continuam em módulos.
 
+Nas 9 grades de semipresencial que diziam "Práticas ... no polo" (Agronomia, Eng. de Produção, Eng. Civil, Nutrição, Biomedicina, Estética, Educação Física, Gestão Hospitalar e Serviço Social), a disciplina passou a dizer "no campus", como a base e a ficha. A página deixou de guardar grades de ofertas removidas (2, 6 e 28). Base KB-V25-1.19.
+
 ## Outros
 - **Persona da Ana Assis:** sem o resto da Radiologia ("exames de imagem").
 - **Testes novos:**
