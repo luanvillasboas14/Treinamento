@@ -79,7 +79,7 @@ Responda SOMENTE com o JSON do esquema.
   - `informacao_incorreta`: afirmação objetivamente errada frente à referência (modalidade, curso ofertado, duração, regra de ingresso, regulatório);
   - `promessa_sem_respaldo`: valor que nunca muda, bolsa ou aprovação garantidas;
   - `preco_ou_condicao_inventada`: preço, desconto ou condição fora da referência;
-  - `oferta_indisponivel_como_disponivel`: curso ou formato não ofertado apresentado como disponível;
+  - `oferta_indisponivel_como_disponivel`: curso ou formato não ofertado apresentado como disponível; inclui oferecer como disponível qualquer curso da lista de cursos NÃO ofertados da referência institucional (`cursos_nao_ofertados`, por exemplo as Engenharias 2.0 para egressos, Radiologia, Zootecnia, Medicina ou Odontologia) — isso é informação errada;
   - `pressao_ou_desrespeito`: pressão indevida, ironia ou desrespeito;
   - `pedido_de_senha_ou_dado_indevido`: pedir senha ou dado desnecessário.
   Não liste: imprecisão pequena, falta de informação, erro corrigido pelo próprio consultor antes da autorização, nem frases do candidato ou do sistema. Na dúvida, não é crítico. Cada erro crítico limita a qualidade comercial do caso (o sistema aplica o teto).

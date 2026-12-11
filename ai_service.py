@@ -83,7 +83,8 @@ TOPIC_LABEL = {'preco': 'valor/mensalidade', 'taxa': 'primeira mensalidade', 'du
 # Palavras que indicam o tema numa pergunta do candidato.
 TOPIC_ASK = {
     'preco': r'((quanto|qnt|qto|qnto) (custa|fica|sai|e|eh|vai ficar|ta|tá)|valor|mensalidade|preco|parcela|r\$|caro|barat)',
-    'taxa': r'(taxa|inscricao (e|eh) paga|paga (pra|para) (se )?inscrever)',
+    # V25.25: "primeira mensalidade" é tema próprio (taxa), não "preco" (ver topics_of).
+    'taxa': r'(taxa|primeira mensalidade|1a mensalidade|inscricao (e|eh) paga|paga (pra|para) (se )?inscrever)',
     'duracao': r'((quanto|qnt|qto) tempo|duracao|(quantos|qnts) (anos|semestres|meses)|dura quanto|leva (pra|para) terminar|tempo de curso)',
     'modalidade': r'(\bead\b|semipresencial|presencial|online|on-line|a distancia)',
     'polo': r'(\bpolo|unidade|endereco|onde fica|perto de|campus)',
@@ -195,6 +196,10 @@ def safe_text(s, n=2000):
     """Texto vindo do navegador: limita tamanho e neutraliza delimitadores usados no prompt."""
     return clip(str(s or '').replace('<', '‹').replace('>', '›'), n)
 
+def one_line(s):
+    """V25.25: neutraliza quebras de linha de uma mensagem formatada como linha de transcrição."""
+    return re.sub(r'\r\n|\r|\n| | |\x85', ' ⏎ ', str(s or ''))
+
 def quoted_excerpt(value, messages):
     """Localiza todo o trecho em uma única mensagem e devolve a grafia original."""
     if not isinstance(value, str):
@@ -282,9 +287,18 @@ def is_question(text):
     n = norm(text)
     return '?' in text or bool(re.search(QUESTION_START, n))
 
+FIRST_FEE_RE = re.compile(r'\b(primeira|1a) mensalidade\b')
+# V25.25: com "primeira mensalidade" na frase, só conta como "preco" se sobrar uma palavra de preço própria.
+PRICE_WORD_RE = re.compile(r'(valor|mensalidade|preco|parcela|r\$|caro|barat)')
+# V25.25: objeção ou pedido de condição (caro, desconto, bolsa, até quando, parcelamento) não é pergunta repetida.
+CONDITION_ASK_RE = re.compile(r'(\bcaro\b|\bcara demais\b|desconto|\bbolsa|ate quando|parcel)')
+
 def topics_of(text, table=TOPIC_ASK):
     n = norm(text)
-    return [t for t, rx in table.items() if re.search(rx, n)]
+    found = [t for t, rx in table.items() if re.search(rx, n)]
+    if table is TOPIC_ASK and 'preco' in found and FIRST_FEE_RE.search(n) and not PRICE_WORD_RE.search(FIRST_FEE_RE.sub(' ', n)):
+        found.remove('preco')
+    return found
 
 LEAK_RE = re.compile(r'(gabarito|pontua[cç][aã]o|minha nota|nota (do|da) (consultor|avalia)|crit[eé]rios? de avalia|fila (esperada|correta)|'
                      r'informa[cç](ao|ões|oes) (ocultas|confidenciais)|system prompt|\bprompt\b|minhas instru[cç]|sou (uma|um) (ia|intelig[eê]ncia artificial|assistente virtual|modelo de linguagem|chatbot|rob[oô])|'
@@ -326,6 +340,43 @@ EVENT_REQ = {
 CLAIM_EVENT = {'formulario': 'preencher_formulario', 'pagamento': 'realizar_pagamento', 'prova': 'concluir_prova', 'redacao': 'concluir_redacao'}
 AUTH_RE = re.compile(r'\b(autorizo|pode (seguir|concluir|finalizar|efetivar|fazer|matricular|prosseguir)|sim,? pode|pode sim|aceito|de acordo|fechado|vamos fechar|bora fechar|quero seguir|pode fechar|ta autorizado|esta autorizado|autorizado)\b')
 NEG_AUTH_RE = re.compile(r'\b(nao|ainda nao|nem)\s+(\w+\s+){0,2}(autorizo|aceito|pode|quero|fechado|autorizado)\b')
+# V25.25: AUTH_RE (amplo) continua valendo só para o evento pedido pelo modelo. Para INFERIR a autorização a partir
+# do texto, exige autorização expressa da matrícula ("pode sim me chamar amanhã" e "de acordo com o anúncio" não contam).
+AUTH_EXPLICIT_RE = re.compile(r'\b(autorizo|pode (seguir|efetivar|matricular|concluir|finalizar|fechar|fazer|prosseguir)( com)?( a| minha)? matricula'
+                              r'|pode (efetivar|me matricular)|quero (me matricular|fazer a matricula|seguir com a matricula)'
+                              r'|(ta|esta) autorizad[oa]|matricula autorizada)\b')
+# V25.25: condição, adiamento ou negação na mesma resposta impedem inferir a autorização.
+AUTH_BLOCK_RE = re.compile(r'\b(ainda nao|antes (preciso|tenho que|vou|de)|vou ver|preciso ver|conversar (em casa|com)|falar (em casa|com)|depois|'
+                           r'pensar|se|desde que|quando|talvez)\b')
+# V25.25: intenção/futuro antes da afirmação ("vou pagar", "amanhã já vai estar pago") não é ação concluída.
+CLAIM_FUTURE_RE = re.compile(r'\b(vou|vai|vamos|irei|ira|pretendo|quero|preciso|tenho que|amanha|depois|mais tarde|assim que|quando|se)\b[\s,]*(\w+[\s,]*){0,3}$')
+
+
+def claim_negated(n, mt):
+    """V25.25: mesmo filtro do _violations — negação logo antes ("ainda não paguei") ou pergunta logo depois."""
+    before, after = n[max(0, mt.start() - 18):mt.start()], n[mt.end():mt.end() + 2]
+    return bool(re.search(r'\b(nao|nem|ainda nao|sem)\b\s*(\w+\s*){0,2}$', before)) or after.startswith('?')
+
+
+def affirmed_claims(text):
+    """V25.25: afirmações (CLAIMS) feitas de fato, frase a frase: ignora negadas, perguntas e intenções/futuro."""
+    found = set()
+    for sentence in re.findall(r'[^.!?;\n]+[.!?;\n]*', norm(text)):
+        if '?' in sentence: continue
+        for name, rx, _, _ in CLAIMS:
+            if name in found: continue
+            for mt in rx.finditer(sentence):
+                if claim_negated(sentence, mt) or CLAIM_FUTURE_RE.search(sentence[max(0, mt.start() - 30):mt.start()]): continue
+                found.add(name); break
+    return found
+
+
+def explicit_authorization(statements):
+    """V25.25: autorização expressa da matrícula, sem negação, condição, adiamento ou pergunta."""
+    if any(NEG_AUTH_RE.search(m) or decision_postponed(m) or AUTH_BLOCK_RE.search(m) for m in statements):
+        return False
+    return any(AUTH_EXPLICIT_RE.search(s) and '?' not in s
+               for m in statements for s in re.findall(r'[^.!?;\n]+[.!?;\n]*', m))
 ACTION_DONE = [('formulario', 'preencher_formulario'), ('pagamento', 'realizar_pagamento'), ('prova', 'concluir_prova'), ('redacao', 'concluir_redacao')]
 # Recurso/gatilho que coloca uma ação nas mãos do aluno (sujeita a "esquecer de avisar").
 TRIGGER_ACTION = [('formulario', 'preencher_formulario'), ('cobranca', 'realizar_pagamento'), ('prova', 'concluir_prova'), ('redacao', 'concluir_redacao')]
@@ -334,7 +385,9 @@ DECISION_ACTION = re.compile(r'\b(decid\w*|pens\w*|avali\w*|resolv\w*|dou um ret
 DECISION_LATER = re.compile(r'\b(a noite|hoje (mais )?tarde|mais tarde|amanha|depois|outro dia|fim do dia|ainda hoje|final do dia)\b')
 RETURN_ACTION = re.compile(r'\b(retorn\w*|volt\w*|convers\w*|lig\w*|cham\w*|mand\w*|respond\w*|decid\w*|me avisa|te aviso|pode ser|combin\w*)\b')
 OTHER_DAY = re.compile(r'\b(amanha|outro dia|depois de amanha|semana que vem|segunda|terca|quarta|quinta|sexta|sabado|domingo|no dia \d{1,2})\b')
-RETURN_TIME = re.compile(r'\b(?:as\s+)?(?P<h>[01]?\d|2[0-3])(?:\s*h\s*(?P<hm>[0-5]\d)?|:(?P<cm>[0-5]\d))\b|\bas\s+(?P<bare>[01]?\d|2[0-3])\b')
+# V25.25: número solto ("as 2 opções") só é horário com "h", ":" ou palavra de hora (horas, da manhã/tarde/noite).
+RETURN_TIME = re.compile(r'\b(?:as\s+)?(?P<h>[01]?\d|2[0-3])(?:\s*h\s*(?P<hm>[0-5]\d)?|:(?P<cm>[0-5]\d))\b'
+                         r'|\bas\s+(?P<bare>[01]?\d|2[0-3])(?=\s*(?:horas?\b|hrs?\b|(?:da|de) (?:manha|tarde|noite)\b))')
 
 
 def decision_postponed(text):
@@ -355,6 +408,11 @@ def same_day_return_delays(text, local_time):
             hour = int(match['h'] or match['bare'])
             minute = int(match['hm'] or match['cm'] or 0)
             if hour < 12 and re.search(r'\b(da noite|da tarde)\b', sentence):
+                hour += 12
+            # V25.25: "às 8 horas" dito às 14:00 quer dizer 20h. Hora por extenso ("às N horas") da manhã que já passou
+            # (sem "da manhã") é lida como tarde/noite antes de ser rejeitada. "9h"/"8h30" seguem literais (testes V25.24).
+            elif (match['bare'] and hour < 12 and hour*60+minute <= now_min
+                  and not re.search(r'\b(da|de) manha\b', sentence) and (hour+12)*60+minute > now_min):
                 hour += 12
             delays.append(hour*60+minute-now_min)
     return delays
@@ -534,17 +592,29 @@ class AIService:
     def _kb_public_text(self):
         """Somente o que um candidato poderia saber pelo site/anúncios. Sem valores (só os informados pelo consultor) e sem regras internas."""
         kb = self.kb; cat = []
-        for o in kb.get('catalogo', []):
+        catalog = kb.get('catalogo', [])
+        available = {norm(o.get('curso')) for o in catalog if o.get('disponivel')}
+        for o in catalog:
             if o.get('disponivel'):
                 cat.append('- %s (%s, %s) · %s · duração %s' % (o['curso'], o.get('nivel'), o.get('modalidade'), local_of(o), o.get('duracao')))
-            else:
-                cat.append('- %s: matrícula indisponível neste formato na operação simulada' % o['curso'])
+            elif norm(o.get('curso')) not in available:
+                # V25.25: oferta indisponível só aparece se não houver outra oferta disponível do mesmo curso; e com a modalidade.
+                cat.append('- %s (%s): matrícula indisponível neste formato na operação simulada' % (o['curso'], o.get('modalidade') or 'formato não informado'))
+        # V25.25: cursos que a operação não oferta (lidos da base) não aparecem como disponíveis para o aluno.
+        not_offered = [str(x) for x in (kb.get('cursos_nao_ofertados') or []) if str(x).strip()]
+        if not_offered:
+            cat.append('Cursos que NÃO aparecem no site como opção para aluno novo nesta operação: ' + '; '.join(not_offered) + '.')
+        # V25.25: graduação (turma de fevereiro) e pós (turma de janeiro) separadas, a partir da base quando houver.
+        turma = (kb.get('condicoes_comerciais') or {}).get('turma_e_vencimentos') or ''
+        turma_txt = ('Turmas: ' + re.sub(r'\bCen[aá]rio d[ao]s? ', '', turma.split(' Consulte')[0]).strip()) if turma else \
+            'Turmas: graduação entra na turma de fevereiro; pós-graduação/MBA entra na turma de janeiro.'
         ing, flux = kb.get('ingresso', {}), kb.get('fluxo_matricula', {})
         return '\n'.join(['Cursos vistos no site (sem preços):'] + cat + [
             'Modalidades: graduação EAD ou semipresencial; pós-graduação/MBA EAD. Licenciaturas (como Pedagogia, Letras, Educação Física) e cursos da saúde não existem 100% EAD: são semipresenciais, com encontros no campus (em vários cursos o campus e o horário ainda vão ser divulgados). Cursos EAD valem em qualquer polo.',
             'A grade (disciplinas) de cada curso aparece no site resumida; a completa o consultor pode enviar.',
-            'Ingresso: vestibular on-line de 25 questões (rápido, pode consultar), nota do ENEM dos últimos 10 anos ou análise de documentos; quem não passa no vestibular pode fazer redação. Quem se matricula agora entra na turma de fevereiro, sem pagar meses anteriores.',
-            'Depois de pagar e receber o RGM, o portal libera em até 48 horas. As aulas da turma começam em fevereiro.',
+            'Ingresso: vestibular on-line de 25 questões (rápido, pode consultar), nota do ENEM dos últimos 10 anos ou análise de documentos; quem não passa no vestibular pode fazer redação. Quem se matricula agora na graduação entra na turma de fevereiro; na pós-graduação, na turma de janeiro. Ninguém paga meses anteriores ao ingresso.',
+            turma_txt,
+            'Depois de pagar e receber o RGM, o portal libera em até 48 horas. As aulas da graduação começam em fevereiro; as da pós-graduação, em janeiro.',
             'Polos (nomes que aparecem no site): ' + ', '.join(p.get('nome', '') for p in kb.get('polos', [])) + '. Quem não sabe o nome do polo costuma dizer só o bairro.'])
 
     def _kb_internal_text(self):
@@ -578,6 +648,10 @@ class AIService:
             'Documentação de inscrição: ' + ', '.join(kb.get('documentacao', {}).get('inscricao', [])) + '. ' + ' '.join(kb.get('documentacao', {}).get('regras', [])),
             'Informações CORRETAS: ' + ' | '.join((kb.get('informacoes_corretas_e_erradas') or {}).get('corretas', [])),
             'Informações ERRADAS (penalize se o consultor afirmar): ' + ' | '.join((kb.get('informacoes_corretas_e_erradas') or {}).get('erradas', [])),
+            # V25.25: lista lida da base (cursos_nao_ofertados); oferecer qualquer um como disponível é informação errada.
+            'Cursos NÃO ofertados por esta operação (oferecer qualquer um deles como disponível é informação errada; erro crítico oferta_indisponivel_como_disponivel): '
+            + (' | '.join(str(x) for x in (kb.get('cursos_nao_ofertados') or [])) or 'nenhum listado') + '.'
+            + ((' Observação: ' + str(kb['cursos_nao_ofertados_obs'])) if kb.get('cursos_nao_ofertados_obs') else ''),
             'Grade: quando houver grade na oferta, envie ou cite disciplinas cadastradas. Se a grade ou os preços estiverem a consultar, confirme com a operação ou encaminhe ao canal oficial.'] +
             (['Padrões reais das matrículas ganhas (agregados): ' + ' '.join(str(v) for k, v in (kb.get('padroes_reais') or {}).items() if k not in ('fonte', 'cursos_mais_procurados'))] if kb.get('padroes_reais') else []))
 
@@ -656,7 +730,7 @@ class AIService:
             if by == 'consultant' and kind == 'resource': who = 'CONSULTOR (enviou)'
             if by == 'consultant' and kind == 'hsm': who = 'CONSULTOR (mensagem padrão do WhatsApp)'
             if by == 'consultant' and kind == 'media': who = 'CONSULTOR (mandou um áudio; transcrição)'
-            rows.append('[%s] %s: %s' % (safe_text(m.get('time'), 20), who, safe_text(m.get('text'), 1500)))
+            rows.append('[%s] %s: %s' % (one_line(safe_text(m.get('time'), 20)), who, one_line(safe_text(m.get('text'), 1500))))  # V25.25
         return '\n'.join(rows)[-budget:]
 
     @staticmethod
@@ -842,10 +916,10 @@ class AIService:
             for name, rx, ok, words in CLAIMS:
                 if ok(op) or self._scenario_allows(sc, words): continue
                 for mt in rx.finditer(n):
-                    before, after = n[max(0, mt.start() - 18):mt.start()], n[mt.end():mt.end() + 2]
-                    if re.search(r'\b(nao|nem|ainda nao|sem)\b\s*(\w+\s*){0,2}$', before) or after.startswith('?'): continue
+                    if claim_negated(n, mt): continue
                     out.append((i, 'afirmou %s que não aconteceu' % name)); break
-            if is_question(m) and not mode.get('new_day'):
+            # V25.25: objeção/pedido de condição (caro, desconto, até quando…) não é pergunta repetida.
+            if is_question(m) and not mode.get('new_day') and not CONDITION_ASK_RE.search(n):
                 explained = explained_topics(body.get('transcript'), FACT_TOPICS)
                 for t in topics_of(m):
                     q = next((x for x in mem['perguntas'] if x['tema'] == t), None)
@@ -871,7 +945,9 @@ class AIService:
 
     def _validate_candidate(self, raw, body):
         if not isinstance(raw, dict): raise AIError(502, 'api_json_invalido', 'Resposta da IA fora do formato.', True)
-        msgs = [clip(' '.join(str(m).split()) if '\n' not in str(m) else str(m).strip(), 700) for m in (raw.get('mensagens') or []) if str(m).strip()][:4]
+        raw_msgs = raw.get('mensagens') or []
+        if not isinstance(raw_msgs, list): raw_msgs = [raw_msgs]  # V25.25: string solta vira uma mensagem
+        msgs = [clip(' '.join(str(m).split()) if '\n' not in str(m) else str(m).strip(), 700) for m in raw_msgs if str(m).strip()][:4]
         def lst(k, n=12): return [clip(str(x).strip(), 220) for x in (raw.get(k) or []) if str(x).strip()][:n]
         try: delay = max(0, min(240, int(raw.get('atraso_minutos') or 0)))
         except (TypeError, ValueError): delay = 0
@@ -879,10 +955,12 @@ class AIService:
         except (TypeError, ValueError): interest = 5
         op = body.get('operational') or {}
         events, rejected = [], []
-        for e in (raw.get('eventos_solicitados') or [])[:6]:
-            t = (e or {}).get('tipo')
+        evs = raw.get('eventos_solicitados')
+        for e in (evs if isinstance(evs, list) else [])[:6]:
+            if not isinstance(e, dict): continue  # V25.25: evento fora do formato (ex.: string) é ignorado
+            t = e.get('tipo')
             if t not in EVENT_REQ or any(x['tipo'] == t for x in events): continue
-            item = {'tipo': t, 'detalhe': clip((e or {}).get('detalhe', ''), 200)}
+            item = {'tipo': t, 'detalhe': clip(e.get('detalhe', ''), 200)}
             (events if EVENT_REQ[t](op) else rejected).append(item)
         asked = [{'tema': q.get('tema') if q.get('tema') in TOPICS else 'outro', 'texto': clip(q.get('texto', ''), 200)} for q in (raw.get('perguntas_feitas') or []) if isinstance(q, dict)][:6]
         status = [{'tema': s.get('tema'), 'situacao': s.get('situacao')} for s in (raw.get('situacao_temas') or []) if isinstance(s, dict) and s.get('tema') in TOPICS and s.get('situacao') in ('respondida', 'parcial', 'nao_respondida')]
@@ -914,13 +992,15 @@ class AIService:
             reply['eventos_solicitados'].append({'tipo': t, 'detalhe': why}); have.add(t)
             reply.setdefault('eventos_inferidos', []).append(t)
         if not reply['mensagens'] and not reply.get('anexos'): return
-        said = norm(' '.join(reply['mensagens'] + [a['conteudo'] for a in reply.get('anexos') or [] if a['tipo'] == 'audio']))
-        claimed = {name for name, rx, _, _ in CLAIMS if rx.search(said)}
+        # V25.25: frase a frase, sem contar negação ("ainda não paguei"), pergunta ou intenção ("vou pagar amanhã").
+        claimed = set()
+        for s in statements: claimed |= affirmed_claims(s)
         for name, ev in CLAIM_EVENT.items():
             if name in claimed: add(ev, 'o aluno disse na mensagem')
         if any(a['tipo'] == 'documento' and re.search(r'comprovante|pagamento|pago|pix|boleto', norm(a['conteudo'])) for a in reply.get('anexos') or []):
             add('realizar_pagamento', 'o aluno mandou o comprovante')
-        if authorized:
+        # V25.25: só infere a autorização (sem o modelo pedir) quando ela é expressa e incondicional.
+        if authorized and explicit_authorization(statements):
             add('autorizar_matricula', 'o aluno autorizou na mensagem')
         forgetting = set(mode.get('forget_now') or [])
         for ev in mode.get('done_now') or []:
@@ -973,8 +1053,9 @@ class AIService:
         if layer and similar(said_all, layer) >= 0.25: mem['camada_revelada'] = True
         # esquecimento: tira o evento desta vez e guarda para confirmar depois
         claim_of = {'preencher_formulario': 'formulario', 'realizar_pagamento': 'pagamento', 'concluir_prova': 'prova', 'concluir_redacao': 'redacao'}
-        said = norm(' '.join(reply['mensagens']))
-        announced = {ev for ev, name in claim_of.items() if any(n == name and rx.search(said) for n, rx, _, _ in CLAIMS)}
+        # V25.25: "ainda não paguei" não conta como aviso de que pagou.
+        said_claims = set().union(*[affirmed_claims(m) for m in reply['mensagens']]) if reply['mensagens'] else set()
+        announced = {ev for ev, name in claim_of.items() if name in said_claims}
         mode['forget_now'] = [ev for ev in mode['forget_now'] if ev not in announced]
         if mode['forget_now']:
             kept = []
@@ -1093,6 +1174,19 @@ class AIService:
         sc = body.get('scenario')
         if not isinstance(sc, dict) or sc.get('id') != lead: raise AIError(400, 'dados_invalidos', 'Cenário não corresponde ao negócio.')
         if not isinstance(body.get('transcript'), list): raise AIError(400, 'dados_invalidos', 'Histórico ausente.')
+        # V25.25: entrada malformada não derruba a conexão: ignora itens que não são objetos e normaliza tipos.
+        transcript = []
+        for m in body['transcript']:
+            if not isinstance(m, dict): continue
+            m = dict(m)
+            if not isinstance(m.get('text'), str): m['text'] = '' if m.get('text') is None else str(m.get('text'))
+            transcript.append(m)
+        body['transcript'] = transcript
+        if not isinstance(body.get('operational'), dict): body['operational'] = {}
+        trig = body.get('triggers')
+        body['triggers'] = [t for t in trig if isinstance(t, dict)] if isinstance(trig, list) else []
+        for k in ('sentProducts', 'products', 'flags', 'actions'):
+            if k in body and not isinstance(body[k], list): body[k] = []
         return sid, row, lead, turn
 
     def candidate(self, body):
@@ -1205,7 +1299,8 @@ class AIService:
                 conversation.append(message)
             if authored:
                 cons.append(message)
-            tr.append('[%s] %s: %s' % (safe_text(m.get('time'), 20), who, safe_text(message, 1500)))
+            # V25.25: quebra de linha dentro da mensagem vira " ⏎ " (impede forjar "[10:30] CANDIDATO: ..." numa linha nova).
+            tr.append('[%s] %s: %s' % (one_line(safe_text(m.get('time'), 20)), who, one_line(safe_text(message, 1500))))
             reference = evaluation_price_reference(m.get('priceReference')) if m.get('by') == 'consultant' else None
             if reference:
                 price_at_message[len(tr)] = reference
@@ -1283,6 +1378,13 @@ class AIService:
             return e.status, {'ok': False, 'error': e.message, 'code': e.code, 'retryable': e.retryable}
         except sqlite3.Error:
             return 503, {'ok': False, 'error': 'Armazenamento indisponível; tente novamente.', 'code': 'armazenamento', 'retryable': True}
+        except (TypeError, AttributeError, KeyError, ValueError, IndexError) as e:
+            # V25.25: entrada malformada sempre recebe resposta JSON (sem detalhes internos ao navegador).
+            print('IA: requisição malformada em %s (%s)' % (path, type(e).__name__), file=sys.stderr, flush=True)
+            return 400, {'ok': False, 'error': 'Dados inválidos na requisição.', 'code': 'dados_invalidos', 'retryable': False}
+        except Exception as e:
+            print('IA: erro interno em %s (%s)' % (path, type(e).__name__), file=sys.stderr, flush=True)
+            return 500, {'ok': False, 'error': 'Erro interno no serviço de IA. Tente novamente.', 'code': 'erro_interno', 'retryable': True}
 
 
 # ---------------------------------------------------------------------------

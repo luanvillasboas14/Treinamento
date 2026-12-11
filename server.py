@@ -7,6 +7,7 @@ Sem OPENAI_API_KEY (ou com AI_PROVIDER=off) a plataforma funciona como antes, em
 """
 import os, sqlite3, json, hmac, hashlib, secrets, base64, re, datetime, sys, time
 from pathlib import Path
+from urllib.parse import urlsplit
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 ROOT=Path(__file__).resolve().parent
 if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))  # python -I (testes) não põe a pasta do script no caminho
@@ -33,11 +34,21 @@ ATTEMPT_MIN_SECONDS=int(os.getenv('AV3_MIN_SECONDS','180')); ATTEMPT_MAX_SECONDS
 def attempt_token(aid): return hmac.new(RESULTS_SECRET,aid.encode(),hashlib.sha256).hexdigest()
 def new_attempt():
     aid=f'av3-{int(time.time())}-{secrets.token_hex(8)}'; return {'ok':True,'attemptId':aid,'token':attempt_token(aid)}
+def attempt_check(aid,token):
+    """V25.25: 'ok' (aberta pela central, assinada e no prazo), 'cedo' (tempo mínimo ainda não atingido) ou 'invalida'."""
+    m=re.fullmatch(r'av3-(\d{9,11})-[0-9a-f]{16}',aid if isinstance(aid,str) else '')
+    if not m or not isinstance(token,str) or not hmac.compare_digest(token.encode(),attempt_token(aid).encode()): return 'invalida'
+    age=time.time()-int(m.group(1))
+    if age<ATTEMPT_MIN_SECONDS: return 'cedo'
+    return 'ok' if age<=ATTEMPT_MAX_SECONDS else 'invalida'
 def attempt_ok(aid,token):
     """Tentativa da Avaliação 03 aberta pela própria central, assinada e entregue num prazo plausível."""
-    m=re.fullmatch(r'av3-(\d{9,11})-[0-9a-f]{16}',aid or '')
-    if not m or not isinstance(token,str) or not hmac.compare_digest(token,attempt_token(aid)): return False
-    age=time.time()-int(m.group(1)); return ATTEMPT_MIN_SECONDS<=age<=ATTEMPT_MAX_SECONDS
+    return attempt_check(aid,token)=='ok'
+FUTURE_TOLERANCE_SECONDS=600  # V25.25: completedAt no máximo 10 minutos à frente do relógio do servidor
+def _no_constant(x): raise ValueError('NaN/Infinity não são JSON válido')
+def loads(b):
+    """V25.25: json.loads sem NaN/Infinity (o painel do supervisor não conseguiria ler a lista)."""
+    return json.loads(b,parse_constant=_no_constant)
 def sim_config():
     """Regras da simulação (relógio, prazos, reprovação, devolutiva). Base: conhecimento/base_conhecimento.json; variáveis de ambiente têm prioridade."""
     try: r=json.loads((ROOT/'conhecimento'/'base_conhecimento.json').read_text(encoding='utf-8')).get('regras_simulacao',{})
@@ -80,6 +91,19 @@ class Handler(BaseHTTPRequestHandler):
         if not ok:
             self.send_response(401); self.send_header('WWW-Authenticate','Basic realm="Bwipo Supervisor", charset="UTF-8"'); self.send_header('Cache-Control','no-store'); self.end_headers()
         return ok
+    def same_origin_json(self):
+        """V25.25 (CSRF): POST do supervisor só com Content-Type application/json e, quando o navegador informa, da mesma origem."""
+        ok=self.headers.get('Content-Type','').split(';',1)[0].strip().lower()=='application/json'
+        site,origin=self.headers.get('Sec-Fetch-Site'),self.headers.get('Origin')
+        if ok and site is not None: ok=site.strip().lower() in ('same-origin','none')
+        elif ok and origin is not None:
+            hosts={self.headers.get('Host','').strip().lower()}
+            if TRUST_PROXY: hosts.add(self.headers.get('X-Forwarded-Host','').split(',')[0].strip().lower())
+            try: oh=urlsplit(origin.strip()).netloc.lower()
+            except ValueError: oh=''
+            ok=bool(oh) and oh in hosts
+        if not ok: self.reply(403,{'ok':False,'error':'Pedido recusado: origem ou formato inválido.','code':'origem_invalida'})
+        return ok
     def ai(self, method, path, body=b''):
         if AI is None: return self.reply(503 if path!='/api/ai/status' else 200,{'available':False,'provider':'off','ok':False,'error':'IA indisponível neste servidor.','code':'ia_desativada'})
         status,data=AI.handle(method,path,body,self.client_ip()); return self.reply(status,data)
@@ -115,11 +139,13 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError: size=0
             if not 0<size<=600_000: return self.reply(413,{'ok':False,'error':'Tamanho inválido','code':'tamanho'})
             return self.ai('POST',path,self.rfile.read(size))
+        # V25.25 (CSRF): todas as rotas POST do supervisor (com senha) exigem JSON da mesma origem.
+        if path in ('/api/supervisor/release','/api/supervisor/import','/api/supervisor/trilha-release') and not self.same_origin_json(): return
         if path=='/api/supervisor/release':
             if not self.authorized():return
             try:
                 size=int(self.headers.get('Content-Length','0')); assert 0<size<=10_000
-                b=json.loads(self.rfile.read(size)); aid=b['attemptId']; assert isinstance(aid,str) and re.fullmatch(r'[A-Za-z0-9_-]{1,200}',aid)
+                b=loads(self.rfile.read(size)); assert isinstance(b,dict); aid=b['attemptId']; assert isinstance(aid,str) and re.fullmatch(r'[A-Za-z0-9_-]{1,200}',aid)
             except Exception: return self.reply(400,{'error':'Pedido inválido'})
             with sqlite3.connect(DB) as db:
                 if b.get('released',True): db.execute('INSERT OR IGNORE INTO feedback_releases VALUES (?,?)',(aid,datetime.datetime.now(datetime.timezone.utc).isoformat()))
@@ -130,24 +156,39 @@ class Handler(BaseHTTPRequestHandler):
             if path.startswith('/api/supervisor/') and not self.authorized():return
             try:
                 size=int(self.headers.get('Content-Length','0')); assert 0<size<=trilha.MAX_STATE+20_000
-                b=json.loads(self.rfile.read(size)); assert isinstance(b,dict)
+                b=loads(self.rfile.read(size)); assert isinstance(b,dict)
             except Exception: return self.reply(400,{'error':'Pedido inválido'})
-            if path=='/api/trilha/progresso': return self.reply(*trilha.save_progress(DB,b))
-            if path=='/api/supervisor/trilha-release': return self.reply(*trilha.supervisor_release(DB,b))
-            return self.reply(*trilha.reply(AI,b,self.client_ip()))
+            try:
+                if path=='/api/trilha/progresso': out=trilha.save_progress(DB,b)
+                elif path=='/api/supervisor/trilha-release': out=trilha.supervisor_release(DB,b)
+                else: out=trilha.reply(AI,b,self.client_ip())
+            except (TypeError,ValueError,KeyError,AttributeError,RecursionError):  # V25.25: tipos inesperados no JSON → 400, sem derrubar a conexão
+                return self.reply(400,{'error':'Pedido inválido'})
+            return self.reply(*out)
         if path not in ('/api/results','/api/supervisor/import'):return self.reply(404,{'error':'Não encontrado'})
         if path.endswith('/import') and not self.authorized():return
         try:
             size=int(self.headers.get('Content-Length','0')); assert 0<size<=12_000_000
-            r=json.loads(self.rfile.read(size)); a=r['assessment']; name=r['name']; aid=r['attemptId']; grade=r['result']['grade']; date=r['completedAt'];
+            r=loads(self.rfile.read(size)); assert isinstance(r,dict) and isinstance(r.get('result'),dict)
+            a=r['assessment']; name=r['name']; aid=r['attemptId']; grade=r['result']['grade']; date=r['completedAt'];
             assert type(a) is int and a in (1,2,3,4) and isinstance(name,str) and 0<len(name.strip())<=100 and isinstance(aid,str) and 0<len(aid)<=200 and type(grade) in (int,float) and 0<=grade<=10
-            datetime.datetime.fromisoformat(date.replace('Z','+00:00')); r['name']=name.strip()
+            done=datetime.datetime.fromisoformat(date.replace('Z','+00:00')); r['name']=name.strip()
+            if done.tzinfo is None: done=done.replace(tzinfo=datetime.timezone.utc)
         except Exception:return self.reply(400,{'error':'Resultado inválido'})
+        # V25.25: data de conclusão no futuro faria um registro forjado ser sempre a "última tentativa" no painel.
+        if path=='/api/results' and (done-datetime.datetime.now(datetime.timezone.utc)).total_seconds()>FUTURE_TOLERANCE_SECONDS:
+            return self.reply(400,{'ok':False,'error':'Data de conclusão no futuro. Confira o relógio do computador e envie de novo.','code':'data_futura'})
         token=r.pop('attemptToken',None)
-        # V25.15 (A3): o envio automático da Avaliação 03 (simulador de carteira) só vale para tentativa aberta pela central.
-        # AV01, AV02 e AV04 seguem como antes; a importação do supervisor (com senha) continua aceitando o JSON exportado.
-        if path=='/api/results' and a==3 and r.get('source')=='simulador-carteira' and not attempt_ok(aid,token):
-            return self.reply(403,{'ok':False,'error':'Tentativa não reconhecida pela central. Exporte o JSON e entregue ao supervisor.'})
+        # V25.15 (A3): o envio automático da Avaliação 03 só vale para tentativa aberta pela central.
+        # V25.25: vale para TODA Avaliação 03 enviada por /api/results (antes, omitir "source" pulava a checagem) e a origem passa a ser
+        # sempre 'simulador-carteira'. AV01, AV02 e AV04 seguem como antes; a importação do supervisor (com senha) continua aceitando o JSON exportado.
+        if path=='/api/results' and a==3:
+            chk=attempt_check(aid,token)
+            if chk=='cedo':
+                return self.reply(403,{'ok':False,'error':'A central ainda não pode registrar esta tentativa: o tempo mínimo da simulação não foi atingido. Tente novamente em alguns minutos.','code':'cedo_demais'})
+            if chk!='ok':
+                return self.reply(403,{'ok':False,'error':'Tentativa não reconhecida pela central. Exporte o JSON e entregue ao supervisor.','code':'tentativa_invalida'})
+            r['source']='simulador-carteira'
         with sqlite3.connect(DB) as db:
             cur=db.execute('INSERT OR IGNORE INTO attempts VALUES (?,?,?)',(aid,json.dumps(r,ensure_ascii=False),datetime.datetime.now(datetime.timezone.utc).isoformat()))
         self.reply(200,{'ok':True,'inserted':bool(cur.rowcount)})

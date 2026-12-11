@@ -159,7 +159,7 @@ class TestServerV25(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp(); cls.port = free_port()
-        env = dict(os.environ, SUPERVISOR_PASSWORD='senha-supervisor-teste', AI_PROVIDER='mock', PORT=str(cls.port), HOST='127.0.0.1', BWIPO_DB=str(Path(cls.tmp) / 'r.sqlite3'), FEEDBACK_CONSULTOR='liberada')
+        env = dict(os.environ, SUPERVISOR_PASSWORD='senha-supervisor-teste', AI_PROVIDER='mock', PORT=str(cls.port), HOST='127.0.0.1', BWIPO_DB=str(Path(cls.tmp) / 'r.sqlite3'), FEEDBACK_CONSULTOR='liberada', AV3_MIN_SECONDS='0')
         env.pop('OPENAI_API_KEY', None)
         cls.proc = subprocess.Popen([sys.executable, '-I', str(ROOT / 'server.py')], env=env, cwd=str(ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(50):
@@ -175,11 +175,13 @@ class TestServerV25(unittest.TestCase):
         except urllib.error.HTTPError as e: return e.code, None
     def test_config_and_release(self):
         st, cfg = self.req('/api/config'); self.assertEqual(cfg['feedbackMode'], 'liberada'); self.assertEqual(cfg['clockRatio'], 5); self.assertIn('resultado_vestibular', cfg['times'])
-        self.req('/api/results', {'assessment': 3, 'name': 'Fulano', 'attemptId': 'av3-lib-1', 'completedAt': '2026-12-02T12:00:00Z', 'result': {'grade': 8}})
-        self.assertFalse(self.req('/api/results/released?attemptId=av3-lib-1')[1]['released'])
-        self.assertEqual(self.req('/api/supervisor/release', {'attemptId': 'av3-lib-1'})[0], 401)
-        st, r = self.req('/api/supervisor/release', {'attemptId': 'av3-lib-1'}, auth=True); self.assertTrue(r['released'])
-        self.assertTrue(self.req('/api/results/released?attemptId=av3-lib-1')[1]['released'])
+        # V25.25: a AV3 só é aceita com a tentativa aberta pela central (attemptId + token).
+        att = self.req('/api/attempts/start', {})[1]; aid = att['attemptId']
+        self.req('/api/results', {'assessment': 3, 'name': 'Fulano', 'attemptId': aid, 'attemptToken': att['token'], 'source': 'simulador-carteira', 'completedAt': '2026-12-02T12:00:00Z', 'result': {'grade': 8}})
+        self.assertFalse(self.req('/api/results/released?attemptId=' + aid)[1]['released'])
+        self.assertEqual(self.req('/api/supervisor/release', {'attemptId': aid})[0], 401)
+        st, r = self.req('/api/supervisor/release', {'attemptId': aid}, auth=True); self.assertTrue(r['released'])
+        self.assertTrue(self.req('/api/results/released?attemptId=' + aid)[1]['released'])
         rows = self.req('/api/supervisor/results', auth=True)[1]; self.assertTrue(rows[0]['feedbackReleased'])
         self.assertEqual(self.req('/api/results/released?attemptId=../x')[0], 400)
         self.assertEqual(self.req('/conhecimento/exemplos_conversas.json')[0], 404)

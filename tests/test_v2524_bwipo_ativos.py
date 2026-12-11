@@ -24,13 +24,20 @@ class SoCursosAtivosNoBwipo(unittest.TestCase):
         self.assertTrue(set(INATIVOS) <= ids)
         for i in INATIVOS:
             self.assertNotRegex(HTML, r'\n %d:\{"base":' % i)
-            self.assertNotRegex(HTML, r'\n \[%d,"Engenharia' % i)
         # as versões regulares continuam ofertadas
         by = {o['id']: o for o in KB['catalogo']}
         self.assertEqual((by[68]['curso'], by[68]['disponivel']), ('Engenharia Ambiental', True))
         self.assertEqual((by[11]['curso'], by[11]['disponivel']), ('Engenharia de Produção', True))
         self.assertNotIn(68, ids)
         self.assertNotIn(11, ids)
+
+    def test_lista_do_site_nao_pula_posicoes(self):
+        # V25.25: o catálogo acrescenta os cursos do site com push, e o id é a posição no array.
+        # Apagar uma linha (como na V25.24) desloca os seguintes e marca cursos ativos como removidos.
+        # Curso retirado continua na lista e sai pelo REMOVED_OFFER_IDS.
+        ids = [int(x) for x in re.findall(r'\n \[(\d+),"[^"\n]*","(?:EAD|Semipresencial|Presencial)","[^"]*",', HTML)]
+        extras = [i for i in ids if i >= 42]
+        self.assertEqual(extras, list(range(42, 149)))
 
 
 if __name__ == '__main__':

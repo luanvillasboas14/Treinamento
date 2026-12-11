@@ -8,7 +8,7 @@ Antes a trilha rodava num site à parte (ChatGPT). Agora as páginas ficam em tr
 
 O resumo de cada caso (o que o candidato sabe) fica aqui no servidor: a página manda só o número do caso.
 """
-import datetime, json, re, sqlite3, time
+import datetime, json, math, re, sqlite3, time
 
 DEVICE_RE = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 MAX_STATE = 300_000          # bytes do progresso salvo (respostas, rascunhos, conversas)
@@ -57,12 +57,56 @@ def clean_name(name):
     return ' '.join(name.split())[:100] if isinstance(name, str) else ''
 
 
+# V25.25: limites do progresso recebido (rota pública). Mantém todas as chaves usadas pela página,
+# mas normaliza os tipos que o painel do supervisor exibe e corta textos, listas e profundidade.
+MAX_STR = 20_000
+MAX_ITEMS = 1_000
+MAX_DEPTH = 8
+
+
+def _clean(v, depth=0):
+    """V25.25: cópia só com tipos JSON válidos (sem NaN/Infinity), textos e listas limitados."""
+    if depth > MAX_DEPTH: return None
+    if isinstance(v, str): return v[:MAX_STR]
+    if v is None or isinstance(v, (bool, int)): return v
+    if isinstance(v, float): return v if math.isfinite(v) else None
+    if isinstance(v, list): return [_clean(x, depth + 1) for x in v[:MAX_ITEMS]]
+    if isinstance(v, dict): return {str(k)[:200]: _clean(x, depth + 1) for k, x in list(v.items())[:MAX_ITEMS]}
+    return None
+
+
+def _score(v):
+    return type(v) in (int, float) and math.isfinite(v) and 0 <= v <= 100
+
+
+def sanitize_state(state):
+    """V25.25: scores só com números de 0 a 100; liveCards com history em lista de {role, text}."""
+    st = _clean(state) if isinstance(state, dict) else {}
+    if 'scores' in st:
+        sc = st['scores'] if isinstance(st['scores'], dict) else {}
+        st['scores'] = {k: v for k, v in sc.items() if _score(v)}
+    if 'liveCards' in st:
+        cards = st['liveCards'] if isinstance(st['liveCards'], dict) else {}
+        out = {}
+        for k, c in cards.items():
+            if not isinstance(c, dict): continue
+            hist = c.get('history') if isinstance(c.get('history'), list) else []
+            c['history'] = [{'role': m['role'], 'text': m['text']} for m in hist
+                            if isinstance(m, dict) and m.get('role') in ('user', 'assistant') and isinstance(m.get('text'), str)]
+            if 'stage' in c and not isinstance(c['stage'], str) and type(c['stage']) is not int: c['stage'] = None
+            out[k] = c
+        st['liveCards'] = out
+    return st
+
+
 def save_progress(db_path, body):
     """POST /api/trilha/progresso → (status, resposta). Devolve os dias liberados pelo supervisor."""
     if not isinstance(body, dict): return 400, {'error': 'Pedido inválido'}
     device, name, state = body.get('device'), clean_name(body.get('name')), body.get('state')
     if not isinstance(device, str) or not DEVICE_RE.fullmatch(device) or not name or not isinstance(state, dict):
         return 400, {'error': 'Pedido inválido'}
+    if len(json.dumps(state, ensure_ascii=False).encode()) > MAX_STATE: return 413, {'error': 'Progresso grande demais'}
+    state = sanitize_state(state)  # V25.25: a rota é pública; o painel do supervisor exibe este conteúdo
     raw = json.dumps(state, ensure_ascii=False)
     if len(raw.encode()) > MAX_STATE: return 413, {'error': 'Progresso grande demais'}
     with sqlite3.connect(db_path) as db:
@@ -79,8 +123,8 @@ def supervisor_list(db_path):
         rows = db.execute('SELECT device, name, state, updated FROM trilha_progress ORDER BY updated DESC').fetchall()
     out = []
     for device, name, state, updated in rows:
-        try: st = json.loads(state)
-        except ValueError: st = {}
+        try: st = sanitize_state(json.loads(state))  # V25.25: também limpa progresso gravado antes da validação
+        except (ValueError, RecursionError): st = {}
         out.append({'device': device, 'name': name, 'updated': updated, 'state': st, 'approvals': sorted(rel.get(device, []))})
     return out
 

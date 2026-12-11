@@ -1,5 +1,5 @@
 {
-  "versao": "KB-V25-1.17",
+  "versao": "KB-V25-1.18",
   "nomenclatura_portal": {"atualizada_em": "2026-12-07", "observacao": "Novos nomes dos cursos no portal (comunicado interno). O nome antigo ainda pode aparecer na fala do candidato; trate como o mesmo curso.", "antigo_para_novo": {"Cibersegurança": "Segurança Cibernética", "Eventos": "Gestão de Eventos", "Perícia Judicial e Extrajudicial": "Investigação e Perícia Judicial", "Produção Midiática": "Produção Multimídia", "Serviços Jurídicos e Notariais": "Serviços Judiciais e Notariais"}},
   "aviso": "Base de treinamento. Parte das ofertas usa a condição de referência do cadastro Bwipo em 04/12/2026, identificada no campo condicao_bwipo. As demais condições financeiras, endereços, grades e calendários do exercício são simulados. Mantenha os IDs do catálogo referenciados pelos cenários.",
   "instituicao": {
@@ -548,27 +548,22 @@
             "Ética e Cidadania",
             "Banco de Dados",
             "Programação Orientada a Objetos",
-            "Engenharia de Software"
+            "Engenharia de Software",
+            "Redes de Computadores"
           ]
         },
         {
           "periodo": "3º semestre",
           "disciplinas": [
-            "Redes de Computadores",
             "Desenvolvimento Web",
-            "Sistemas Operacionais"
-          ]
-        },
-        {
-          "periodo": "4º semestre",
-          "disciplinas": [
+            "Sistemas Operacionais",
             "Análise de Requisitos",
             "Desenvolvimento Mobile",
             "Segurança da Informação"
           ]
         },
         {
-          "periodo": "5º semestre",
+          "periodo": "4º semestre",
           "disciplinas": [
             "Computação em Nuvem",
             "Testes de Software",
@@ -2269,21 +2264,21 @@
           "disciplinas": [
             "Comunicação e Expressão",
             "Metodologia Científica",
-            "Anatomia Humana",
-            "Biologia Celular"
+            "Anatomia Humana"
           ]
         },
         {
           "periodo": "2º semestre",
           "disciplinas": [
+            "Biologia Celular",
             "Ética e Cidadania",
-            "Fisiologia Humana",
-            "Bioquímica"
+            "Fisiologia Humana"
           ]
         },
         {
           "periodo": "3º semestre",
           "disciplinas": [
+            "Bioquímica",
             "Cinesiologia",
             "Biomecânica"
           ]
@@ -2292,46 +2287,36 @@
           "periodo": "4º semestre",
           "disciplinas": [
             "Patologia Geral",
-            "Recursos Terapêuticos Manuais"
+            "Recursos Terapêuticos Manuais",
+            "Eletrotermofototerapia"
           ]
         },
         {
           "periodo": "5º semestre",
           "disciplinas": [
-            "Eletrotermofototerapia",
-            "Fisioterapia em Ortopedia"
-          ]
-        },
-        {
-          "periodo": "6º semestre",
-          "disciplinas": [
+            "Fisioterapia em Ortopedia",
             "Fisioterapia Neurofuncional",
             "Fisioterapia Respiratória"
           ]
         },
         {
-          "periodo": "7º semestre",
+          "periodo": "6º semestre",
           "disciplinas": [
             "Fisioterapia em Saúde da Mulher",
-            "Fisioterapia Esportiva"
+            "Fisioterapia Esportiva",
+            "Fisioterapia em Pediatria"
           ]
         },
         {
-          "periodo": "8º semestre",
+          "periodo": "7º semestre",
           "disciplinas": [
-            "Fisioterapia em Pediatria",
-            "Saúde Coletiva"
-          ]
-        },
-        {
-          "periodo": "9º semestre",
-          "disciplinas": [
+            "Saúde Coletiva",
             "Estágio Supervisionado I",
             "TCC I"
           ]
         },
         {
-          "periodo": "10º semestre",
+          "periodo": "8º semestre",
           "disciplinas": [
             "Estágio Supervisionado II",
             "TCC II"
@@ -2543,41 +2528,31 @@
           "disciplinas": [
             "Comunicação e Expressão",
             "Metodologia Científica",
-            "Anatomia e Fisiologia"
+            "Anatomia e Fisiologia",
+            "Ética e Cidadania"
           ]
         },
         {
           "periodo": "2º semestre",
           "disciplinas": [
-            "Ética e Cidadania",
             "Cosmetologia",
-            "Dermatologia Aplicada"
-          ]
-        },
-        {
-          "periodo": "3º semestre",
-          "disciplinas": [
+            "Dermatologia Aplicada",
             "Estética Facial",
             "Biossegurança"
           ]
         },
         {
-          "periodo": "4º semestre",
+          "periodo": "3º semestre",
           "disciplinas": [
             "Estética Corporal",
-            "Terapias Complementares"
+            "Terapias Complementares",
+            "Estética Capilar"
           ]
         },
         {
-          "periodo": "5º semestre",
+          "periodo": "4º semestre",
           "disciplinas": [
-            "Estética Capilar",
-            "Gestão de Negócios em Estética"
-          ]
-        },
-        {
-          "periodo": "6º semestre",
-          "disciplinas": [
+            "Gestão de Negócios em Estética",
             "Práticas no polo",
             "Projeto Integrador"
           ]
@@ -5317,7 +5292,7 @@
     "corretas": [
       "Mensalidade apresentada já é com bolsa (ex.: \"de R$ 189 por R$ 123\").",
       "Bolsa vale até o fim do curso, com reajuste anual a partir da 2ª rematrícula (em geral 8% a 12%).",
-      "Primeira mensalidade: R$ 49 na graduação e R$ 99 na pós; paga na hora por Pix, cartão de crédito ou débito.",
+      "Primeira mensalidade: R$ 49 na graduação e R$ 99 na pós; na graduação é paga na hora por Pix, cartão de crédito ou débito.",
       "Não há multa de cancelamento: cancela pelo Portal do Aluno, inclusive antes da 1ª mensalidade.",
       "Matrícula agora entra na turma de fevereiro; acesso à plataforma em até 48 horas.",
       "1ª mensalidade vence em 25/02; as demais têm desconto pagando até o dia 10.",
@@ -5347,6 +5322,7 @@
       "Oferecer condição ou desconto da Black Friday (campanha já encerrada).",
       "Informar primeira mensalidade de R$ 20 na graduação ou R$ 49 na pós (valores antigos).",
       "Dizer que Radiologia ou Zootecnia são ofertadas.",
+      "Oferecer as Engenharias 2.0 para egressos (Ambiental ou de Produção) como disponíveis; esses produtos estão inativos.",
       "Oferecer Enfermagem, Psicologia, Direito, Medicina ou Odontologia como disponíveis.",
       "Oferecer ADS, Administração ou Ciências Contábeis no semipresencial."
     ]

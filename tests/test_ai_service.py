@@ -306,7 +306,7 @@ class TestServerIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp(); cls.port = free_port()
-        env = dict(os.environ, SUPERVISOR_PASSWORD='senha-supervisor-teste', AI_PROVIDER='mock', PORT=str(cls.port), HOST='127.0.0.1', BWIPO_DB=str(Path(cls.tmp) / 'r.sqlite3'))
+        env = dict(os.environ, SUPERVISOR_PASSWORD='senha-supervisor-teste', AI_PROVIDER='mock', PORT=str(cls.port), HOST='127.0.0.1', BWIPO_DB=str(Path(cls.tmp) / 'r.sqlite3'), AV3_MIN_SECONDS='0')
         env.pop('OPENAI_API_KEY', None)
         cls.proc = subprocess.Popen([sys.executable, '-I', str(ROOT / 'server.py')], env=env, cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         for _ in range(50):
@@ -335,7 +335,9 @@ class TestServerIntegration(unittest.TestCase):
         st, b = self.req('/api/ai/candidate', body); self.assertEqual(st, 200); self.assertTrue(json.loads(b)['reply']['mensagens'])
         st, b = self.req('/api/ai/candidate', dict(body, token='0' * 40)); self.assertEqual(st, 401)
     def test_results_av3_large_and_av4_and_dedupe(self):
-        big = {'assessment': 3, 'name': 'Fulano', 'attemptId': 'av3-teste-1', 'completedAt': '2026-12-02T12:00:00Z', 'result': {'grade': 8.2, 'evaluationMethod': 'ia', 'cases': [{'history': ['x' * 1000] * 3000}]}}
+        # V25.25: a AV3 só é aceita com a tentativa aberta pela central (attemptId + token).
+        st, b = self.req('/api/attempts/start', {}); att = json.loads(b)
+        big = {'assessment': 3, 'name': 'Fulano', 'attemptId': att['attemptId'], 'attemptToken': att['token'], 'source': 'simulador-carteira', 'completedAt': '2026-12-02T12:00:00Z', 'result': {'grade': 8.2, 'evaluationMethod': 'ia', 'cases': [{'history': ['x' * 1000] * 3000}]}}
         st, b = self.req('/api/results', big); self.assertEqual(st, 200); self.assertTrue(json.loads(b)['inserted'])
         st, b = self.req('/api/results', big); self.assertFalse(json.loads(b)['inserted'])
         st, b = self.req('/api/results', {'assessment': 4, 'name': 'Fulano', 'attemptId': 'av4-1', 'completedAt': '2026-12-02T12:00:00Z', 'result': {'grade': 7}}); self.assertEqual(st, 200)
