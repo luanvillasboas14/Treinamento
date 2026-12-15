@@ -226,15 +226,15 @@ class TestEvaluation(Base):
     def test_financial_context_uses_selected_hospital_management_price(self):
         body = self.ebody()
         selected = {
-            'offerId': 15, 'course': 'Gestão Hospitalar', 'monthly': 322.15, 'fee': 49,
-            'commercial': {'cota': 'Balcão | Comercial 15%', 'base': 379},
-            'priceOption': {'id': 'comercial-15', 'label': 'Balcão | Comercial 15%', 'percent': 15},
+            'offerId': 15, 'course': 'Gestão Hospitalar', 'monthly': 313.66, 'fee': 49,
+            'commercial': {'cota': 'Balcão|Comercial 15%PS/10%DS', 'base': 369.01},
+            'priceOption': {'id': 'catalogo', 'label': 'Balcão|Comercial 15%PS/10%DS', 'percent': 15},
         }
         body['transcript'][1]['priceReference'] = selected
         body['pricing'] = {'reference': selected, 'proposal': selected}
         messages, _, _ = self.svc._eval_messages(body)
-        self.assertIn('Balcão | Comercial 15%: R$ 322.15', self.svc.kb_internal)
-        self.assertIn('"mensalidade_de_referencia": 322.15', messages[-1]['content'])
+        self.assertIn('base R$ 369.01, R$ 313.66 pela cota Balcão|Comercial 15%PS/10%DS', self.svc.kb_internal)
+        self.assertIn('"mensalidade_de_referencia": 313.66', messages[-1]['content'])
         self.assertIn('"desconto_percentual": 15', messages[-1]['content'])
 
 class TestMockProvider(Base):

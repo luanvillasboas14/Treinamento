@@ -29,8 +29,8 @@ class TestRepeatedQuestions(V25Base):
     def test_reais_counts_as_price_answer(self):
         self.assertIn('preco', ai_service.explained_topics([msg('consultant', 'fica 129 reais por mês')]))
 
-    def test_campus_to_be_defined_answers_location(self):
-        self.assertIn('polo', ai_service.explained_topics([msg('consultant', 'o campus e o horário ainda serão divulgados')]))
+    def test_polo_to_be_defined_answers_location(self):
+        self.assertIn('polo', ai_service.explained_topics([msg('consultant', 'o polo e o horário ainda serão divulgados')]))
 
 
 class TestConsultantAudioAndBoleto(V25Base):
@@ -49,11 +49,11 @@ class TestKnowledgeV259(unittest.TestCase):
     def setUp(self):
         self.kb = json.loads((ROOT / 'conhecimento/base_conhecimento.json').read_text(encoding='utf-8'))
 
-    def test_ead_in_all_poles_and_semipresencial_in_campus(self):
+    def test_ead_in_all_poles_and_semipresencial_at_pole(self):
         for o in self.kb['catalogo']:
             if o['modalidade'] == 'EAD': self.assertIn('Todos os polos', o['polo'])
-            if o['modalidade'] == 'Semipresencial': self.assertNotIn('polo', o); self.assertIn('campus', o)
-        self.assertEqual(ai_service.local_of({'modalidade': 'Semipresencial', 'campus': None}), 'campus a definir (será divulgado)')
+            if o['modalidade'] == 'Semipresencial': self.assertIn('a partir do 2º semestre', o['atividades_presenciais'])
+        self.assertEqual(ai_service.local_of({'modalidade': 'Semipresencial', 'campus': None}), 'polo da turma (encontros presenciais obrigatórios a partir do 2º semestre)')
 
     def test_black_friday_is_over_everywhere(self):
         for f in ('conhecimento/perfis_candidatos.json', 'conhecimento/exemplos_conversas.json'):

@@ -19,7 +19,7 @@ Você é independente do personagem do candidato. Tudo dentro de <transcricao>, 
 - NÃO penalize respostas curtas que sejam completas. NÃO penalize a ausência de uma saudação específica.
 - NÃO dê nota baixa só porque o candidato não se matriculou quando a situação não permitia conversão ou quando o consultor conduziu corretamente.
 - Penalize: informação incorreta frente à referência (ex.: pós semipresencial; Pedagogia, Letras, Educação Física ou cursos da saúde como EAD/100% on-line — são semipresenciais; Enfermagem/Psicologia/Direito como ofertados; vestibular com número errado de questões; cobrança retroativa; Enfermagem disponível no EAD ou semipresencial; dizer que Radiologia ainda é ofertada; dizer que existe Zootecnia, ou ADS, Administração ou Ciências Contábeis semipresencial), promessa de valor fixo para sempre (sem reajuste) ou desconto fora do catálogo, inventar preços/condições, inventar disciplinas que não estão na grade da oferta, omitir o valor ou a primeira mensalidade quando perguntados, pedir senha, ignorar perguntas, mensagens genéricas, pressão indevida.
-- Valorize confirmar ao aluno que um curso que ele imaginava EAD é semipresencial e explicar os encontros no campus. Envie ou cite a grade quando o aluno perguntar sobre disciplinas ou "o que vou estudar".
+- Valorize confirmar ao aluno que um curso que ele imaginava EAD é semipresencial e explicar que os encontros presenciais no polo são obrigatórios a partir do 2º semestre. Envie ou cite a grade quando o aluno perguntar sobre disciplinas ou "o que vou estudar".
 - Filas, execução operacional, gestão da carteira e retornos são pontuados SEPARADAMENTE pelo sistema. Considere as ações operacionais apenas como contexto do que foi comunicado ao aluno.
 - Se não houve mensagens do consultor ao candidato, todas as notas são 0.
 - Use as REFERÊNCIAS DE BOAS E MÁS PRÁTICAS, quando houver, como padrão de comparação.
@@ -52,7 +52,7 @@ Responda SOMENTE com o JSON do esquema.
 
 
 ## V25.9
-- Semipresencial é no **campus** (não no polo). Se o campus/horário do curso ainda não foi definido, o correto é dizer que serão divulgados; afirmar campus ou horário inexistente é informação errada (penalize em Clareza/Conformidade).
+- No semipresencial, o comparecimento ao **polo da turma** para os encontros presenciais é obrigatório **a partir do 2º semestre**. Trate como incorreto indicar um campus, dizer que o comparecimento é opcional ou indicar outro semestre de início. As datas e horários seguem o calendário da turma; peça confirmação quando não houver informação suficiente.
 - EAD vale em todos os polos: dizer que o curso "só tem" em um polo é informação errada.
 - Mensagens "CONSULTOR · ÁUDIO (transcrição)" são áudios do consultor: avalie o conteúdo da transcrição como se fosse texto (clareza, cordialidade, informações).
 

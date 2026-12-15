@@ -1,53 +1,37 @@
-"""Testes da V25.10: campus e horário dos cursos com modelo "/<curso> 4.0" no Bwipo.
+"""Referência dos encontros presenciais no semipresencial."""
 
-Executar na raiz:  python -m unittest discover -s tests -v
-"""
-import json, re, sys, unittest
+import json
+import unittest
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+
 import ai_service
 
-DEFINED = {'Fisioterapia', 'Nutrição', 'Farmácia', 'Biomedicina', 'Fonoaudiologia', 'Estética e Cosmética',
-           'Engenharia Civil', 'Engenharia de Produção', 'Agronomia',
-           'Arquitetura e Urbanismo', 'Engenharia Ambiental', 'Engenharia Elétrica', 'Engenharia Mecânica',
-           'Engenharia Mecatrônica', 'Óptica e Optometria'}
+ROOT = Path(__file__).resolve().parents[1]
 
 
-class TestCampus40(unittest.TestCase):
+class TestEncontrosSemipresenciais(unittest.TestCase):
     def setUp(self):
         self.kb = json.loads((ROOT / 'conhecimento/base_conhecimento.json').read_text(encoding='utf-8'))
         self.html = (ROOT / '03_simulacoes_completas.html').read_text(encoding='utf-8')
 
-    def test_only_4_0_courses_have_campus(self):
-        for o in self.kb['catalogo']:
-            if o['modalidade'] != 'Semipresencial': continue
-            if o['curso'] in DEFINED and o.get('disponivel', True):
-                self.assertTrue(o['campus'], o['curso']); self.assertIn('presenciais', o['turno'])
-            else:
-                self.assertFalse(o.get('campus'), o['curso'])
+    def test_catalogo_orienta_polo_a_partir_do_segundo_semestre(self):
+        for offer in self.kb['catalogo']:
+            if offer['modalidade'] == 'Semipresencial':
+                self.assertIn('comparecer ao polo', offer['atividades_presenciais'])
+                self.assertIn('a partir do 2º semestre', offer['atividades_presenciais'])
 
-    def test_presential_activities_never_say_polo(self):
-        for o in self.kb['catalogo']:
-            if o['modalidade'] == 'Semipresencial':
-                self.assertNotIn('polo', o.get('atividades_presenciais', '').lower(), o['curso'])
-
-    def test_front_and_kb_agree(self):
-        info = json.loads(re.search(r'const CAMPUS_INFO=(\{.*?\});', self.html).group(1))
-        self.assertEqual(set(info), DEFINED)
-        for o in self.kb['catalogo']:
-            if o['curso'] in info and o.get('campus'):
-                self.assertEqual((o['campus'], o['turno']), (info[o['curso']]['campus'], info[o['curso']]['horario']))
-
-    def test_slash_4_0_models_exist(self):
-        m = json.loads(re.search(r'const bwipo40Models=(\[.*?\]);', self.html, re.S).group(1))
-        self.assertCountEqual([course for _, course in m], DEFINED | {'Gerontologia'})
-        self.assertIn(['fisio 4.0', 'Fisioterapia'], m)
-        self.assertNotIn('semiCourses', self.html)
+    def test_sem_atalhos_4_0(self):
+        self.assertNotIn('const bwipo40Models', self.html)
+        self.assertNotIn(' 4.0","', self.html)
+        self.assertNotIn(' 4.0", "', self.html)
+        self.assertIn('"semipresencial"', self.html)
         self.assertIn('"encontros-presenciais"', self.html)
 
-    def test_local_of_shows_campus(self):
-        self.assertEqual(ai_service.local_of({'modalidade': 'Semipresencial', 'campus': 'Tatuapé ou Itu'}), 'campus Tatuapé ou Itu')
+    def test_referencia_da_ia_desconsidera_campus_legado(self):
+        old = {'modalidade': 'Semipresencial', 'campus': 'Tatuapé ou Itu'}
+        self.assertIn('polo da turma', ai_service.local_of(old))
+        self.assertIn('a partir do 2º semestre', ai_service.local_of(old))
+        self.assertNotIn('Tatuapé', ai_service.local_of(old))
 
 
 if __name__ == '__main__':

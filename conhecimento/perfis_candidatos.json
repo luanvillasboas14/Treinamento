@@ -360,7 +360,7 @@
       "preferencia": "Topa outro curso de gestão se ficar dentro do limite; qualquer polo serve.",
       "interesse": 6,
       "urgencia": "Média.",
-      "conhecimento_produto": "Já viu no site o nosso valor (Administração EAD, R$ 156,15) e recebeu proposta de R$ 129 de outra faculdade; cita os dois valores.",
+      "conhecimento_produto": "Já viu no site o nosso valor (Administração EAD, R$ 138,95) e recebeu proposta de R$ 129 de outra faculdade; cita os dois valores.",
       "confianca": 5,
       "estilo": "Negocia, pergunta 'só isso de desconto?'.",
       "tempo_resposta": "médio",
@@ -372,7 +372,7 @@
         "Concorrente mais barata"
       ],
       "desfechos_possiveis": [
-        "Aceita uma alternativa dentro do limite (ex.: Administração Pública EAD, R$ 134,10) ou fecha Administração EAD se o consultor investigar o limite e explicar a diferença",
+        "Aceita uma alternativa dentro do limite (ex.: Administração Pública EAD, R$ 118,13) ou fecha Administração EAD se o consultor investigar o limite e explicar a diferença",
         "Escolhe a concorrente se receber promessa vaga ou pressão"
       ],
       "esquece_de_avisar": false,
@@ -483,7 +483,7 @@
       "objetivo": "Zootecnia.",
       "financeiro": "Irrelevante.",
       "rotina": "Integral.",
-      "preferencia": "Somente Zootecnia, de preferência EAD: não consegue ir ao campus.",
+      "preferencia": "Somente Zootecnia, de preferência EAD: não consegue ir ao polo para encontros presenciais.",
       "interesse": 2,
       "urgencia": "Baixa.",
       "conhecimento_produto": "Nenhum.",
@@ -1076,13 +1076,13 @@
       "estilo": "Prático.",
       "tempo_resposta": "rápido",
       "duvidas": [
-        "Campus e horário dos encontros"
+        "Polo e horário dos encontros a partir do 2º semestre"
       ],
       "objecoes": [
         "Tempo de deslocamento"
       ],
       "desfechos_possiveis": [
-        "Segue se o consultor disser com clareza o que já está definido e combinar o retorno sobre campus e horário"
+        "Segue se o consultor disser com clareza o que já está definido e combinar o retorno sobre polo e horário"
       ],
       "esquece_de_avisar": false,
       "estilo_escrita": [

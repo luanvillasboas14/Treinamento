@@ -103,9 +103,9 @@ class CandidatoIA(unittest.TestCase):
 
 class PrecosBwipo(unittest.TestCase):
     def test_cursos_dos_cenarios(self):
-        self.assertEqual(KB['versao'], 'KB-V25-1.19')
-        self.assertEqual((CAT[1]['mensalidade'], CAT[1]['condicao_bwipo']['base']), (156.15, 173.5))
-        self.assertEqual((CAT[0]['mensalidade'], CAT[0]['condicao_bwipo']['base']), (273.15, 303.5))
+        self.assertEqual(KB['versao'], 'KB-V25-1.20')
+        self.assertEqual((CAT[1]['mensalidade'], CAT[1]['condicao_bwipo']['base']), (138.95, 163.47))
+        self.assertEqual((CAT[0]['mensalidade'], CAT[0]['condicao_bwipo']['base']), (249.49, 293.52))
         self.assertEqual((CAT[29]['condicao_bwipo']['parcelas'], CAT[29]['mensalidade']), (15, 151.53))
         for i in (16, 27):
             self.assertFalse(CAT[i]['disponivel'])
@@ -135,8 +135,8 @@ class FluxoRealista(unittest.TestCase):
     def test_proposta_e_portal(self):
         self.assertIn('as demais vencem no dia 10, já com o desconto de pontualidade', HTML)
         self.assertIn("i===0?plan.firstDue:`10/${p2(m0+i)}/${plan.year}`", HTML)
-        self.assertIn('function campusOptions(off)', HTML)
-        self.assertIn('campus:l.site.loc?.campus||""', HTML)
+        self.assertIn('function enrollmentLocation(location)', HTML)
+        self.assertIn('polo:l.site.loc.polo,forma:ingresso', HTML)
         self.assertIn('prod=(insOff&&l.products.find(', HTML)
 
     def test_documentos_e_ingresso(self):

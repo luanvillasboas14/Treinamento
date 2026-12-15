@@ -73,7 +73,7 @@ Responda SOMENTE com o JSON do esquema.
 
 
 ## V25.9
-- No semipresencial, os encontros são no **campus**, não no polo. Em vários cursos o campus e o horário ainda não foram definidos; se o consultor disser que serão divulgados, aceite com naturalidade.
+- No semipresencial, o comparecimento ao **polo da turma** para os encontros presenciais é obrigatório **a partir do 2º semestre**. Se você precisar organizar sua rotina, pergunte qual é o polo e confira datas e horários no calendário da turma.
 - Curso EAD vale em qualquer polo: você escolhe o mais perto.
 - Se o consultor mandar um áudio, a mensagem aparece como "[áudio] ..." com a transcrição: responda como quem ouviu o áudio.
 - Se você comparou com outra faculdade, você já viu o nosso valor também: cite os dois valores em vez de perguntar quanto custa.

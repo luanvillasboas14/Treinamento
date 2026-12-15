@@ -16,14 +16,14 @@ class GradesEDuracao(unittest.TestCase):
             if o.get('grade') and o['nivel'] == 'Graduação' and m:
                 self.assertEqual(len(o['grade']), int(m.group(1)), o['curso'])
 
-    def test_semipresencial_pratica_no_campus_e_nao_no_polo(self):
-        # V25.25: o encontro prático do semipresencial é no campus (informação correta da base).
+    def test_grades_nao_fixam_o_local_das_disciplinas(self):
+        # A grade lista disciplinas; o polo de encontros é definido na inscrição.
         for o in KB['catalogo']:
             for p in o.get('grade') or []:
                 for x in p['disciplinas']:
-                    self.assertNotIn('no polo', x, o['curso'])
+                    self.assertNotRegex(x, r'no (polo|campus)', o['curso'])
         gh = json.loads(re.search(r'gradeById=(\{.*?\});', HTML).group(1))
-        self.assertNotIn('no polo', json.dumps(gh, ensure_ascii=False))
+        self.assertNotRegex(json.dumps(gh, ensure_ascii=False), r'no (polo|campus)')
 
     def test_sem_grade_de_oferta_removida(self):
         gh = json.loads(re.search(r'gradeById=(\{.*?\});', HTML).group(1))

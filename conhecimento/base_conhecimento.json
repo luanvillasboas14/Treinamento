@@ -1,6 +1,16 @@
 {
-  "versao": "KB-V25-1.19",
-  "nomenclatura_portal": {"atualizada_em": "2026-12-07", "observacao": "Novos nomes dos cursos no portal (comunicado interno). O nome antigo ainda pode aparecer na fala do candidato; trate como o mesmo curso.", "antigo_para_novo": {"Cibersegurança": "Segurança Cibernética", "Eventos": "Gestão de Eventos", "Perícia Judicial e Extrajudicial": "Investigação e Perícia Judicial", "Produção Midiática": "Produção Multimídia", "Serviços Jurídicos e Notariais": "Serviços Judiciais e Notariais"}},
+  "versao": "KB-V25-1.20",
+  "nomenclatura_portal": {
+    "atualizada_em": "2026-12-07",
+    "observacao": "Novos nomes dos cursos no portal (comunicado interno). O nome antigo ainda pode aparecer na fala do candidato; trate como o mesmo curso.",
+    "antigo_para_novo": {
+      "Cibersegurança": "Segurança Cibernética",
+      "Eventos": "Gestão de Eventos",
+      "Perícia Judicial e Extrajudicial": "Investigação e Perícia Judicial",
+      "Produção Midiática": "Produção Multimídia",
+      "Serviços Jurídicos e Notariais": "Serviços Judiciais e Notariais"
+    }
+  },
   "aviso": "Base de treinamento. Parte das ofertas usa a condição de referência do cadastro Bwipo em 04/12/2026, identificada no campo condicao_bwipo. As demais condições financeiras, endereços, grades e calendários do exercício são simulados. Mantenha os IDs do catálogo referenciados pelos cenários.",
   "instituicao": {
     "nome": "Cruzeiro do Sul",
@@ -28,9 +38,9 @@
     "pos_graduacao_e_mba": [
       "EAD"
     ],
-    "observacao": "Graduação é comercializada em EAD e semipresencial, respeitando o Decreto 12.456/2025: licenciaturas (Pedagogia, Letras, Educação Física) e cursos da área da saúde (Nutrição, Biomedicina, Serviço Social, Gestão Hospitalar) SOMENTE semipresencial. Pós-graduação e MBA apenas EAD, com 6 a 12 meses conforme a oferta. Atividades presenciais, encontros e práticas dependem do curso e do campus: consulte antes de afirmar frequência.",
+    "observacao": "Graduação é comercializada em EAD e semipresencial, respeitando o Decreto 12.456/2025: licenciaturas (Pedagogia, Letras, Educação Física) e cursos da área da saúde (Nutrição, Biomedicina, Serviço Social, Gestão Hospitalar) SOMENTE semipresencial. Pós-graduação e MBA apenas EAD, com 6 a 12 meses conforme a oferta. No semipresencial, confira o polo vinculado e consulte o calendário da turma para os encontros presenciais obrigatórios a partir do 2º semestre.",
     "funcionamento_ead": "Cada disciplina dura um mês na plataforma: 6 unidades com videoaulas, leitura e atividades (até 4 pontos); a prova acontece no mês seguinte (até 6 pontos). O aluno estuda no horário que quiser; as aulas ficam gravadas.",
-    "funcionamento_semipresencial": "A maior parte do curso é on-line; os encontros presenciais e as práticas acontecem no CAMPUS (não no polo). Em vários cursos o campus e o horário ainda não foram definidos e serão divulgados; nos cursos com modelo \"/<curso> 4.0\" eles já estão definidos."
+    "funcionamento_semipresencial": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre. As datas e horários seguem o calendário da turma."
   },
   "polos": [
     {
@@ -169,9 +179,9 @@
       "nivel": "Graduação",
       "grau": "Licenciatura",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "Consulte o calendário da turma",
       "duracao": "8 semestres",
-      "mensalidade": 273.15,
+      "mensalidade": 249.49,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -244,17 +254,25 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null,
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-pedagogia-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3307"
       ],
       "condicao_bwipo": {
-        "base": 303.5,
-        "mensal": 273.15,
+        "base": 293.52,
+        "mensal": 249.49,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 293.52,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -266,7 +284,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "8 semestres",
-      "mensalidade": 156.15,
+      "mensalidade": 138.95,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -342,10 +360,19 @@
         "3411"
       ],
       "condicao_bwipo": {
-        "base": 173.5,
-        "mensal": 156.15,
+        "base": 163.47,
+        "mensal": 138.95,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 163.47,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -354,9 +381,9 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "aulas on-line aos sábados, das 8h às 10h; encontros presenciais a partir do 2º ano, aos sábados, das 13h às 16h",
+      "turno": "Consulte o calendário da turma",
       "duracao": "10 semestres",
-      "mensalidade": 388.53,
+      "mensalidade": 358.41,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -439,23 +466,31 @@
           "periodo": "10º semestre",
           "disciplinas": [
             "Gestão do Agronegócio",
-            "Práticas de campo no campus",
+            "Práticas de campo",
             "TCC II"
           ]
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Salto.",
-      "campus": "Tatuapé ou Salto",
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-agronomia-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3320"
       ],
       "condicao_bwipo": {
-        "base": 431.7,
-        "mensal": 388.53,
+        "base": 421.66,
+        "mensal": 358.41,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 421.66,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -467,7 +502,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -513,10 +548,19 @@
         "3376"
       ],
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -528,7 +572,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
-      "mensalidade": 183.6,
+      "mensalidade": 164.91,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -578,10 +622,19 @@
         "3305"
       ],
       "condicao_bwipo": {
-        "base": 204.0,
-        "mensal": 183.6,
+        "base": 194.01,
+        "mensal": 164.91,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 194.01,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -593,7 +646,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "8 semestres",
-      "mensalidade": 170.46,
+      "mensalidade": 152.48,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -667,10 +720,19 @@
         "3370"
       ],
       "condicao_bwipo": {
-        "base": 189.4,
-        "mensal": 170.46,
+        "base": 179.39,
+        "mensal": 152.48,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.39,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -682,7 +744,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
-      "mensalidade": 165.87,
+      "mensalidade": 148.14,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -728,10 +790,19 @@
         "3322"
       ],
       "condicao_bwipo": {
-        "base": 184.3,
-        "mensal": 165.87,
+        "base": 174.28,
+        "mensal": 148.14,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 174.28,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -777,8 +848,39 @@
         "base": 199.96,
         "mensal": 179.96,
         "inicial": 99,
-        "cota": "Balcão | Comercial 10%",
-        "parcelas": 12
+        "cota": "Balcão/comercial 10%",
+        "percentual": 10,
+        "parcelas": 12,
+        "cotas": [
+          {
+            "id": "comercial-15",
+            "cota": "Balcão/comercial 15%",
+            "mensal": 169.97,
+            "percentual": 15,
+            "parcelas": 12
+          },
+          {
+            "id": "comercial-20",
+            "cota": "Balcão/comercial 20%",
+            "mensal": 199.96,
+            "percentual": 0,
+            "parcelas": 12
+          },
+          {
+            "id": "educacao-corporativa",
+            "cota": "Educação Corporativa",
+            "mensal": 159.97,
+            "percentual": 20,
+            "parcelas": 12
+          },
+          {
+            "id": "ex-aluno",
+            "cota": "Ex Aluno",
+            "mensal": 149.97,
+            "percentual": 25,
+            "parcelas": 12
+          }
+        ]
       }
     },
     {
@@ -829,8 +931,39 @@
         "base": 231.55,
         "mensal": 208.4,
         "inicial": 99,
-        "cota": "Balcão | Comercial 10%",
-        "parcelas": 15
+        "cota": "Balcão/comercial 10%",
+        "percentual": 10,
+        "parcelas": 15,
+        "cotas": [
+          {
+            "id": "comercial-15",
+            "cota": "Balcão/comercial 15%",
+            "mensal": 196.82,
+            "percentual": 15,
+            "parcelas": 15
+          },
+          {
+            "id": "comercial-20",
+            "cota": "Balcão/comercial 20%",
+            "mensal": 231.55,
+            "percentual": 0,
+            "parcelas": 15
+          },
+          {
+            "id": "educacao-corporativa",
+            "cota": "Educação Corporativa",
+            "mensal": 185.24,
+            "percentual": 20,
+            "parcelas": 15
+          },
+          {
+            "id": "ex-aluno",
+            "cota": "Ex Aluno",
+            "mensal": 173.66,
+            "percentual": 25,
+            "parcelas": 15
+          }
+        ]
       }
     },
     {
@@ -839,9 +972,9 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "aulas on-line aos sábados, das 8h às 10h; encontros presenciais a partir do 2º ano: Tatuapé aos sábados, das 13h às 16h, ou Salto às terças e quintas, das 19h às 22h",
+      "turno": "Consulte o calendário da turma",
       "duracao": "10 semestres",
-      "mensalidade": 388.53,
+      "mensalidade": 358.42,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -919,23 +1052,31 @@
           "periodo": "10º semestre",
           "disciplinas": [
             "Gestão Ambiental",
-            "Práticas de laboratório no campus",
+            "Práticas de laboratório",
             "TCC II"
           ]
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Salto.",
-      "campus": "Tatuapé ou Salto",
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-de-producao-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3402"
       ],
       "condicao_bwipo": {
-        "base": 431.7,
-        "mensal": 388.53,
+        "base": 421.67,
+        "mensal": 358.42,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 421.67,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -951,13 +1092,22 @@
       "produtos_publicos": [
         "3318"
       ],
-      "mensalidade": 180,
+      "mensalidade": 161.5,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "condicao_bwipo": {
-        "base": 200,
-        "mensal": 180,
+        "base": 190.0,
+        "mensal": 161.5,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 190.0,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -966,9 +1116,9 @@
       "nivel": "Graduação",
       "grau": "Tecnológico",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "Consulte o calendário da turma",
       "duracao": "6 semestres",
-      "mensalidade": 341.1,
+      "mensalidade": 313.66,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1014,31 +1164,31 @@
         {
           "periodo": "6º semestre",
           "disciplinas": [
-            "Práticas no campus",
+            "Práticas",
             "TCC II"
           ]
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null,
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-gestao-hospitalar-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3356"
       ],
       "condicao_bwipo": {
-        "base": 379.0,
-        "mensal": 341.1,
+        "base": 369.01,
+        "mensal": 313.66,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS",
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
         "cotas": [
           {
-            "id": "comercial-15",
-            "cota": "Balcão | Comercial 15%",
-            "mensal": 322.15
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 369.01,
+            "percentual": 0
           }
-        ],
-        "nome_base": "Valor SIAA"
+        ]
       }
     },
     {
@@ -1047,7 +1197,7 @@
       "nivel": "Graduação",
       "grau": "Licenciatura",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "Consulte o calendário da turma",
       "duracao": "8 semestres",
       "mensalidade": 273.15,
       "disponivel": false,
@@ -1122,8 +1272,7 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null,
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-pedagogia-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3307"
@@ -1135,9 +1284,9 @@
       "nivel": "Graduação",
       "grau": "Licenciatura",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "Consulte o calendário da turma",
       "duracao": "8 semestres",
-      "mensalidade": 303.21,
+      "mensalidade": 277.85,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1208,17 +1357,25 @@
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null,
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-letras-portugues-e-ingles-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3302"
       ],
       "condicao_bwipo": {
-        "base": 336.9,
-        "mensal": 303.21,
+        "base": 326.88,
+        "mensal": 277.85,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 326.88,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -1227,9 +1384,9 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "Consulte o calendário da turma",
       "duracao": "8 semestres",
-      "mensalidade": 378.99,
+      "mensalidade": 349.43,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1293,24 +1450,32 @@
           "periodo": "8º semestre",
           "disciplinas": [
             "Libras",
-            "Práticas corporais no campus",
+            "Práticas corporais",
             "TCC II",
             "Estágio Supervisionado II"
           ]
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null,
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-educacao-fisica-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3378"
       ],
       "condicao_bwipo": {
-        "base": 421.1,
-        "mensal": 378.99,
+        "base": 411.09,
+        "mensal": 349.43,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 411.09,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -1319,9 +1484,9 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "aulas on-line às sextas, das 19h às 21h; encontros presenciais aos sábados, das 9h às 12h ou das 9h às 16h, desde o 1º semestre",
+      "turno": "Consulte o calendário da turma",
       "duracao": "8 semestres",
-      "mensalidade": 360.0,
+      "mensalidade": 331.53,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1383,24 +1548,32 @@
           "periodo": "8º semestre",
           "disciplinas": [
             "Nutrição Esportiva",
-            "Práticas laboratoriais no campus",
+            "Práticas laboratoriais",
             "TCC II",
             "Estágio Supervisionado II"
           ]
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu.",
-      "campus": "Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu",
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-nutricao-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3294"
       ],
       "condicao_bwipo": {
-        "base": 400.0,
-        "mensal": 360.0,
+        "base": 390.03,
+        "mensal": 331.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 390.03,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -1409,9 +1582,9 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "aulas on-line às sextas, das 19h às 21h (1º e 2º semestres); encontros presenciais aos sábados, das 8h às 12h ou das 8h às 17h, a partir do 2º semestre",
+      "turno": "Consulte o calendário da turma",
       "duracao": "8 semestres",
-      "mensalidade": 378.99,
+      "mensalidade": 349.4,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1474,24 +1647,32 @@
           "periodo": "8º semestre",
           "disciplinas": [
             "Saúde Pública",
-            "Práticas laboratoriais no campus",
+            "Práticas laboratoriais",
             "TCC II",
             "Estágio Supervisionado II"
           ]
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Tatuapé ou Itu.",
-      "campus": "Santo Amaro, Paulista, Tatuapé ou Itu",
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-biomedicina-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3348"
       ],
       "condicao_bwipo": {
-        "base": 421.1,
-        "mensal": 378.99,
+        "base": 411.06,
+        "mensal": 349.4,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 411.06,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -1500,9 +1681,9 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "aulas on-line aos sábados, das 8h às 10h; encontros presenciais a partir do 2º ano: Tatuapé aos sábados, das 13h às 16h, ou Salto às terças e quintas, das 19h às 22h",
+      "turno": "Consulte o calendário da turma",
       "duracao": "10 semestres",
-      "mensalidade": 419.67,
+      "mensalidade": 387.8,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1579,23 +1760,31 @@
           "periodo": "10º semestre",
           "disciplinas": [
             "Saneamento",
-            "Práticas de laboratório no campus",
+            "Práticas de laboratório",
             "TCC II"
           ]
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Salto.",
-      "campus": "Tatuapé ou Salto",
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-engenharia-civil-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3333"
       ],
       "condicao_bwipo": {
-        "base": 466.3,
-        "mensal": 419.67,
+        "base": 456.24,
+        "mensal": 387.8,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 456.24,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -1607,7 +1796,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
-      "mensalidade": 183.51,
+      "mensalidade": 164.84,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1653,10 +1842,19 @@
         "3363"
       ],
       "condicao_bwipo": {
-        "base": 203.9,
-        "mensal": 183.51,
+        "base": 193.93,
+        "mensal": 164.84,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 193.93,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -1668,7 +1866,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1714,10 +1912,19 @@
         "3364"
       ],
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -1729,7 +1936,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
-      "mensalidade": 179.91,
+      "mensalidade": 161.43,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1775,10 +1982,19 @@
         "3369"
       ],
       "condicao_bwipo": {
-        "base": 199.9,
-        "mensal": 179.91,
+        "base": 189.92,
+        "mensal": 161.43,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 189.92,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -1787,9 +2003,9 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "a definir (será divulgado)",
+      "turno": "Consulte o calendário da turma",
       "duracao": "8 semestres",
-      "mensalidade": 255.78,
+      "mensalidade": 233.1,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1851,24 +2067,32 @@
           "periodo": "8º semestre",
           "disciplinas": [
             "Políticas da Criança e do Idoso",
-            "Práticas no campus",
+            "Práticas",
             "TCC II",
             "Estágio Supervisionado II"
           ]
         }
       ],
       "grade_aviso": "Grade de referência para treinamento (fictícia). Confira a matriz oficial da oferta.",
-      "atividades_presenciais": "Encontros e práticas presenciais no campus (campus e horário ainda serão divulgados).",
-      "campus": null,
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-servico-social-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3310"
       ],
       "condicao_bwipo": {
-        "base": 284.2,
-        "mensal": 255.78,
+        "base": 274.23,
+        "mensal": 233.1,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 274.23,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -1880,7 +2104,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "disponivel": true,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "grade": [
@@ -1926,10 +2150,19 @@
         "3349"
       ],
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2065,8 +2298,39 @@
         "base": 168.37,
         "mensal": 151.53,
         "inicial": 99,
-        "cota": "Balcão | Comercial 10%",
-        "parcelas": 15
+        "cota": "Balcão/comercial 10%",
+        "percentual": 10,
+        "parcelas": 15,
+        "cotas": [
+          {
+            "id": "comercial-15",
+            "cota": "Balcão/comercial 15%",
+            "mensal": 143.11,
+            "percentual": 15,
+            "parcelas": 15
+          },
+          {
+            "id": "comercial-20",
+            "cota": "Balcão/comercial 20%",
+            "mensal": 168.37,
+            "percentual": 0,
+            "parcelas": 15
+          },
+          {
+            "id": "educacao-corporativa",
+            "cota": "Educação Corporativa",
+            "mensal": 134.7,
+            "percentual": 20,
+            "parcelas": 15
+          },
+          {
+            "id": "ex-aluno",
+            "cota": "Ex Aluno",
+            "mensal": 126.28,
+            "percentual": 25,
+            "parcelas": 15
+          }
+        ]
       }
     },
     {
@@ -2117,8 +2381,39 @@
         "base": 178.9,
         "mensal": 161.01,
         "inicial": 99,
-        "cota": "Balcão | Comercial 10%",
-        "parcelas": 15
+        "cota": "Balcão/comercial 10%",
+        "percentual": 10,
+        "parcelas": 15,
+        "cotas": [
+          {
+            "id": "comercial-15",
+            "cota": "Balcão/comercial 15%",
+            "mensal": 152.06,
+            "percentual": 15,
+            "parcelas": 15
+          },
+          {
+            "id": "comercial-20",
+            "cota": "Balcão/comercial 20%",
+            "mensal": 178.9,
+            "percentual": 0,
+            "parcelas": 15
+          },
+          {
+            "id": "educacao-corporativa",
+            "cota": "Educação Corporativa",
+            "mensal": 143.12,
+            "percentual": 20,
+            "parcelas": 15
+          },
+          {
+            "id": "ex-aluno",
+            "cota": "Ex Aluno",
+            "mensal": 134.18,
+            "percentual": 25,
+            "parcelas": 15
+          }
+        ]
       }
     },
     {
@@ -2162,8 +2457,39 @@
         "base": 242.08,
         "mensal": 217.87,
         "inicial": 99,
-        "cota": "Balcão | Comercial 10%",
-        "parcelas": 12
+        "cota": "Balcão/comercial 10%",
+        "percentual": 10,
+        "parcelas": 12,
+        "cotas": [
+          {
+            "id": "comercial-15",
+            "cota": "Balcão/comercial 15%",
+            "mensal": 205.77,
+            "percentual": 15,
+            "parcelas": 12
+          },
+          {
+            "id": "comercial-20",
+            "cota": "Balcão/comercial 20%",
+            "mensal": 242.08,
+            "percentual": 0,
+            "parcelas": 12
+          },
+          {
+            "id": "educacao-corporativa",
+            "cota": "Educação Corporativa",
+            "mensal": 193.66,
+            "percentual": 20,
+            "parcelas": 12
+          },
+          {
+            "id": "ex-aluno",
+            "cota": "Ex Aluno",
+            "mensal": 181.56,
+            "percentual": 25,
+            "parcelas": 12
+          }
+        ]
       }
     },
     {
@@ -2207,8 +2533,39 @@
         "base": 210.49,
         "mensal": 189.44,
         "inicial": 99,
-        "cota": "Balcão | Comercial 10%",
-        "parcelas": 12
+        "cota": "Balcão/comercial 10%",
+        "percentual": 10,
+        "parcelas": 12,
+        "cotas": [
+          {
+            "id": "comercial-15",
+            "cota": "Balcão/comercial 15%",
+            "mensal": 178.92,
+            "percentual": 15,
+            "parcelas": 12
+          },
+          {
+            "id": "comercial-20",
+            "cota": "Balcão/comercial 20%",
+            "mensal": 210.49,
+            "percentual": 0,
+            "parcelas": 12
+          },
+          {
+            "id": "educacao-corporativa",
+            "cota": "Educação Corporativa",
+            "mensal": 168.39,
+            "percentual": 20,
+            "parcelas": 12
+          },
+          {
+            "id": "ex-aluno",
+            "cota": "Ex Aluno",
+            "mensal": 157.87,
+            "percentual": 25,
+            "parcelas": 12
+          }
+        ]
       }
     },
     {
@@ -2255,9 +2612,9 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "aulas on-line às sextas, das 19h às 21h; encontros presenciais aos sábados, das 9h às 16h, desde o 1º semestre",
+      "turno": "Consulte o calendário da turma",
       "duracao": "8 semestres",
-      "mensalidade": 378.99,
+      "mensalidade": 349.4,
       "grade": [
         {
           "periodo": "1º semestre",
@@ -2323,17 +2680,25 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu.",
-      "campus": "Santo Amaro, Paulista, Villa Lobos, Tatuapé ou Itu",
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-fisioterapia-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3339"
       ],
       "condicao_bwipo": {
-        "base": 421.1,
-        "mensal": 378.99,
+        "base": 411.06,
+        "mensal": 349.4,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 411.06,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2345,9 +2710,9 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "aulas on-line às quintas, das 19h às 21h; encontros presenciais aos sábados, das 8h às 16h, a partir do 2º ano",
+      "turno": "Consulte o calendário da turma",
       "duracao": "8 semestres",
-      "mensalidade": 390.42,
+      "mensalidade": 360.15,
       "grade": [
         {
           "periodo": "1º semestre",
@@ -2412,17 +2777,25 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no campus Santo Amaro, Paulista, Tatuapé ou Itu.",
-      "campus": "Santo Amaro, Paulista, Tatuapé ou Itu",
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-farmacia-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3331"
       ],
       "condicao_bwipo": {
-        "base": 433.8,
-        "mensal": 390.42,
+        "base": 423.71,
+        "mensal": 360.15,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 423.71,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2434,9 +2807,9 @@
       "nivel": "Graduação",
       "grau": "Bacharelado",
       "modalidade": "Semipresencial",
-      "turno": "aulas on-line aos sábados, das 8h às 10h ou das 10h às 12h (1º ao 6º semestre); encontros presenciais aos sábados, das 8h às 12h, a partir do 5º semestre",
+      "turno": "Consulte o calendário da turma",
       "duracao": "8 semestres",
-      "mensalidade": 378.99,
+      "mensalidade": 349.45,
       "grade": [
         {
           "periodo": "1º semestre",
@@ -2497,17 +2870,25 @@
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no campus Tatuapé ou Itu.",
-      "campus": "Tatuapé ou Itu",
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-fonoaudiologia-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3398"
       ],
       "condicao_bwipo": {
-        "base": 421.1,
-        "mensal": 378.99,
+        "base": 411.12,
+        "mensal": 349.45,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 411.12,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2519,9 +2900,9 @@
       "nivel": "Graduação",
       "grau": "Tecnológico",
       "modalidade": "Semipresencial",
-      "turno": "aulas on-line às terças, das 19h às 21h; encontros presenciais às terças e quartas, das 13h às 16h, desde o 1º semestre",
+      "turno": "Consulte o calendário da turma",
       "duracao": "4 semestres",
-      "mensalidade": 312.66,
+      "mensalidade": 286.77,
       "grade": [
         {
           "periodo": "1º semestre",
@@ -2553,22 +2934,30 @@
           "periodo": "4º semestre",
           "disciplinas": [
             "Gestão de Negócios em Estética",
-            "Práticas no campus",
+            "Práticas",
             "Projeto Integrador"
           ]
         }
       ],
-      "atividades_presenciais": "Encontros e práticas presenciais no campus Liberdade ou Itu.",
-      "campus": "Liberdade ou Itu",
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "fonte_url": "https://cursos.cruzeirodosulvirtual.com.br/grad-estetica-e-cosmetica-semipresencial-cruzeiro-do-sul-virtual/p",
       "produtos_publicos": [
         "3317"
       ],
       "condicao_bwipo": {
-        "base": 347.4,
-        "mensal": 312.66,
+        "base": 337.38,
+        "mensal": 286.77,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 337.38,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2583,7 +2972,7 @@
       "polo": "Todos os polos (o aluno escolhe)",
       "turno": "Flexível",
       "duracao": "4 semestres",
-      "mensalidade": 161.01,
+      "mensalidade": 143.55,
       "grade": [
         {
           "periodo": "1º semestre",
@@ -2621,10 +3010,19 @@
         "3329"
       ],
       "condicao_bwipo": {
-        "base": 178.9,
-        "mensal": 161.01,
+        "base": 168.88,
+        "mensal": 143.55,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 168.88,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2675,8 +3073,39 @@
         "base": 210.49,
         "mensal": 189.44,
         "inicial": 99,
-        "cota": "Balcão | Comercial 10%",
-        "parcelas": 18
+        "cota": "Balcão/comercial 10%",
+        "percentual": 10,
+        "parcelas": 18,
+        "cotas": [
+          {
+            "id": "comercial-15",
+            "cota": "Balcão/comercial 15%",
+            "mensal": 178.92,
+            "percentual": 15,
+            "parcelas": 18
+          },
+          {
+            "id": "comercial-20",
+            "cota": "Balcão/comercial 20%",
+            "mensal": 210.49,
+            "percentual": 0,
+            "parcelas": 18
+          },
+          {
+            "id": "educacao-corporativa",
+            "cota": "Educação Corporativa",
+            "mensal": 168.39,
+            "percentual": 20,
+            "parcelas": 18
+          },
+          {
+            "id": "ex-aluno",
+            "cota": "Ex Aluno",
+            "mensal": 157.87,
+            "percentual": 25,
+            "parcelas": 18
+          }
+        ]
       }
     },
     {
@@ -2691,15 +3120,24 @@
       "id": 42,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 156.15,
+      "mensalidade": 138.92,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 173.5,
-        "mensal": 156.15,
+        "base": 163.43,
+        "mensal": 138.92,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 163.43,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2714,15 +3152,24 @@
       "id": 43,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 134.1,
+      "mensalidade": 118.13,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 149,
-        "mensal": 134.1,
+        "base": 138.98,
+        "mensal": 118.13,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 138.98,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2737,15 +3184,24 @@
       "id": 44,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 180,
+      "mensalidade": 161.46,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 200,
-        "mensal": 180,
+        "base": 189.95,
+        "mensal": 161.46,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 189.95,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2760,17 +3216,25 @@
       "id": 45,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 369.54,
+      "mensalidade": 340.47,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "aulas on-line aos sábados, das 8h às 10h; práticas presenciais após o 1º ano, aos sábados, das 13h às 16h",
-      "campus": "Tatuapé ou Salto",
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 410.6,
-        "mensal": 369.54,
+        "base": 400.55,
+        "mensal": 340.47,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 400.55,
+            "percentual": 0
+          }
+        ]
       },
-      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Artes Visuais",
@@ -2784,16 +3248,25 @@
       "id": 46,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 360.09,
+      "mensalidade": 331.55,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 400.1,
-        "mensal": 360.09,
+        "base": 390.06,
+        "mensal": 331.55,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 390.06,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Banco de Dados",
@@ -2807,15 +3280,24 @@
       "id": 47,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 132.66,
+      "mensalidade": 116.75,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 147.4,
-        "mensal": 132.66,
+        "base": 137.35,
+        "mensal": 116.75,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 137.35,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2830,15 +3312,24 @@
       "id": 48,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 179.91,
+      "mensalidade": 161.45,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 199.9,
-        "mensal": 179.91,
+        "base": 189.94,
+        "mensal": 161.45,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 189.94,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2853,15 +3344,24 @@
       "id": 49,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 150.66,
+      "mensalidade": 133.84,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 167.4,
-        "mensal": 150.66,
+        "base": 157.46,
+        "mensal": 133.84,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 157.46,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2876,16 +3376,25 @@
       "id": 50,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 341.1,
+      "mensalidade": 313.61,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 379.0,
-        "mensal": 341.1,
+        "base": 368.95,
+        "mensal": 313.61,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 368.95,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Ciências Biológicas 2.0",
@@ -2899,16 +3408,25 @@
       "id": 51,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 322.11,
+      "mensalidade": 295.72,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 357.9,
-        "mensal": 322.11,
+        "base": 347.91,
+        "mensal": 295.72,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 347.91,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Ciências Biológicas - Licenciatura",
@@ -2922,16 +3440,25 @@
       "id": 52,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 341.1,
+      "mensalidade": 313.61,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 379,
-        "mensal": 341.1,
+        "base": 368.95,
+        "mensal": 313.61,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 368.95,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Ciências Contábeis 2.0",
@@ -2945,15 +3472,24 @@
       "id": 53,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.46,
+      "mensalidade": 152.52,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.4,
-        "mensal": 170.46,
+        "base": 179.43,
+        "mensal": 152.52,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.43,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2968,15 +3504,24 @@
       "id": 54,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 161.01,
+      "mensalidade": 143.54,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 178.9,
-        "mensal": 161.01,
+        "base": 168.87,
+        "mensal": 143.54,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 168.87,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -2991,15 +3536,24 @@
       "id": 55,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 169.65,
+      "mensalidade": 151.72,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 188.5,
-        "mensal": 169.65,
+        "base": 178.49,
+        "mensal": 151.72,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 178.49,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3014,16 +3568,25 @@
       "id": 56,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 341.01,
+      "mensalidade": 313.62,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 378.9,
-        "mensal": 341.01,
+        "base": 368.97,
+        "mensal": 313.62,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 368.97,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Ciências Sociais - Licenciatura",
@@ -3037,16 +3600,25 @@
       "id": 57,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 360.09,
+      "mensalidade": 331.54,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 400.1,
-        "mensal": 360.09,
+        "base": 390.05,
+        "mensal": 331.54,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 390.05,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Comércio Exterior",
@@ -3060,15 +3632,24 @@
       "id": 58,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3083,15 +3664,24 @@
       "id": 59,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 151.56,
+      "mensalidade": 134.61,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 168.4,
-        "mensal": 151.56,
+        "base": 158.36,
+        "mensal": 134.61,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 158.36,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3106,15 +3696,24 @@
       "id": 60,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 227.34,
+      "mensalidade": 206.2,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 252.6,
-        "mensal": 227.34,
+        "base": 242.59,
+        "mensal": 206.2,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 242.59,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3129,15 +3728,24 @@
       "id": 61,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3152,15 +3760,24 @@
       "id": 62,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 161.01,
+      "mensalidade": 143.55,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 178.9,
-        "mensal": 161.01,
+        "base": 168.88,
+        "mensal": 143.55,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 168.88,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3175,15 +3792,24 @@
       "id": 63,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 180,
+      "mensalidade": 161.46,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 200,
-        "mensal": 180,
+        "base": 189.95,
+        "mensal": 161.46,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 189.95,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3198,15 +3824,24 @@
       "id": 64,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.54,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.46,
+        "mensal": 152.54,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.46,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3221,16 +3856,25 @@
       "id": 65,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 369.45,
+      "mensalidade": 340.45,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 410.5,
-        "mensal": 369.45,
+        "base": 400.53,
+        "mensal": 340.45,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 400.53,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Educação Fisica 2.0",
@@ -3244,16 +3888,25 @@
       "id": 66,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 378.99,
+      "mensalidade": 357.94,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
         "base": 421.1,
-        "mensal": 378.99,
+        "mensal": 357.94,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 421.1,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Educação Física - Licenciatura",
@@ -3267,16 +3920,25 @@
       "id": 67,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 416.88,
+      "mensalidade": 385.23,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 463.2,
-        "mensal": 416.88,
+        "base": 453.21,
+        "mensal": 385.23,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 453.21,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Engenharia Ambiental",
@@ -3290,17 +3952,25 @@
       "id": 68,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 378.9,
+      "mensalidade": 349.38,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "aulas on-line aos sábados, das 8h às 10h; práticas presenciais após o 1º ano, no Tatuapé aos sábados, das 13h às 16h, ou em Salto às terças, das 19h às 22h",
-      "campus": "Tatuapé ou Salto",
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 421,
-        "mensal": 378.9,
+        "base": 411.04,
+        "mensal": 349.38,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 411.04,
+            "percentual": 0
+          }
+        ]
       },
-      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Engenharia de Computação",
@@ -3314,16 +3984,25 @@
       "id": 72,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 360,
+      "mensalidade": 331.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 400,
-        "mensal": 360,
+        "base": 390.03,
+        "mensal": 331.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 390.03,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Engenharia de Software",
@@ -3337,15 +4016,24 @@
       "id": 76,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 234.27,
+      "mensalidade": 212.69,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 260.3,
-        "mensal": 234.27,
+        "base": 250.22,
+        "mensal": 212.69,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 250.22,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3360,17 +4048,25 @@
       "id": 77,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 397.98,
+      "mensalidade": 367.35,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "aulas on-line aos sábados, das 8h às 10h; práticas presenciais após o 1º ano, no Tatuapé aos sábados, das 13h às 16h, ou em Salto às terças e quintas, das 19h às 22h",
-      "campus": "Tatuapé ou Salto",
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 442.2,
-        "mensal": 397.98,
+        "base": 432.18,
+        "mensal": 367.35,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 432.18,
+            "percentual": 0
+          }
+        ]
       },
-      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Engenharia Mecânica",
@@ -3384,17 +4080,25 @@
       "id": 78,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 397.98,
+      "mensalidade": 367.35,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "aulas on-line aos sábados, das 8h às 10h; práticas presenciais após o 1º ano, no Tatuapé aos sábados, das 13h às 16h, ou em Salto às terças e quintas, das 19h às 22h",
-      "campus": "Tatuapé ou Salto",
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 442.2,
-        "mensal": 397.98,
+        "base": 432.18,
+        "mensal": 367.35,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 432.18,
+            "percentual": 0
+          }
+        ]
       },
-      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Engenharia Mecatrônica",
@@ -3408,17 +4112,25 @@
       "id": 79,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 397.98,
+      "mensalidade": 367.34,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "aulas on-line aos sábados, das 8h às 10h; práticas presenciais após o 1º ano, no Tatuapé aos sábados, das 13h às 16h, ou em Salto às terças e quintas, das 19h às 22h",
-      "campus": "Tatuapé ou Salto",
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 442.2,
-        "mensal": 397.98,
+        "base": 432.17,
+        "mensal": 367.34,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 432.17,
+            "percentual": 0
+          }
+        ]
       },
-      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Estudos Teóricos Psicanalíticos e Sociais",
@@ -3432,15 +4144,24 @@
       "id": 80,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 131.6,
+      "mensalidade": 126.58,
       "confirmacao": "Valor da mensagem do produto no Bwipo em 04/12/2026 (a cota tem título de 10%, mas está cadastrada com 50%: R$ 131,60 sobre R$ 263,20). Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 263.2,
-        "mensal": 131.6,
+        "base": 253.16,
+        "mensal": 126.58,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 50,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 253.16,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3455,15 +4176,24 @@
       "id": 81,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 189.45,
+      "mensalidade": 170.42,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 210.5,
-        "mensal": 189.45,
+        "base": 200.49,
+        "mensal": 170.42,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 200.49,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3478,16 +4208,25 @@
       "id": 82,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 322.11,
+      "mensalidade": 295.72,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 357.9,
-        "mensal": 322.11,
+        "base": 347.91,
+        "mensal": 295.72,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 347.91,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Filosofia - Licenciatura",
@@ -3501,16 +4240,25 @@
       "id": 83,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 341.1,
+      "mensalidade": 313.66,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 379,
-        "mensal": 341.1,
+        "base": 369.01,
+        "mensal": 313.66,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 369.01,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Física",
@@ -3524,16 +4272,25 @@
       "id": 84,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 378.99,
+      "mensalidade": 349.45,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 421.1,
-        "mensal": 378.99,
+        "base": 411.12,
+        "mensal": 349.45,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 411.12,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Física - Licenciatura",
@@ -3547,16 +4304,25 @@
       "id": 85,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 378.99,
+      "mensalidade": 349.45,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 421.1,
-        "mensal": 378.99,
+        "base": 411.12,
+        "mensal": 349.45,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 411.12,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Form. Ped. Grad. Não Licenciados em Biologia",
@@ -3570,16 +4336,31 @@
       "id": 86,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 255.78,
+      "mensalidade": 233.06,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 284.2,
-        "mensal": 255.78,
+        "base": 274.19,
+        "mensal": 233.06,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "esquenta-black",
+            "cota": "Esquenta Black",
+            "mensal": 191.93,
+            "percentual": 30
+          },
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 274.19,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Form. Ped. Grad. Não Licenciados em Filosofia",
@@ -3595,14 +4376,24 @@
       "disponivel": true,
       "mensalidade": 234.9,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
         "base": 261.0,
         "mensal": 234.9,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 10%PS/5%DS",
+        "percentual": 10,
+        "cotas": [
+          {
+            "id": "esquenta-black",
+            "cota": "Esquenta Black",
+            "mensal": 182.7,
+            "percentual": 30
+          }
+        ],
+        "nome_base": null
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Form. Ped. Grad. Não Licenciados em Geografia",
@@ -3618,14 +4409,24 @@
       "disponivel": true,
       "mensalidade": 255.78,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
         "base": 284.2,
         "mensal": 255.78,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 10%PS/5%DS",
+        "percentual": 10,
+        "cotas": [
+          {
+            "id": "esquenta-black",
+            "cota": "Esquenta Black",
+            "mensal": 198.94,
+            "percentual": 30
+          }
+        ],
+        "nome_base": null
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Form. Ped. Grad. Não Licenciados em História",
@@ -3639,16 +4440,31 @@
       "id": 89,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 255.78,
+      "mensalidade": 233.06,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 284.2,
-        "mensal": 255.78,
+        "base": 274.19,
+        "mensal": 233.06,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "esquenta-black",
+            "cota": "Esquenta Black",
+            "mensal": 191.93,
+            "percentual": 30
+          },
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 274.19,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Form. Ped. Grad. Não Licenciados em Letras - Português e Inglês",
@@ -3664,14 +4480,24 @@
       "disponivel": true,
       "mensalidade": 255.78,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
         "base": 284.2,
         "mensal": 255.78,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 10%PS/5%DS",
+        "percentual": 10,
+        "cotas": [
+          {
+            "id": "esquenta-black",
+            "cota": "Esquenta Black",
+            "mensal": 198.94,
+            "percentual": 30
+          }
+        ],
+        "nome_base": null
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Fotografia",
@@ -3685,15 +4511,24 @@
       "id": 91,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 161.01,
+      "mensalidade": 143.55,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 178.9,
-        "mensal": 161.01,
+        "base": 168.88,
+        "mensal": 143.55,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 168.88,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3708,15 +4543,24 @@
       "id": 92,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 198.99,
+      "mensalidade": 179.4,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 221.1,
-        "mensal": 198.99,
+        "base": 211.06,
+        "mensal": 179.4,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 211.06,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3731,15 +4575,24 @@
       "id": 93,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 161.01,
+      "mensalidade": 143.55,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 178.9,
-        "mensal": 161.01,
+        "base": 168.88,
+        "mensal": 143.55,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 168.88,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3754,16 +4607,25 @@
       "id": 94,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 303.21,
+      "mensalidade": 277.82,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 336.9,
-        "mensal": 303.21,
+        "base": 326.85,
+        "mensal": 277.82,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 326.85,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Geografia - Licenciatura",
@@ -3777,16 +4639,25 @@
       "id": 95,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 322.11,
+      "mensalidade": 295.71,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 357.9,
-        "mensal": 322.11,
+        "base": 347.89,
+        "mensal": 295.71,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 347.89,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Gerontologia",
@@ -3800,16 +4671,25 @@
       "id": 96,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 293.76,
+      "mensalidade": 268.9,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 326.4,
-        "mensal": 293.76,
+        "base": 316.35,
+        "mensal": 268.9,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 316.35,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Gestão Ambiental",
@@ -3823,16 +4703,25 @@
       "id": 97,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 341.1,
+      "mensalidade": 313.66,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 379,
-        "mensal": 341.1,
+        "base": 369.01,
+        "mensal": 313.66,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 369.01,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Gestão da Produção Industrial",
@@ -3846,15 +4735,24 @@
       "id": 98,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 179.91,
+      "mensalidade": 161.44,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 199.9,
-        "mensal": 179.91,
+        "base": 189.93,
+        "mensal": 161.44,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 189.93,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3869,15 +4767,24 @@
       "id": 99,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3892,15 +4799,24 @@
       "id": 100,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 142.02,
+      "mensalidade": 125.66,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 157.8,
-        "mensal": 142.02,
+        "base": 147.83,
+        "mensal": 125.66,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 147.83,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3915,15 +4831,24 @@
       "id": 101,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Nomenclatura do portal atualizada em 07/12/2026: Eventos → Gestão de Eventos. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3938,15 +4863,24 @@
       "id": 102,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 161.01,
+      "mensalidade": 143.55,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 178.9,
-        "mensal": 161.01,
+        "base": 168.88,
+        "mensal": 143.55,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 168.88,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3969,7 +4903,22 @@
         "base": 157.8,
         "mensal": 142.02,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 10%PS/5%DS",
+        "percentual": 10,
+        "cotas": [
+          {
+            "id": "comercial-15",
+            "cota": "Balcão|Comercial 15%PS/10%DS",
+            "mensal": 134.13,
+            "percentual": 15
+          },
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 157.8,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -3984,15 +4933,24 @@
       "id": 104,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.46,
+      "mensalidade": 152.49,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Gestão da Tecnologia da Informação\") em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.4,
-        "mensal": 170.46,
+        "base": 179.4,
+        "mensal": 152.49,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.4,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4007,15 +4965,24 @@
       "id": 105,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 189.45,
+      "mensalidade": 170.42,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 210.5,
-        "mensal": 189.45,
+        "base": 200.49,
+        "mensal": 170.42,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 200.49,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4030,15 +4997,24 @@
       "id": 106,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 142.11,
+      "mensalidade": 125.69,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 157.9,
-        "mensal": 142.11,
+        "base": 147.87,
+        "mensal": 125.69,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 147.87,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4053,15 +5029,24 @@
       "id": 107,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 180,
+      "mensalidade": 161.5,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 200,
-        "mensal": 180,
+        "base": 190.0,
+        "mensal": 161.5,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 190.0,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4076,15 +5061,24 @@
       "id": 108,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4099,16 +5093,25 @@
       "id": 109,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 312.66,
+      "mensalidade": 286.77,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 347.4,
-        "mensal": 312.66,
+        "base": 337.38,
+        "mensal": 286.77,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 337.38,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "História - Licenciatura",
@@ -4122,16 +5125,25 @@
       "id": 110,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 331.65,
+      "mensalidade": 304.67,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 368.5,
-        "mensal": 331.65,
+        "base": 358.44,
+        "mensal": 304.67,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 358.44,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Influenciador Digital",
@@ -4145,15 +5157,24 @@
       "id": 111,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.46,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.4,
-        "mensal": 170.46,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4168,15 +5189,24 @@
       "id": 112,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 217.89,
+      "mensalidade": 197.27,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 242.1,
-        "mensal": 217.89,
+        "base": 232.08,
+        "mensal": 197.27,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 232.08,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4191,15 +5221,24 @@
       "id": 113,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 189.45,
+      "mensalidade": 170.4,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 210.5,
-        "mensal": 189.45,
+        "base": 200.47,
+        "mensal": 170.4,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 200.47,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4214,15 +5253,24 @@
       "id": 114,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 132.57,
+      "mensalidade": 116.71,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 147.3,
-        "mensal": 132.57,
+        "base": 137.31,
+        "mensal": 116.71,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 137.31,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4237,15 +5285,24 @@
       "id": 115,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 180.0,
+      "mensalidade": 161.45,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Perícia Judicial e Extrajudicial\") em 04/12/2026. Nomenclatura do portal atualizada em 07/12/2026: Perícia Judicial e Extrajudicial → Investigação e Perícia Judicial. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 200.0,
-        "mensal": 180.0,
+        "base": 189.94,
+        "mensal": 161.45,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 189.94,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4260,15 +5317,24 @@
       "id": 116,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 150.66,
+      "mensalidade": 133.83,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 167.4,
-        "mensal": 150.66,
+        "base": 157.45,
+        "mensal": 133.83,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 157.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4283,15 +5349,24 @@
       "id": 117,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 179.91,
+      "mensalidade": 161.45,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 199.9,
-        "mensal": 179.91,
+        "base": 189.94,
+        "mensal": 161.45,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 189.94,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4306,16 +5381,25 @@
       "id": 118,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 322.11,
+      "mensalidade": 295.75,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 357.9,
-        "mensal": 322.11,
+        "base": 347.94,
+        "mensal": 295.75,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 347.94,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Letras - Português e Espanhol",
@@ -4329,16 +5413,25 @@
       "id": 119,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 312.66,
+      "mensalidade": 286.79,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 347.4,
-        "mensal": 312.66,
+        "base": 337.4,
+        "mensal": 286.79,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 337.4,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Letras - Português e Inglês 2.0",
@@ -4352,16 +5445,25 @@
       "id": 120,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 303.21,
+      "mensalidade": 277.82,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 336.9,
-        "mensal": 303.21,
+        "base": 326.85,
+        "mensal": 277.82,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 326.85,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Letras - Português e Japonês",
@@ -4375,16 +5477,25 @@
       "id": 121,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 341.01,
+      "mensalidade": 313.61,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 378.9,
-        "mensal": 341.01,
+        "base": 368.95,
+        "mensal": 313.61,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 368.95,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Matemática",
@@ -4398,16 +5509,25 @@
       "id": 122,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 331.65,
+      "mensalidade": 304.67,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 368.5,
-        "mensal": 331.65,
+        "base": 358.44,
+        "mensal": 304.67,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 358.44,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Matemática - Licenciatura",
@@ -4421,16 +5541,25 @@
       "id": 123,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 331.65,
+      "mensalidade": 304.67,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 368.5,
-        "mensal": 331.65,
+        "base": 358.44,
+        "mensal": 304.67,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 358.44,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Naturologia",
@@ -4444,16 +5573,25 @@
       "id": 124,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 397.89,
+      "mensalidade": 367.31,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 442.1,
-        "mensal": 397.89,
+        "base": 432.13,
+        "mensal": 367.31,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 432.13,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Óptica e Optometria",
@@ -4467,17 +5605,25 @@
       "id": 125,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 596.97,
+      "mensalidade": 555.33,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "aulas on-line às terças, das 19h às 21h; práticas presenciais a partir do 3º semestre, aos sábados, das 14h às 17h",
-      "campus": "Tatuapé",
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 663.3,
-        "mensal": 596.97,
+        "base": 653.33,
+        "mensal": 555.33,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 653.33,
+            "percentual": 0
+          }
+        ]
       },
-      "atividades_presenciais": "Práticas presenciais no campus. Confira a unidade, o horário e o calendário da turma."
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Podologia",
@@ -4491,16 +5637,25 @@
       "id": 126,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 369.45,
+      "mensalidade": 340.44,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 410.5,
-        "mensal": 369.45,
+        "base": 400.52,
+        "mensal": 340.44,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 400.52,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Produção Audiovisual",
@@ -4514,15 +5669,24 @@
       "id": 127,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 189.45,
+      "mensalidade": 170.42,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 210.5,
-        "mensal": 189.45,
+        "base": 200.49,
+        "mensal": 170.42,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 200.49,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4537,15 +5701,24 @@
       "id": 128,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4577,16 +5750,25 @@
       "id": 130,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 312.66,
+      "mensalidade": 286.77,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 347.4,
-        "mensal": 312.66,
+        "base": 337.38,
+        "mensal": 286.77,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 337.38,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Publicidade e Propaganda",
@@ -4600,15 +5782,24 @@
       "id": 131,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 179.91,
+      "mensalidade": 161.45,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 199.9,
-        "mensal": 179.91,
+        "base": 189.94,
+        "mensal": 161.45,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 189.94,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4623,16 +5814,25 @@
       "id": 132,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 322.11,
+      "mensalidade": 295.71,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 357.9,
-        "mensal": 322.11,
+        "base": 347.9,
+        "mensal": 295.71,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 347.9,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Química - Licenciatura",
@@ -4646,16 +5846,25 @@
       "id": 133,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 322.11,
+      "mensalidade": 295.71,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 357.9,
-        "mensal": 322.11,
+        "base": 347.9,
+        "mensal": 295.71,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 347.9,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Redes de Computadores",
@@ -4669,15 +5878,24 @@
       "id": 134,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4692,15 +5910,24 @@
       "id": 135,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 208.35,
+      "mensalidade": 188.29,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 231.5,
-        "mensal": 208.35,
+        "base": 221.52,
+        "mensal": 188.29,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 221.52,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4715,15 +5942,24 @@
       "id": 136,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 179.91,
+      "mensalidade": 161.45,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 199.9,
-        "mensal": 179.91,
+        "base": 189.94,
+        "mensal": 161.45,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 189.94,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4738,15 +5974,24 @@
       "id": 137,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4761,15 +6006,24 @@
       "id": 138,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 189.45,
+      "mensalidade": 170.4,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo (produto \"Cibersegurança\") em 04/12/2026. Nomenclatura do portal atualizada em 07/12/2026: Cibersegurança → Segurança Cibernética. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 210.5,
-        "mensal": 189.45,
+        "base": 200.47,
+        "mensal": 170.4,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 200.47,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4784,15 +6038,24 @@
       "id": 139,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.46,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.4,
-        "mensal": 170.46,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4807,15 +6070,24 @@
       "id": 140,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 161.01,
+      "mensalidade": 143.55,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 178.9,
-        "mensal": 161.01,
+        "base": 168.88,
+        "mensal": 143.55,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 168.88,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4830,15 +6102,24 @@
       "id": 141,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4853,15 +6134,24 @@
       "id": 142,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4876,15 +6166,24 @@
       "id": 143,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.53,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.45,
+        "mensal": 152.53,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.45,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4899,15 +6198,24 @@
       "id": 144,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 170.55,
+      "mensalidade": 152.54,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 189.5,
-        "mensal": 170.55,
+        "base": 179.46,
+        "mensal": 152.54,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 179.46,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4922,15 +6230,24 @@
       "id": 145,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 151.56,
+      "mensalidade": 134.64,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 168.4,
-        "mensal": 151.56,
+        "base": 158.4,
+        "mensal": 134.64,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 158.4,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4945,15 +6262,24 @@
       "id": 146,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 161.01,
+      "mensalidade": 143.55,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
       "polo": "Todos os polos",
       "turno": "Flexível",
       "condicao_bwipo": {
-        "base": 178.9,
-        "mensal": 161.01,
+        "base": 168.88,
+        "mensal": 143.55,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 168.88,
+            "percentual": 0
+          }
+        ]
       }
     },
     {
@@ -4968,16 +6294,25 @@
       "id": 147,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 378.99,
+      "mensalidade": 349.45,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 421.1,
-        "mensal": 378.99,
+        "base": 411.12,
+        "mensal": 349.45,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 411.12,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     },
     {
       "curso": "Terapias Integrativas e Complementares",
@@ -4991,16 +6326,25 @@
       "id": 148,
       "nivel": "Graduação",
       "disponivel": true,
-      "mensalidade": 284.22,
+      "mensalidade": 259.94,
       "confirmacao": "Preço base, mensalidade na cota anunciada e primeira mensalidade conferidos no cadastro ativo do Bwipo em 04/12/2026. Forma de pagamento e vencimentos seguem o exercício.",
-      "turno": "A confirmar",
-      "campus": null,
+      "turno": "Consulte o calendário da turma",
       "condicao_bwipo": {
-        "base": 315.8,
-        "mensal": 284.22,
+        "base": 305.81,
+        "mensal": 259.94,
         "inicial": 49,
-        "cota": "Balcão | Comercial 10%PS/5%DS"
-      }
+        "cota": "Balcão|Comercial 15%PS/10%DS",
+        "percentual": 15,
+        "cotas": [
+          {
+            "id": "base",
+            "cota": "Valor SIAA",
+            "mensal": 305.81,
+            "percentual": 0
+          }
+        ]
+      },
+      "atividades_presenciais": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre."
     }
   ],
   "cursos_nao_ofertados": [
@@ -5042,7 +6386,7 @@
     ],
     "cancelamento": "Não há multa de cancelamento: o aluno pode cancelar pelo Portal do Aluno, inclusive antes da primeira mensalidade.",
     "turma_e_vencimentos": "Cenário da graduação: turma de fevereiro. Cenário da pós: turma de janeiro e primeira mensalidade em 25/01. Consulte as condições do negócio no Portal antes de enviá-las. Acesso à plataforma em até 48 horas após a matrícula.",
-    "referencia_bwipo": "Nas ofertas com condicao_bwipo, a cobrança imediata é anunciada como primeira mensalidade. A mensalidade de referência é a cota anunciada. Onde o cadastro não documenta vencimentos, regem o exercício simulado. Os produtos sem condicao_bwipo usam as condições fictícias do exercício, quando preenchidas."
+    "referencia_bwipo": "Nas ofertas com condicao_bwipo, a cobrança imediata é anunciada como primeira mensalidade. A mensalidade de referência é a cota anunciada. Onde o cadastro não documenta vencimentos, regem o exercício simulado. Os produtos sem condicao_bwipo usam as condições fictícias do exercício, quando preenchidas. Valores e cotas do catálogo revisados por leitura das fichas do Bwipo em 14/12/2026. Quando o nome da cota tiver um percentual diferente do campo Desconto, valem o percentual e o valor registrados nos campos da ficha."
   },
   "ingresso": {
     "formas": [
@@ -5278,7 +6622,7 @@
       "Leitura de 20 conversas ganhas (nov–dez/2026), anonimizada: só padrões, nenhum dado pessoal.",
       "Abertura: modelo automático de boas-vindas (\"vi que você tem interesse...\") com botões; o consultor se apresenta e pergunta o curso.",
       "Apresentação: card do curso (grau • modalidade • semestres), grade em PDF e muitas explicações por áudio, sempre conferindo \"conseguiu entender? posso prosseguir?\".",
-      "Semipresencial: o consultor explica que o curso era 100% EAD e virou semipresencial por exigência recente do MEC; em vários cursos as conversas dizem que é 100% EAD até agosto de 2027 e depois começam os encontros no campus.",
+      "Semipresencial: os contatos costumam perguntar sobre a rotina e o local. Na referência atual do simulador, explique que o comparecimento ao polo é obrigatório a partir do 2º semestre.",
       "Ingresso: formulário + provinha on-line (link de 30 min, 25 questões) ou print da nota do ENEM; quem está no trabalho faz a prova mais tarde e o consultor retoma.",
       "Fechamento: \"Então, ficou assim:\" (curso, duração, turma de fevereiro, mensalidade, bolsa) → \"autorizo\" → primeira mensalidade por Pix copia e cola (vale ~15 min; reenviar se expirar) ou cartão → RGM → time acadêmico ajuda no primeiro acesso.",
       "Documento: foto do RG/CNH; se o aluno não mandar, a matrícula pode seguir e o documento vem depois.",
@@ -5303,7 +6647,7 @@
       "Para a matrícula: formulário + foto do RG ou CNH (pode ser o documento digital).",
       "Ingresso fora do início do semestre não gera cobrança retroativa.",
       "EAD: o curso vale em todos os polos; o aluno escolhe o polo mais perto.",
-      "Semipresencial: encontros práticos no CAMPUS (não no polo); em vários cursos (ex.: Pedagogia) campus e horário ainda serão divulgados.",
+      "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre.",
       "Radiologia e Zootecnia não são ofertadas (Radiologia foi descontinuada em dez/2026).",
       "ADS, Administração e Ciências Contábeis são só EAD (não há versão semipresencial)."
     ],
@@ -5318,7 +6662,8 @@
       "Prometer aprovação no vestibular.",
       "Insistir repetidamente depois que o aluno pediu para deixar para depois.",
       "Ofertar Enfermagem a quem vai começar agora (no site, só para retorno ou transferência), Psicologia ou Direito.",
-      "Afirmar campus ou horário de semipresencial que ainda não foi definido.",
+      "Afirmar datas e horários dos encontros do semipresencial sem consultar o calendário da turma.",
+      "Dizer que os encontros do semipresencial são opcionais, acontecem em campus ou começam em outro semestre.",
       "Oferecer condição ou desconto da Black Friday (campanha já encerrada).",
       "Informar primeira mensalidade de R$ 20 na graduação ou R$ 49 na pós (valores antigos).",
       "Dizer que Radiologia ou Zootecnia são ofertadas.",
@@ -5329,8 +6674,8 @@
   },
   "locais": {
     "ead": "O curso EAD vale para todos os polos: o aluno escolhe o polo mais conveniente.",
-    "semipresencial": "Os encontros presenciais do semipresencial acontecem no CAMPUS, não no polo. Em vários cursos (ex.: Pedagogia) o campus e o horário ainda não foram definidos: o consultor informa que serão divulgados, sem inventar.",
-    "cursos_com_local_definido": "Modelos 4.0 conferidos no Bwipo: Agronomia, Arquitetura e Urbanismo, Biomedicina, Engenharia Ambiental, Engenharia Civil, Engenharia de Produção, Engenharia Elétrica, Engenharia Mecânica, Engenharia Mecatrônica, Estética e Cosmética, Farmácia, Fisioterapia, Fonoaudiologia, Gerontologia, Nutrição, Óptica e Optometria. Gerontologia tem previsão para o início das práticas, com campus e horário a confirmar."
+    "semipresencial": "No semipresencial, o aluno deve comparecer ao polo para os encontros presenciais a partir do 2º semestre. Confirme o polo e o calendário da turma.",
+    "cursos_com_local_definido": "Consulte o polo vinculado à inscrição e o calendário da turma antes de confirmar datas e horários."
   },
   "catalogo_publico": {
     "fonte": "https://cursos.cruzeirodosulvirtual.com.br/graduacao",

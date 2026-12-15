@@ -25,7 +25,7 @@ class NossosPolos(unittest.TestCase):
 
     def test_lista_na_base(self):
         self.assertEqual({p['nome'] for p in KB['polos']}, NOSSOS)
-        self.assertEqual(KB['versao'], 'KB-V25-1.19')
+        self.assertEqual(KB['versao'], 'KB-V25-1.20')
 
     def test_graduacoes_disponiveis_tem_preco(self):
         # Nenhuma graduação disponível fica "a consultar": todas têm a condição do Bwipo.
@@ -33,7 +33,7 @@ class NossosPolos(unittest.TestCase):
                      if o.get('disponivel') and o.get('nivel') != 'Pós-graduação' and o.get('mensalidade') is None]
         self.assertEqual(pendentes, [])
         bio = next(o for o in KB['catalogo'] if o['id'] == 50)
-        self.assertEqual((bio['condicao_bwipo']['base'], bio['mensalidade'], bio['condicao_bwipo']['inicial']), (379.0, 341.1, 49))
+        self.assertEqual((bio['condicao_bwipo']['base'], bio['mensalidade'], bio['condicao_bwipo']['inicial']), (368.95, 313.61, 49))
         self.assertFalse(next(o for o in KB['catalogo'] if o['id'] == 129)['disponivel'])  # sem produto no Bwipo
 
     def test_proposta_exige_produto_vinculado(self):

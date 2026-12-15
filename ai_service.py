@@ -273,9 +273,9 @@ def similar(a, b):
 FACT_TOPICS = ('preco', 'taxa', 'duracao', 'reconhecimento')
 HINT_TOPICS = ('preco', 'taxa', 'duracao', 'reconhecimento', 'inicio', 'polo', 'horario', 'documentos', 'pagamento', 'bolsa', 'acesso')
 def local_of(o):
-    """V25.9: EAD vale em todos os polos; semipresencial é no campus (ou 'a definir')."""
+    """V25.9: Local de referência da oferta, com o polo da turma para semipresencial."""
     if o.get('modalidade') == 'EAD': return 'todos os polos (o aluno escolhe)'
-    if o.get('modalidade') == 'Semipresencial': return 'campus %s' % (o.get('campus') or 'a definir (será divulgado)')
+    if o.get('modalidade') == 'Semipresencial': return 'polo da turma (encontros presenciais obrigatórios a partir do 2º semestre)'
     return o.get('polo') or '-'
 
 def explained_topics(transcript, table=None):
@@ -610,7 +610,7 @@ class AIService:
             'Turmas: graduação entra na turma de fevereiro; pós-graduação/MBA entra na turma de janeiro.'
         ing, flux = kb.get('ingresso', {}), kb.get('fluxo_matricula', {})
         return '\n'.join(['Cursos vistos no site (sem preços):'] + cat + [
-            'Modalidades: graduação EAD ou semipresencial; pós-graduação/MBA EAD. Licenciaturas (como Pedagogia, Letras, Educação Física) e cursos da saúde não existem 100% EAD: são semipresenciais, com encontros no campus (em vários cursos o campus e o horário ainda vão ser divulgados). Cursos EAD valem em qualquer polo.',
+            'Modalidades: graduação EAD ou semipresencial; pós-graduação/MBA EAD. Licenciaturas (como Pedagogia, Letras, Educação Física) e cursos da saúde não existem 100% EAD: são semipresenciais, com encontros presenciais obrigatórios no polo da turma a partir do 2º semestre. Cursos EAD valem em qualquer polo.',
             'A grade (disciplinas) de cada curso aparece no site resumida; a completa o consultor pode enviar.',
             'Ingresso: vestibular on-line de 25 questões (rápido, pode consultar), nota do ENEM dos últimos 10 anos ou análise de documentos; quem não passa no vestibular pode fazer redação. Quem se matricula agora na graduação entra na turma de fevereiro; na pós-graduação, na turma de janeiro. Ninguém paga meses anteriores ao ingresso.',
             turma_txt,
@@ -624,10 +624,16 @@ class AIService:
                 commercial = o.get('condicao_bwipo')
                 if commercial:
                     price = f"Bwipo: base R$ {commercial['base']}, R$ {commercial['mensal']} pela cota {commercial['cota']}, primeira mensalidade imediata R$ {commercial['inicial']}"
+                    if commercial.get('percentual') is not None:
+                        price += f", desconto cadastrado de {commercial['percentual']}%"
                     if commercial.get('parcelas'):
                         price += f", {commercial['parcelas']} parcelas anunciadas"
                     for option in commercial.get('cotas') or []:
                         price += f"; {option['cota']}: R$ {option['mensal']}"
+                        if option.get('percentual') is not None:
+                            price += f", desconto cadastrado de {option['percentual']}%"
+                        if option.get('parcelas'):
+                            price += f", {option['parcelas']} parcelas anunciadas"
                 else:
                     monthly = ('R$ %s (simulada)' % o['mensalidade']) if o.get('mensalidade') is not None else 'a consultar'
                     price = f"mensalidade {monthly}, primeira mensalidade simulada R$ {self._fee(o)}"
