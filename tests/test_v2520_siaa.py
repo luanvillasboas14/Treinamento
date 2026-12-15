@@ -22,8 +22,9 @@ class AbaSiaa(unittest.TestCase):
 
     def test_entrada_pede_cpf_e_nao_polo(self):
         self.assertIn("if(!found)return `<div class=\"chat-extra siaa\"><div class=\"siaa-modal\"", HTML)
-        self.assertNotIn('Seleção do Polo', HTML)
+        # V25.28: a entrada do SIAA continua pedindo o CPF; a seleção do polo só aparece no cadastro em campanhas, como no sistema real.
         self.assertNotIn('siaaPolo', HTML)
+        self.assertLess(HTML.index('Identificação do candidato'), HTML.index('Seleção do Polo'))
 
     def test_formularios_e_acoes(self):
         for form in ('siaa-cpf', 'siaa-caf', 'siaa-camp'):
