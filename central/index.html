@@ -8,7 +8,7 @@
 @media print{#view-proposal.active #proposal-content>.card:first-child{display:none!important}body:has(#view-proposal.active) .topbar,body:has(#view-proposal.active) footer{display:none!important}.proposal-paper .copy-preview{max-height:none;overflow:visible;border:none;background:white;font-size:14px}.data-preview{max-height:none!important;overflow:visible!important}.tag{white-space:normal}}
 
 .context{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.context .courseField{grid-column:auto}.context .field{min-width:0}.price-range{font-size:13px;color:var(--muted)}.objection-intro{margin-bottom:14px}.grade-file{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f5f7fb}.grade-file strong{overflow-wrap:anywhere}.compact-list{padding-left:20px;margin:8px 0}.objection-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.objection-action{margin-top:10px}.comparison-kpi .kpi strong{font-size:clamp(19px,2.1vw,26px)}@media(max-width:760px){.context{grid-template-columns:1fr}.context .courseField{grid-column:1/-1}}
-</style><style>.tr-top{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.tr-top .btn{margin-top:0}.tr-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tr-notas{display:flex;gap:6px;margin:6px 0 10px}.btn.on{background:#264575;color:#fff}.tr-pratica,.tr-form,.tr-item,.tr-top{margin-bottom:15px}.tr-pratica textarea,.tr-form textarea,.tr-form input,.tr-form select{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px}.tr-modelo{margin:12px 0;padding:12px;background:var(--mint);border-radius:10px}.tr-item h3{margin:9px 0}.tr-top input{padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}.tr-top2{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.tr-top2 input{padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}.tr-sup{margin-bottom:15px}@media(max-width:700px){.tr-top{grid-template-columns:1fr}}</style></head><body><div class="shell">
+</style><style>.tr-top{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}.tr-top .btn{margin-top:0}.tr-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tr-notas{display:flex;gap:6px;margin:6px 0 10px}.btn.on{background:#264575;color:#fff}.tr-pratica,.tr-form,.tr-item,.tr-top{margin-bottom:15px}.tr-pratica textarea,.tr-form textarea,.tr-form input,.tr-form select{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px}.tr-modelo{margin:12px 0;padding:12px;background:var(--mint);border-radius:10px}.tr-item h3{margin:9px 0}.tr-top input{padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}.tr-top2{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.tr-top2 input{padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}.tr-sup{margin-bottom:15px}@media(max-width:700px){.tr-top{grid-template-columns:1fr}}</style></head><body><div class="shell">
 <aside class="sidebar">
   <div class="brand"><div class="mark" aria-hidden="true">E</div><div><strong>EDUIT</strong><small>Inteligência Comercial</small></div></div>
   <nav aria-label="Menu principal">
@@ -339,7 +339,7 @@ if(typeof document!=='undefined')init();
 </script><script>
 /* ===== Aba Treinamento (API /api/central/treino, banco SQLite do próprio servidor) ===== */
 (function () {
-  const CK = 'central_codigo', NM = 'central_treino_consultor', AD = 'central_admin';
+  const NM = 'central_treino_consultor', AD = 'central_admin';
   const T = { itens: [], pratica: null, editando: null, aviso: '', fc: '', fk: '' };
   const root = () => document.getElementById('training-content');
   const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* privado */ } } };
@@ -355,7 +355,7 @@ if(typeof document!=='undefined')init();
 
   async function api(metodo, caminho, corpo, admin) {
     const h = { 'Content-Type': 'application/json' };
-    if (admin) h['X-Central-Admin'] = ss.get(AD); else h['X-Central-Code'] = ls.get(CK);
+    if (admin) h['X-Central-Admin'] = ss.get(AD);
     const r = await fetch('/api/central/' + caminho, { method: metodo, headers: h, body: corpo === undefined ? undefined : (typeof corpo === 'string' ? corpo : JSON.stringify(corpo)) });
     let j = null; try { j = await r.json(); } catch (e) { /* sem corpo */ }
     if (!r.ok) throw new Error((j && j.erro) || ('Erro ' + r.status));
@@ -364,7 +364,6 @@ if(typeof document!=='undefined')init();
 
   async function carregar() {
     T.aviso = '';
-    if (!ls.get(CK)) { T.itens = []; T.aviso = 'Digite o código de acesso da Central para carregar os itens.'; return; }
     try { T.itens = await api('GET', 'treino/itens'); }
     catch (e) { T.itens = []; T.aviso = e.message === 'Failed to fetch' ? 'Servidor não encontrado. Abra a Central pelo endereço do Easypanel (/central).' : e.message; }
   }
@@ -374,17 +373,12 @@ if(typeof document!=='undefined')init();
   const supervisor = () => !!ss.get(AD);
 
   function cabecalho() {
-    const cod = el('input', { type: 'password', id: 'tr-codigo', placeholder: 'Código de acesso', autocomplete: 'off', value: ls.get(CK) });
-    const nome = el('input', { type: 'text', id: 'tr-nome', placeholder: 'Seu nome', value: ls.get(NM), maxlength: '60' });
+    const nome = el('input', { type: 'text', id: 'tr-nome', placeholder: 'Seu nome (aparece no ranking)', value: ls.get(NM), maxlength: '60' });
+    nome.addEventListener('change', () => ls.set(NM, nome.value.trim()));
     return el('div', { class: 'card tr-top no-print' },
       el('div', { class: 'field' }, el('label', { for: 'tr-nome' }, 'Consultor'), nome),
-      el('div', { class: 'field' }, el('label', { for: 'tr-codigo' }, 'Código de acesso da Central'), cod),
-      el('button', { class: 'btn', onclick: async () => {
-        ls.set(CK, cod.value.trim()); ls.set(NM, nome.value.trim());
-        await carregar(); desenhar();
-      } }, 'Entrar / atualizar'));
+      el('button', { class: 'btn', onclick: async () => { ls.set(NM, nome.value.trim()); toast('Nome salvo.'); await carregar(); desenhar(); } }, 'Salvar nome'));
   }
-
   function painelSupervisor() {
     if (!supervisor()) {
       const s = el('input', { type: 'password', id: 'tr-senha', placeholder: 'Senha do supervisor', autocomplete: 'off' });
@@ -426,7 +420,7 @@ if(typeof document!=='undefined')init();
 
   async function salvarPratica() {
     const nome = (ls.get(NM) || '').trim();
-    if (!nome) { toast('Informe o seu nome em "Consultor" e clique em Entrar.'); return; }
+    if (!nome) { toast('Informe o seu nome em "Consultor" e clique em Salvar nome.'); return; }
     try { await api('POST', 'treino/praticas', { item_id: T.pratica.item.id, consultor: nome, nota: T.pratica.nota }); toast('Prática registrada.'); T.pratica = null; await carregar(); desenhar(); }
     catch (e) { toast(e.message); }
   }
@@ -473,7 +467,7 @@ if(typeof document!=='undefined')init();
   }
 
   async function ranking() {
-    if (!ls.get(CK) || T.aviso) return null;
+    if (T.aviso) return null;
     try {
       const r = await api('GET', 'treino/ranking'); if (!r.length) return null;
       return el('div', { class: 'card' }, el('h3', {}, 'Quem mais praticou'), el('ol', {}, r.slice(0, 10).map(x => el('li', {}, x.consultor + ': ' + x.praticas + ' prática(s), média ' + x.media))));

@@ -1,17 +1,15 @@
 """Central de Inteligência Comercial: API da aba Treinamento (SQLite, só biblioteca padrão).
 
 Rotas (todas em /api/central/):
-  GET  status                    público: diz se o código de acesso está definido
-  GET  treino/itens              exige código: lista perguntas/objeções com média das práticas
+  GET  status                    público
+  GET  treino/itens              público: lista perguntas/objeções com média das práticas
+  POST treino/praticas           público: registra uma prática (nota 1 a 5)
+  GET  treino/ranking            público: quem mais praticou
   POST treino/itens              exige senha do supervisor: cria item
   PUT/DELETE treino/itens/<id>   exige senha do supervisor: edita / exclui
-  POST treino/praticas           exige código: registra uma prática (nota 1 a 5)
-  GET  treino/ranking            exige código: quem mais praticou
 
-Código de acesso dos consultores: variável CENTRAL_CODE (ou, se vazia, AI_ACCESS_CODE).
-Sem nenhuma das duas, o Treinamento fica fechado para todos. A página /central e os preços estáticos são públicos.
-Senha do supervisor: SUPERVISOR_PASSWORD (a mesma do painel do supervisor).
-"""
+Senha do supervisor: SUPERVISOR_PASSWORD (a mesma do painel do supervisor), enviada no cabeçalho X-Central-Admin.
+Tentativas erradas da senha repetidas (10 em 5 minutos, por IP) bloqueiam o IP por 5 minutos."""
 import hmac, json, os, re, sqlite3, time
 from pathlib import Path
 
@@ -50,10 +48,6 @@ def init(db):
         db.executemany('INSERT INTO central_treino_itens (concorrente,categoria,pergunta,resposta,cuidado) VALUES (?,?,?,?,?)', SEMENTES)
 
 
-def _codigo():
-    return (os.getenv('CENTRAL_CODE', '') or os.getenv('AI_ACCESS_CODE', '')).strip()
-
-
 def _igual(a, b):
     return hmac.compare_digest(str(a).encode(), str(b).encode())
 
@@ -63,19 +57,6 @@ def _bloqueado(ip):
     lst = [t for t in _falhas.get(ip, []) if agora - t < 300]
     _falhas[ip] = lst
     return len(lst) >= 10
-
-
-def _codigo_ok(headers, ip):
-    """True se o cabeçalho X-Central-Code bate. Falhas repetidas do mesmo IP são bloqueadas por 5 minutos."""
-    cod = _codigo()
-    if not cod:
-        return False, (503, {'erro': 'Treinamento fechado: defina CENTRAL_CODE no ambiente do servidor.'})
-    if _bloqueado(ip):
-        return False, (429, {'erro': 'Muitas tentativas. Aguarde alguns minutos.'})
-    if not _igual(headers.get('X-Central-Code', ''), cod):
-        _falhas.setdefault(ip, []).append(time.time())
-        return False, (401, {'erro': 'Código de acesso inválido'})
-    return True, None
 
 
 def _admin_ok(headers, ip, senha):
@@ -110,17 +91,17 @@ def handle(method, path, headers, body, db_path, senha_supervisor, ip):
         return None
     rota = path[len('/api/central/'):].strip('/')
     if rota == 'status' and method == 'GET':
-        return 200, {'codigoDefinido': bool(_codigo())}
+        return 200, {'ok': True}
 
     if not rota.startswith('treino/'):
         return 404, {'erro': 'Rota não encontrada'}
     sub = rota[len('treino/'):]
 
-    # práticas e leitura: código dos consultores; criar/editar/excluir itens: senha do supervisor
-    escreve_item = sub.startswith('itens') and method in ('POST', 'PUT', 'DELETE')
-    ok, err = _admin_ok(headers, ip, senha_supervisor) if escreve_item else _codigo_ok(headers, ip)
-    if not ok:
-        return err
+    # ler e praticar: aberto; criar/editar/excluir itens: senha do supervisor
+    if sub.startswith('itens') and method in ('POST', 'PUT', 'DELETE'):
+        ok, err = _admin_ok(headers, ip, senha_supervisor)
+        if not ok:
+            return err
     with sqlite3.connect(db_path) as db:
         if sub == 'itens' and method == 'GET':
             cur = db.execute('''SELECT i.id,i.concorrente,i.categoria,i.pergunta,i.resposta,i.cuidado,
