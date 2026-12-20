@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 ROOT=Path(__file__).resolve().parent
 if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))  # python -I (testes) não põe a pasta do script no caminho
-import trilha
+import trilha, central
 DB=Path(os.getenv('BWIPO_DB',str(ROOT/'dados'/'resultados.sqlite3')))
 AI_DB=Path(os.getenv('BWIPO_AI_DB',str(DB.parent/'ia.sqlite3')))
 PASSWORD=os.getenv('SUPERVISOR_PASSWORD','')
@@ -25,7 +25,7 @@ with sqlite3.connect(DB) as db:
     db.execute('CREATE TABLE IF NOT EXISTS attempts (id TEXT PRIMARY KEY, data TEXT NOT NULL, received TEXT NOT NULL)')
     db.execute('CREATE TABLE IF NOT EXISTS feedback_releases (attempt_id TEXT PRIMARY KEY, released_at TEXT NOT NULL)')
     db.execute('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
-    trilha.init(db)
+    trilha.init(db); central.init(db)
     # V25.15 (A3): segredo para assinar as tentativas da Avaliação 03. Pode vir de RESULTS_SECRET; senão é gerado e guardado no banco.
     _row=db.execute("SELECT value FROM settings WHERE key='results_secret'").fetchone()
     if not _row: db.execute("INSERT INTO settings VALUES ('results_secret',?)",(secrets.token_hex(32),)); _row=db.execute("SELECT value FROM settings WHERE key='results_secret'").fetchone()
@@ -68,7 +68,8 @@ try:
 except Exception as e:  # a plataforma continua disponível no modo offline
     AI=None; print(f'IA indisponível ({type(e).__name__}: {e}). Avaliação 03 seguirá apenas no modo offline.',file=sys.stderr,flush=True)
 PUBLIC={'/':'index.html','/index.html':'index.html','/01_conhecimentos_gerais.html':'01_conhecimentos_gerais.html','/02_situacoes_e_filas.html':'02_situacoes_e_filas.html','/03_simulacoes_completas.html':'03_simulacoes_completas.html','/04_gestao_de_filas.html':'04_gestao_de_filas.html','/results.js':'results.js',
-        '/trilha':'trilha/index.html','/trilha/':'trilha/index.html','/trilha/index.html':'trilha/index.html','/trilha/app.js':'trilha/app.js','/trilha/data.js':'trilha/data.js','/trilha/products.js':'trilha/products.js'}
+        '/trilha':'trilha/index.html','/trilha/':'trilha/index.html','/trilha/index.html':'trilha/index.html','/trilha/app.js':'trilha/app.js','/trilha/data.js':'trilha/data.js','/trilha/products.js':'trilha/products.js',
+        '/central':'central/index.html','/central/':'central/index.html','/central/index.html':'central/index.html'}
 class Handler(BaseHTTPRequestHandler):
     server_version='Bwipo'; sys_version=''
     def log_message(self, fmt, *args):  # não registra corpo nem cabeçalhos
@@ -107,8 +108,24 @@ class Handler(BaseHTTPRequestHandler):
     def ai(self, method, path, body=b''):
         if AI is None: return self.reply(503 if path!='/api/ai/status' else 200,{'available':False,'provider':'off','ok':False,'error':'IA indisponível neste servidor.','code':'ia_desativada'})
         status,data=AI.handle(method,path,body,self.client_ip()); return self.reply(status,data)
+    def central_api(self, method):
+        """Central de Inteligência Comercial (central.py): preços privados do CRM e aba Treinamento."""
+        try: size=int(self.headers.get('Content-Length','0'))
+        except ValueError: size=0
+        if size<0 or size>central.MAX_DADOS: return self.reply(413,{'erro':'Tamanho inválido'})
+        if method!='GET' and not self.same_origin_json(): return
+        out=central.handle(method,self.path.split('?',1)[0],self.headers,self.rfile.read(size) if size else b'',DB,PASSWORD,self.client_ip())
+        if out is None: return self.reply(404,{'error':'Não encontrado'})
+        return self.reply(*out)
+    def do_PUT(self):
+        if self.path.startswith('/api/central/'): return self.central_api('PUT')
+        self.reply(404,{'error':'Não encontrado'})
+    def do_DELETE(self):
+        if self.path.startswith('/api/central/'): return self.central_api('DELETE')
+        self.reply(404,{'error':'Não encontrado'})
     def do_GET(self):
         path=self.path.split('?',1)[0]
+        if path.startswith('/api/central/'): return self.central_api('GET')
         if path.startswith('/api/ai/'): return self.ai('GET',path)
         if path in PUBLIC:
             f=ROOT/PUBLIC[path]; return self.reply(200,f.read_bytes(),'application/javascript; charset=utf-8' if f.suffix=='.js' else 'text/html; charset=utf-8')
@@ -134,6 +151,7 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(404,{'error':'Não encontrado'})
     def do_POST(self):
         path=self.path.split('?',1)[0]
+        if path.startswith('/api/central/'): return self.central_api('POST')
         if path.startswith('/api/ai/'):
             try: size=int(self.headers.get('Content-Length','0'))
             except ValueError: size=0
