@@ -29,13 +29,8 @@ _trava = threading.Lock()
 
 
 def carregar_env():
-    f = RAIZ / '.env'
-    if not f.exists():
-        return
-    for linha in f.read_text(encoding='utf-8', errors='replace').splitlines():
-        m = re.match(r'\s*(OPENAI_API_KEY|OPENAI_MODEL)\s*=\s*(.+)$', linha)
-        if m and not os.environ.get(m.group(1)):
-            os.environ[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+    """Desativado: este script não lê mais a chave da OpenAI (.env)."""
+    return
 
 
 def norm(s):
@@ -225,6 +220,8 @@ def main():
     ap.add_argument('--so', type=int, default=0, help='limita o número de buscas (teste)')
     ap.add_argument('--todos', action='store_true', help='pesquisa todos os cursos do catálogo que ainda não foram pesquisados (acrescenta ao arquivo existente)')
     a = ap.parse_args()
+    if not a.mock and a.fase in ('busca', 'busca2', 'comparar', 'tudo'):
+        sys.exit('Bloqueado: por decisão do supervisor, a OpenAI NÃO é usada para pesquisar. Use --mock apenas para teste; a pesquisa é feita pela sessão do Claude.')
     carregar_env()
     if a.mock:
         os.environ['AI_PROVIDER'] = 'mock'

@@ -19,7 +19,7 @@ Roda dentro do mesmo serviço do Treinamento (`server.py`), sem serviço novo, s
 A aba Quebra de objecoes tem uma caixa onde o consultor cola a objecao do aluno e a IA devolve a resposta ideal, a virada para a Cruzeiro, o fechamento e o que evitar. Cada cartao tambem tem o botao Melhorar com IA.
 
 - Rotas: GET /api/central/ia/status e POST /api/central/ia/responder (corpo JSON: objecao, canal, contexto, rascunho).
-- Usa a mesma chave e modelo da plataforma (OPENAI_API_KEY, OPENAI_MODEL, AI_PROVIDER). Com AI_PROVIDER=off a caixa avisa que a IA esta desativada.
+- Usa a mesma chave da plataforma (OPENAI_API_KEY, AI_PROVIDER), mas o modelo e sempre o luna (CENTRAL_IA_MODELO, padrao luna); OPENAI_MODEL nao vale para a Central. A OpenAI nao e usada para pesquisar dados; scripts/pesquisar_grades.py so roda com --mock. Com AI_PROVIDER=off a caixa avisa que a IA esta desativada.
 - Protecoes: limite por IP (6 por minuto, 40 por hora), limite diario geral (CENTRAL_IA_LIMITE_DIA, padrao 400), codigo opcional (CENTRAL_IA_CODIGO no cabecalho X-Central-Ia), a objecao vai como dado (nao como instrucao) e a resposta passa por uma checagem de promessas proibidas (preco que nao muda, 100% on-line, 1a mensalidade gratis como certeza).
 - Testes: tests/test_central_ia.py.
 
@@ -46,3 +46,7 @@ Com GOOGLE_PLACES_API_KEY definida, a aba busca o outro polo pela API oficial do
 ### Grades pesquisadas e ja comparadas (21/12/2026)
 
 O robo scripts/pesquisar_grades.py pesquisou na internet (pesquisa web da OpenAI) a matriz de 10 cursos EAD na Cruzeiro e em 9 concorrentes, abriu a pagina citada (respeitando robots.txt) e mediu quantas disciplinas aparecem nela: so ficam as grades com 6+ disciplinas e pelo menos 30% de cobertura na pagina (cobertura >= 50% aparece como "conferido na pagina de origem"). O resultado fica em central/grades_pesquisadas.json e embutido no index.html (marcadores /*GRADES_PESQ*/). Para cada par Cruzeiro x concorrente com as duas grades existe uma "Comparacao pronta" feita pela IA, mostrada na aba Comparador de grades. Resultado (21/12/2026): 66 cursos EAD pesquisados em 10 faculdades; 281 de 660 grades aceitas (24 da Cruzeiro) e 102 comparacoes prontas. 4 grades foram descartadas por serem de outro curso/nivel (UniCesumar Analise de Dados e Producao Audiovisual, FMU Criminologia, Estacio Seguranca Cibernetica). As 67 comparacoes dos cursos alem dos 10 primeiros foram escritas por Claude (nao pela OpenAI, cujo saldo acabou) so a partir das listas de disciplinas, e os temas citados foram filtrados para existirem nas listas. Para atualizar: python -I scripts/pesquisar_grades.py (fases busca, busca2, comparar, embutir). Sem grade pesquisada, o botao Buscar a grade na internet continua valendo.
+
+### Precos dos concorrentes: sem IA dentro da ferramenta
+
+O monitor semanal de precos (central_monitor.py) so compara as paginas fixas e avisa quando muda; o resumo da mudanca e texto simples, sem OpenAI. A pesquisa e a atualizacao semanal dos precos das outras faculdades sao feitas pela sessao do Claude (tarefa agendada central-eduit-precos-semanal, segundas 9h, agentes Haiku), que altera o index.html e deixa o commit e push para o supervisor. A chave da OpenAI nao e usada para pesquisar.
