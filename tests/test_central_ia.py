@@ -77,6 +77,27 @@ class CentralIA(unittest.TestCase):
         st, d = self.chama()
         self.assertEqual(st, 503); self.assertNotIn('sk-', json.dumps(d))
 
+    def test_mensagens_separam_credito_de_limite(self):
+        for cod, trecho in (('sem_creditos', 'sem créditos'), ('limite', 'não é falta de crédito'), ('modelo', 'OPENAI_MODEL')):
+            def falha(p, c=cod): raise RuntimeError(c)
+            central._transporte = falha
+            st, d = self.chama(); self.assertEqual(st, 503); self.assertIn(trecho, d['erro'])
+
+    def test_http_429_de_limite_nao_vira_sem_credito(self):
+        import io, urllib.error, urllib.request
+        def abre(corpo):
+            def f(req, timeout=0): raise urllib.error.HTTPError('u', 429, 'x', {}, io.BytesIO(json.dumps(corpo).encode()))
+            return f
+        cfg = central._ia_cfg(); velho = urllib.request.urlopen
+        try:
+            urllib.request.urlopen = abre({'error': {'message': 'Rate limit reached for requests', 'type': 'requests', 'code': 'rate_limit_exceeded'}})
+            with self.assertRaises(RuntimeError) as c1: central._ia_http(cfg, {})
+            urllib.request.urlopen = abre({'error': {'message': 'You exceeded your current quota', 'type': 'insufficient_quota', 'code': 'insufficient_quota'}})
+            with self.assertRaises(RuntimeError) as c2: central._ia_http(cfg, {})
+        finally:
+            urllib.request.urlopen = velho
+        self.assertEqual(str(c1.exception), 'limite'); self.assertEqual(str(c2.exception), 'sem_creditos')
+
     def test_status(self):
         self.assertEqual(central.handle('GET', '/api/central/ia/status', {}, b'', ':memory:', 'x', 'i'), (200, {'disponivel': True}))
 

@@ -10,7 +10,7 @@ Rotas (todas em /api/central/):
 
 Senha do supervisor: SUPERVISOR_PASSWORD (a mesma do painel do supervisor), enviada no cabeçalho X-Central-Admin.
 Tentativas erradas da senha repetidas (10 em 5 minutos, por IP) bloqueiam o IP por 5 minutos."""
-import hmac, json, os, re, sqlite3, time
+import hmac, json, os, re, sqlite3, sys, time
 from pathlib import Path
 
 MAX_DADOS = 100_000
@@ -167,10 +167,19 @@ def _ia_http(cfg, payload):
         with urllib.request.urlopen(req, timeout=cfg.timeout) as r:
             return json.loads(r.read().decode('utf-8'))
     except urllib.error.HTTPError as e:
+        detalhe, tipo = '', ''
+        try:
+            err = json.loads(e.read().decode('utf-8')).get('error', {})
+            detalhe, tipo = str(err.get('message', ''))[:200], str(err.get('code') or err.get('type') or '')
+        except Exception:
+            pass
+        print('Central IA: OpenAI respondeu %d (%s) %s' % (e.code, tipo, detalhe), file=sys.stderr, flush=True)  # nunca imprime a chave
         if e.code in (401, 403):
             raise RuntimeError('chave')
         if e.code == 429:
-            raise RuntimeError('creditos_ou_limite')
+            raise RuntimeError('sem_creditos' if ('quota' in tipo.lower() or 'quota' in detalhe.lower() or 'billing' in detalhe.lower()) else 'limite')
+        if e.code in (400, 404):
+            raise RuntimeError('modelo')
         raise RuntimeError('http_%d' % e.code)
     except (socket.timeout, TimeoutError):
         raise RuntimeError('timeout')
@@ -230,7 +239,9 @@ def _ia_responder(body, headers, ip):
             saida = json.loads((ch.get('message') or {}).get('content') or '')
         except RuntimeError as e:
             msgs = {'chave': 'A chave da IA do servidor foi recusada. Avise o supervisor.',
-                    'creditos_ou_limite': 'A IA está sem créditos ou no limite. Avise o supervisor.',
+                    'sem_creditos': 'A conta da OpenAI está sem créditos. Avise o supervisor.',
+                    'limite': 'A OpenAI limitou as chamadas por alguns instantes (limite de uso por minuto, não é falta de crédito). Tente de novo em 30 segundos.',
+                    'modelo': 'A OpenAI recusou o pedido: o modelo configurado (OPENAI_MODEL) pode não existir ou não estar liberado para esta chave. Avise o supervisor.',
                     'timeout': 'A IA demorou para responder. Tente de novo.'}
             return 503, {'erro': msgs.get(str(e), 'A IA está indisponível agora. Tente de novo em instantes.')}
         except ValueError:
