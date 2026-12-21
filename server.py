@@ -67,7 +67,7 @@ try:
     st=AI.status(); print(f"IA: provedor={st['provider']} modelo={st['model']} base={st['knowledgeVersion']}",flush=True)
 except Exception as e:  # a plataforma continua disponível no modo offline
     AI=None; print(f'IA indisponível ({type(e).__name__}: {e}). Avaliação 03 seguirá apenas no modo offline.',file=sys.stderr,flush=True)
-PUBLIC={'/':'index.html','/index.html':'index.html','/01_conhecimentos_gerais.html':'01_conhecimentos_gerais.html','/02_situacoes_e_filas.html':'02_situacoes_e_filas.html','/03_simulacoes_completas.html':'03_simulacoes_completas.html','/04_gestao_de_filas.html':'04_gestao_de_filas.html','/results.js':'results.js',
+PUBLIC={'/':'central/index.html','/index.html':'index.html','/01_conhecimentos_gerais.html':'01_conhecimentos_gerais.html','/02_situacoes_e_filas.html':'02_situacoes_e_filas.html','/03_simulacoes_completas.html':'03_simulacoes_completas.html','/04_gestao_de_filas.html':'04_gestao_de_filas.html','/results.js':'results.js',
         '/trilha':'trilha/index.html','/trilha/':'trilha/index.html','/trilha/index.html':'trilha/index.html','/trilha/app.js':'trilha/app.js','/trilha/data.js':'trilha/data.js','/trilha/products.js':'trilha/products.js',
         '/central':'central/index.html','/central/':'central/index.html','/central/index.html':'central/index.html'}
 class Handler(BaseHTTPRequestHandler):
