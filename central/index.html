@@ -180,8 +180,8 @@ async function copy(str){try{await navigator.clipboard.writeText(str);toast('Tex
 const verified=D.bwipo_verification;
 function reference(c){return courseMode(c)==='Pós-graduação'?c.bwipo?.terms||{}:c.bwipo||{}}
 function comparison(c,x,q={},r=record(c,x)){
- const cmp=r.status==='same'&&!special(c)&&!obsolete(c),p=(!obsolete(c)&&courseMode(c)!=='Pós-graduação')?c.promo_csv??null:null, xr=r.price??null, xmax=r.max??xr;
- let outcome='Não conclusivo',cl='warn',detail='Ainda não há uma comparação de mensalidades promocionais equivalentes.';
+ const cmp=r.status==='same'&&!special(c)&&!obsolete(c),p=(!obsolete(c)&&courseMode(c)!=='Pós-graduação')?c.tabela??null:null, xr=r.price??null, xmax=r.max??xr;
+ let outcome='Não conclusivo',cl='warn',detail='Ainda não há uma comparação de mensalidades equivalentes.';
  if(obsolete(c))detail='Registro legado: não disponibilizar como oferta.';
  else if(!cmp)detail=r.reason||'Equivalência não confirmada.';
  else if(p!=null&&xr!=null){
@@ -196,7 +196,7 @@ function compareSummary(){
  const c=course(),x=peer(),m=comparison(c,x);
  if(obsolete(c))return 'Este registro não pode ser ofertado sem validação comercial.';
  let s='Estou comparando '+courseTitle(c)+' ('+courseMode(c)+') na Cruzeiro do Sul e na '+x.nome_curto+'.\n\n';
- if(m.cp!=null)s+='• A referência promocional cadastrada na Cruzeiro é '+fmt(m.cp)+' ao mês, sujeita à confirmação da campanha.\n';
+ if(m.cp!=null)s+='• A mensalidade de tabela da Cruzeiro é '+fmt(m.cp)+' ao mês.\n';
  if(m.entry!=null)s+='• Primeira mensalidade da mensagem cadastrada: '+fmt(m.entry)+', a confirmar.\n';
  if(m.cmp&&m.xr!=null)s+='• A referência publicada da '+x.nome_curto+' é '+range(m.xr,m.xmax)+'; confirme se é recorrente e de mesma modalidade.\n';
  s+='\nPara decidir, vale comparar duração da bolsa, reajuste, atividades presenciais, grade e investimento até a conclusão. Qual condição você recebeu da outra faculdade?';
@@ -206,13 +206,12 @@ function renderCompare(){
  const c=course(),x=peer(),r=record(c,x),m=comparison(c,x,{},r),mode=courseMode(c),isPos=mode==='Pós-graduação',ref=reference(c);
  $('focus-title').textContent=courseTitle(c)+' · '+mode;
  $('focus-sub').textContent='Cruzeiro do Sul Virtual × '+x.nome+(obsolete(c)?' · registro sujeito a bloqueio comercial':'');
- const gradPromo=m.cp==null?'Não verificada':fmt(m.cp);
- $('focus-kpis').innerHTML=kpi('Mensalidade de tabela (Cruzeiro)',isPos?'Por prazo':fmt(c.tabela),'Valor cheio, sem promoção')+kpi('Mensalidade com promoção (Cruzeiro)',isPos?'Por prazo':gradPromo,isPos?'Veja os prazos abaixo':m.cp!=null?(czFacts(c).off!=null?offTxt(czFacts(c).off)+' de desconto sobre a tabela':'Promoção da Cruzeiro'):'Promoção ainda não verificada')+kpi('Mensalidade '+x.nome_curto,range(m.xr,m.xmax),r.kind||'Sem valor confirmado')+kpi('1ª mensalidade (Cruzeiro)',isPos?'Por prazo':m.entry==null?'A confirmar':fmt(m.entry),'Pode ser maior conforme a campanha. Confirme antes de ofertar');
+  $('focus-kpis').innerHTML=kpi('Mensalidade de tabela (Cruzeiro)',isPos?'Por prazo':fmt(c.tabela),'Valor de tabela')+kpi('Mensalidade '+x.nome_curto,range(m.xr,m.xmax),r.kind||'Sem valor confirmado')+kpi('1ª mensalidade (Cruzeiro)',isPos?'Por prazo':m.entry==null?'A confirmar':fmt(m.entry),'Pode ser maior conforme a campanha. Confirme antes de ofertar');
  $('equivalence').innerHTML=label(obsolete(c)?'Validar antes de ofertar':m.cmp?'Cursos comparáveis':r.status==='different'?'Não dá para comparar direto':'Dados insuficientes',obsolete(c)||!m.cmp?'warn':'good');
- const posdetails=isPos?Object.entries(ref).sort((a,b)=>+a[0]-+b[0]).map(([term,f])=>'<div class="grade-file"><h4>'+esc(term)+' meses de curso</h4>'+line('Preço base',fmt(f.base))+line('Preço promocional',f.promo!=null?fmt(f.promo)+' por parcela':'Ainda não verificado')+(f.installments?line('Parcelas anunciadas',esc(f.installments+'x')):'')+(f.first!=null?line('Primeira mensalidade anunciada',fmt(f.first)):'')+'<p class="small">Confirme o plano de pagamento e se a 1ª mensalidade integra o número de parcelas.</p></div>').join(''):'';
- const regular=isPos?'':line('Mensalidade de tabela',fmt(c.tabela))+line('Mensalidade com promoção',gradPromo)+line('1ª mensalidade anunciada',m.entry==null?'A confirmar':fmt(m.entry))+line('Duração',c.semestres?esc(c.semestres+' semestres'+(c.semestres_estimado?' (estimativa)':'')):'Não informada')+line('2ª mensalidade','25/02/2027 na campanha de graduação informada; confirmar')+line('Demais vencimentos','Dia 10 · confirmar no contrato');
+ const posdetails=isPos?Object.entries(ref).sort((a,b)=>+a[0]-+b[0]).map(([term,f])=>'<div class="grade-file"><h4>'+esc(term)+' meses de curso</h4>'+line('Preço base',fmt(f.base))+(f.installments?line('Parcelas anunciadas',esc(f.installments+'x')):'')+(f.first!=null?line('Primeira mensalidade anunciada',fmt(f.first)):'')+'<p class="small">Confirme o plano de pagamento e se a 1ª mensalidade integra o número de parcelas.</p></div>').join(''):'';
+ const regular=isPos?'':line('Mensalidade de tabela',fmt(c.tabela))+line('1ª mensalidade anunciada',m.entry==null?'A confirmar':fmt(m.entry))+line('Duração',c.semestres?esc(c.semestres+' semestres'+(c.semestres_estimado?' (estimativa)':'')):'Não informada')+line('2ª mensalidade','25/02/2027 na campanha de graduação informada; confirmar')+line('Demais vencimentos','Dia 10 · confirmar no contrato');
  const xcfirst=r.first!=null?fmt(r.first)+' (vitrine)':x.primeira_mensalidade?.valor_min!=null?range(x.primeira_mensalidade.valor_min,x.primeira_mensalidade.valor_max)+' (referência geral)':'A confirmar';
- $('focus-cards').innerHTML='<div class="card compare-card"><h3>Cruzeiro do Sul Virtual '+label('Nossos valores','blue')+'</h3>'+regular+posdetails+line('Modalidade',esc(mode))+source('Preço base consultado em '+verified.date+'. Preço promocional somente quando identificado na mensagem da ficha. Confirme validade, forma de ingresso e disponibilidade.')+(obsolete(c)?'<div class="note warn">Oferta bloqueada por orientação comercial até validação.</div>':'')+'</div><div class="card compare-card other"><h3>'+esc(x.nome)+' '+label(r.confidence==='oficial'?'Fonte oficial':r.confidence==='terceiros'?'Terceiros':'A confirmar',r.confidence==='oficial'?'good':'warn')+'</h3>'+line('Mensalidade de tabela',esc(range(r.table,r.tableMax)))+line('Preço anunciado',esc(range(m.xr,m.xmax)))+(r.generic!=null?line('Piso de modalidades',esc(fmt(r.generic)+' — não comparável')):'')+line('1ª mensalidade',esc(xcfirst))+line('Duração',esc(fmtM(r.duration)))+line('Modalidades',esc(r.listed||(m.cmp?mode:'Não confirmada')))+line('Pontualidade / vencimento',esc(x.vencimento?.observacao||'Solicite condições por escrito'))+'<p class="note">'+esc(r.reason||'')+'</p>'+source(r.kind||'Referência de catálogo',r.url)+'</div>';
+ $('focus-cards').innerHTML='<div class="card compare-card"><h3>Cruzeiro do Sul Virtual '+label('Nossos valores','blue')+'</h3>'+regular+posdetails+line('Modalidade',esc(mode))+source('Preço base consultado em '+verified.date+'. Confirme validade, forma de ingresso e disponibilidade.')+(obsolete(c)?'<div class="note warn">Oferta bloqueada por orientação comercial até validação.</div>':'')+'</div><div class="card compare-card other"><h3>'+esc(x.nome)+' '+label(r.confidence==='oficial'?'Fonte oficial':r.confidence==='terceiros'?'Terceiros':'A confirmar',r.confidence==='oficial'?'good':'warn')+'</h3>'+line('Mensalidade de tabela',esc(range(r.table,r.tableMax)))+line('Preço anunciado',esc(range(m.xr,m.xmax)))+(r.generic!=null?line('Piso de modalidades',esc(fmt(r.generic)+' — não comparável')):'')+line('1ª mensalidade',esc(xcfirst))+line('Duração',esc(fmtM(r.duration)))+line('Modalidades',esc(r.listed||(m.cmp?mode:'Não confirmada')))+line('Pontualidade / vencimento',esc(x.vencimento?.observacao||'Solicite condições por escrito'))+'<p class="note">'+esc(r.reason||'')+'</p>'+source(r.kind||'Referência de catálogo',r.url)+'</div>';
  $('price-reading').innerHTML='<div class="note '+(m.cl==='good'?'good':'warn')+'"><strong>'+esc(m.outcome)+'</strong> · '+esc(m.detail)+'</div>';
  $('summary').textContent=compareSummary();renderPromo();monitorRender();
  renderCatalog()
@@ -221,8 +220,8 @@ function renderCatalog(){
  const q=norm($('catalog-search').value),mode=$('catalog-mode').value,only=$('catalog-comparable').checked,x=peer();
  let rows=courses.filter(c=>(!q||norm(c.curso).includes(q))&&(!mode||courseMode(c)===mode)).map(c=>({c,r:record(c,x),m:comparison(c,x)}));if(only)rows=rows.filter(({m})=>m.cmp&&m.xr!=null);
  $('catalog-count').textContent=rows.length+' registros · '+rows.filter(v=>v.m.cmp&&v.m.xr!=null).length+' com referência concorrente';
- $('catalog-table').innerHTML='<table><thead><tr><th>Curso</th><th>Modalidade / grau</th><th>Base Cruzeiro</th><th>Promoção Cruzeiro</th><th>'+esc(x.nome_curto)+'</th><th>Leitura</th></tr></thead><tbody>'+rows.map(({c,r,m})=>{const pos=courseMode(c)==='Pós-graduação';const pp=pos?Object.entries(c.promo_prazos||{}).map(([term,p])=>esc(term+'m: '+fmt(p))).join('<br>'):'';
- return '<tr><td><button class="course-link" data-course="'+esc(c.key)+'">'+esc(courseTitle(c))+'</button>'+(obsolete(c)?'<br>'+label('Não ofertar / validar','warn'):'')+'</td><td>'+esc(courseMode(c))+' · '+esc(c.grau||'—')+'</td><td>'+esc(pos?'Por prazo':fmt(c.tabela))+'</td><td>'+(pos?pp||'Ainda não verificada':m.cp==null?'Ainda não verificada':esc(fmt(m.cp)))+'</td><td>'+esc(range(m.xr,m.xmax))+'<br>'+link(r.url,'Consultar')+'</td><td>'+label(m.cmp&&m.cp!=null?m.outcome:m.cmp?'Modalidade compatível':r.status==='different'?'Não equivalente':'Sem confirmação',m.cl)+'</td></tr>'}).join('')+'</tbody></table>'+(rows.length?'':'<div class="empty">Nenhum registro encontrado.</div>');
+ $('catalog-table').innerHTML='<table><thead><tr><th>Curso</th><th>Modalidade / grau</th><th>Base Cruzeiro</th><th>'+esc(x.nome_curto)+'</th><th>Leitura</th></tr></thead><tbody>'+rows.map(({c,r,m})=>{const pos=courseMode(c)==='Pós-graduação';const pp=pos?Object.entries(c.promo_prazos||{}).map(([term,p])=>esc(term+'m: '+fmt(p))).join('<br>'):'';
+ return '<tr><td><button class="course-link" data-course="'+esc(c.key)+'">'+esc(courseTitle(c))+'</button>'+(obsolete(c)?'<br>'+label('Não ofertar / validar','warn'):'')+'</td><td>'+esc(courseMode(c))+' · '+esc(c.grau||'—')+'</td><td>'+esc(pos?'Por prazo':fmt(c.tabela))+'</td><td>'+esc(range(m.xr,m.xmax))+'<br>'+link(r.url,'Consultar')+'</td><td>'+label(m.cmp&&m.cp!=null?m.outcome:m.cmp?'Modalidade compatível':r.status==='different'?'Não equivalente':'Sem confirmação',m.cl)+'</td></tr>'}).join('')+'</tbody></table>'+(rows.length?'':'<div class="empty">Nenhum registro encontrado.</div>');
 }
 function czFacts(c){
  const pos=courseMode(c)==='Pós-graduação',base=pos?null:(c.tabela??null),promo=(pos||obsolete(c))?null:(c.promo_csv??null);
@@ -233,6 +232,7 @@ const offTxt=o=>o==null?'':pct(Math.round(o*10)/10);
 const fmtDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(s||'')};
 function renderPromo(){
  const c=course(),f=czFacts(c),box=$('cz-promo'),O=D.orientacoes_operacao||{};
+ box.innerHTML='';return;
  if(obsolete(c)){box.innerHTML='<div class="note warn"><strong>Promoção da Cruzeiro:</strong> registro legado, sem promoção a ofertar. Valide com a operação antes de falar de valores.</div>';return}
  if(f.pos){
   const ref=reference(c),rows=Object.entries(ref).sort((a,b)=>+a[0]-+b[0]);
@@ -282,7 +282,7 @@ function czStrengths(x){
 function objectionData(){
  const c=course(),x=peer(),n=x.nome_curto,m=comparison(c,x),f=czFacts(c),t=courseTitle(c),mode=courseMode(c),pos=f.pos,S=czStrengths(x);
  const mec=CZ.mec||{},xm=x.mec||{},polos=(D.polos_operacao||[]);
- const promoFica=f.promo!=null?'de '+fmt(f.base)+' por '+fmt(f.promo)+' por mês'+(f.off!=null?' ('+offTxt(f.off)+' de desconto)':''):null,promoTxt=promoFica!=null?'em promoção: '+promoFica:null;
+ const promoFica=f.base!=null?'em '+fmt(f.base)+' por mês (tabela)':null,promoTxt=promoFica;
  const entrada='Na Cruzeiro não há taxa de matrícula: a entrada é a 1ª mensalidade, sem diluição nas parcelas seguintes. O valor dela depende da campanha, da forma de ingresso e do polo (nas campanhas atuais vai de R$ 0 a R$ 99), e eu confirmo o seu antes de fechar.';
  const pv=(...a)=>a.filter(Boolean).join(' ');
  const foco=competitorFocus[x.id]||['Condição da outra faculdade','Qual foi a condição completa que você recebeu? Vamos comparar item por item.','Me manda a proposta e eu comparo agora.','Valide a oferta.'];
@@ -302,7 +302,7 @@ function objectionData(){
   priceClose='Você consegue me enviar a proposta da '+n+' agora? Eu respondo ainda hoje e, se a nossa fizer sentido, já avançamos com a inscrição.';
  }
  return [
-  {t:'“A '+n+' está mais barata”',why:'Objeção de preço. Não negue; mostre o número, o que muda depois da promoção e vire a conversa para o valor que você entrega.',say:price,pivot:pricePivot,close:priceClose,avoid:'Não diga que a concorrente engana; não prometa preço futuro. Use “confirme por escrito”.'},
+  {t:'“A '+n+' está mais barata”',why:'Objeção de preço. Não negue; mostre o número, o que muda depois do benefício inicial e vire a conversa para o valor que você entrega.',say:price,pivot:pricePivot,close:priceClose,avoid:'Não diga que a concorrente engana; não prometa preço futuro. Use “confirme por escrito”.'},
   {t:foco[0],why:'Particularidade da campanha da '+n+'. Mostre que você conhece a oferta e redirecione para o custo real e para o que a Cruzeiro entrega.',say:foco[1],pivot:pv('Aqui você escolhe com clareza e ainda conta com '+S.suporte+'.',S.googCmp?'Veja o Google: '+S.googCmp+'.':'',S.mec?'E temos '+S.mec+'.':''),close:foco[2],avoid:foco[3]},
   {t:'“Lá a matrícula/1ª mensalidade é grátis ou muito baixa”',why:'Entrada baixa é o gatilho mais forte. Neutralize sem prometer o que você não confirmou e leve para o custo do curso inteiro.',say:entrada+' Compare sempre a 2ª mensalidade em diante: é nela que a diferença aparece.',pivot:pv('Entrar barato é bom, mas o que mantém o aluno é a experiência: '+S.suporte+' e '+S.academico+'. Você não quer pagar menos no começo e ficar sem apoio quando mais precisa.',promoTxt?'E a nossa mensalidade recorrente está '+promoTxt+'.':''),close:'Qual é a 2ª mensalidade que a '+n+' informou? Com ela eu mostro quanto você economiza no primeiro ano com a gente.',avoid:'Não prometa 1ª mensalidade de R$ 0 sem conferir: as campanhas variam (R$ 0, 49, 79 ou 99) conforme ingresso, curso e polo.'},
   {t:'“Está caro / não cabe no meu orçamento agora”',why:'Objeção de orçamento. Reduza o risco percebido, mostre o que se paga para começar e as opções de desconto.',say:'Eu entendo, e por isso quero te mostrar o quanto você paga para começar: não há taxa de matrícula e a entrada é a 1ª mensalidade, que depende da campanha'+(promoTxt?'; depois a mensalidade fica '+promoFica:'')+'. São 12 mensalidades por ano. Também há bolsas e descontos: '+S.bolsas+', entre outros. Vale ver se você se encaixa em algum.',pivot:'Quanto mais barato for o curso, mais importante é não desistir no meio. Por isso aqui você conta com '+S.suporte+', que ajuda a pessoa a se organizar e concluir.',close:'Qual valor mensal fica confortável para você? Com ele eu procuro a melhor condição e já deixo a sua matrícula encaminhada.',avoid:'Não ofereça bolsa sem checar a elegibilidade; confirme a regra e o documento exigido.'},
@@ -484,7 +484,7 @@ async function poloComparar(){
 
 function iaContexto(){
  const c=course(),x=peer(),m=comparison(c,x),f=czFacts(c),S=czStrengths(x),mec=CZ.mec||{},fatos=[];
- if(f.promo!=null)fatos.push('Cruzeiro: mensalidade de tabela '+fmt(f.base)+', promoção de '+fmt(f.promo)+' por mês'+(f.off!=null?' ('+offTxt(f.off)+' de desconto)':''));
+ if(f.base!=null)fatos.push('Cruzeiro: mensalidade de tabela '+fmt(f.base)+' por mês (não citar promoção nem desconto da Cruzeiro)');
  else if(f.pos)fatos.push('Curso de pós-graduação: preço varia por prazo; consultar a ficha');
  fatos.push('Sem taxa de matrícula; a entrada é a 1ª mensalidade, que depende da campanha, do ingresso e do polo (R$ 0, 49, 79 ou 99 nas campanhas atuais; não prometer R$ 0)');
  fatos.push('Parcelas: 12 por ano; 2ª mensalidade vence em 25/02/2027 e as demais no dia 10');
