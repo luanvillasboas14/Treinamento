@@ -153,8 +153,8 @@ def carregar_catalogo():
 def fase_comparar(cfg, central, dados):
     cat = carregar_catalogo()
     ok = {(i['id'], i['curso']): i for i in dados['itens'] if i['aceito']}
-    pares = [(fid, c) for (fid, c) in ok if fid != 'cruzeiro' and ('cruzeiro', c) in ok and '%s|%s' % (fid, c) not in comps]
     comps, feitas = dict(dados.get('comparacoes') or {}), [0]
+    pares = [(fid, c) for (fid, c) in ok if fid != 'cruzeiro' and ('cruzeiro', c) in ok and '%s|%s' % (fid, c) not in comps]
 
     def run(par):
         fid, curso = par
