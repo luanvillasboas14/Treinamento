@@ -591,6 +591,45 @@ PROMPT_BUSCA_GRADE = ('Pesquise na internet a MATRIZ CURRICULAR do curso descrit
                       'Não invente disciplinas.')
 
 
+def _limpa_url(u):
+    return re.sub(r'[?&]utm_[a-z]+=[^&\s]*', '', u).rstrip('.,;?&')
+
+
+_MINUSC = {'de', 'da', 'do', 'das', 'dos', 'e', 'em', 'para', 'a', 'o', 'no', 'na', 'nos', 'nas', 'com', 'ao', 'à'}
+
+
+def _nome_disciplina(l):
+    if l.isupper():
+        ps = l.lower().split()
+        l = ' '.join(w if (i and w in _MINUSC) else w[:1].upper() + w[1:] for i, w in enumerate(ps))
+    return l
+
+
+def _buscar_grade_web(cfg, fac, curso, dica=''):
+    """Pesquisa a matriz do curso na internet. Devolve dict (encontrado, disciplinas, duracao, fontes, aviso) ou levanta RuntimeError."""
+    if cfg.provider == 'mock':
+        texto = 'Marketing\nFinanças\nEmpreendedorismo\nDuração: 8 semestres\nFonte: https://exemplo.com/matriz'
+    else:
+        payload = {'model': cfg.model, 'tools': [{'type': 'web_search_preview'}], 'max_output_tokens': 900,
+                   'input': PROMPT_BUSCA_GRADE + (('\n' + dica) if dica else '') + '\n<faculdade>%s</faculdade>\n<curso>%s (EAD)</curso>' % (fac.replace('</faculdade>', ''), curso.replace('</curso>', ''))}
+        dados = (_transporte_web or (lambda p: _ia_http_web(cfg, p)))(payload)
+        texto = dados.get('output_text') if isinstance(dados.get('output_text'), str) else ''
+        if not texto:
+            for it in dados.get('output') or []:
+                for c in (it.get('content') or []) if isinstance(it, dict) else []:
+                    if isinstance(c, dict) and c.get('type') == 'output_text':
+                        texto += str(c.get('text') or '')
+    texto = _txt(texto, 3000)
+    fontes = list(dict.fromkeys(_limpa_url(u) for u in re.findall(r'https?://[^\s)\]>"]+', texto)))[:3]
+    linhas = [re.sub(r'^[\-\*•#\d\.\)\s]+', '', l).strip().strip('*').strip() for l in texto.splitlines()]
+    disc = [_nome_disciplina(l) for l in linhas if l and not re.match(r'(?i)(fonte|dura[çc][ãa]o|carga|com base|segundo|a matriz|abaixo|veja|observa|nota:|[ºo°]\s*(semestre|per[ií]odo)|(semestre|per[ií]odo|m[óo]dulo)\s*\d)', l) and not l.endswith(':') and 'http' not in l and len(l) <= 90]
+    if not disc or re.match(r'(?i)n[ãa]o encontrad', texto.strip()) or len(disc) < 3:
+        return {'encontrado': False, 'disciplinas': [], 'fontes': fontes, 'aviso': 'Não achei a grade desse curso na internet. Abra o site da faculdade e cole as disciplinas.'}
+    dur = next((re.sub(r'(?i)^dura[çc][ãa]o\s*:?\s*', '', l) for l in linhas if re.match(r'(?i)dura[çc][ãa]o', l)), '')
+    return {'encontrado': True, 'disciplinas': disc[:60], 'duracao': _txt(dur, 60), 'fontes': fontes,
+            'aviso': 'Encontrado na internet. Confira na página da faculdade antes de usar com o aluno.' + ('' if fontes else ' A IA não indicou a página de origem; confira com mais cuidado.')}
+
+
 def _ia_grade_buscar(body, headers, ip):
     cfg, b, erro = _ia_preparar(body, headers, ip)
     if erro:
@@ -603,30 +642,10 @@ def _ia_grade_buscar(body, headers, ip):
     limite = _ia_limites(ip)
     if limite:
         return limite
-    if cfg.provider == 'mock':
-        texto = 'Marketing\nFinanças\nEmpreendedorismo\nDuração: 8 semestres\nFonte: https://exemplo.com/matriz'
-    else:
-        payload = {'model': cfg.model, 'tools': [{'type': 'web_search_preview'}], 'max_output_tokens': 900,
-                   'input': PROMPT_BUSCA_GRADE + '\n<faculdade>%s</faculdade>\n<curso>%s (EAD)</curso>' % (fac.replace('</faculdade>', ''), curso.replace('</curso>', ''))}
-        try:
-            dados = (_transporte_web or (lambda p: _ia_http_web(cfg, p)))(payload)
-        except RuntimeError:
-            return 503, {'erro': 'Não consegui pesquisar agora. Tente de novo em instantes ou cole as disciplinas.'}
-        texto = dados.get('output_text') if isinstance(dados.get('output_text'), str) else ''
-        if not texto:
-            for it in dados.get('output') or []:
-                for c in (it.get('content') or []) if isinstance(it, dict) else []:
-                    if isinstance(c, dict) and c.get('type') == 'output_text':
-                        texto += str(c.get('text') or '')
-    texto = _txt(texto, 3000)
-    fontes = list(dict.fromkeys(re.findall(r'https?://[^\s)\]>"]+', texto)))[:3]
-    linhas = [re.sub(r'^[\-\*•\d\.\)\s]+', '', l).strip() for l in texto.splitlines()]
-    disc = [l for l in linhas if l and not re.match(r'(?i)(fonte|dura[çc][ãa]o|carga)\b', l) and 'http' not in l and len(l) <= 120]
-    if not disc or re.match(r'(?i)n[ãa]o encontrad', texto.strip()) or len(disc) < 3:
-        return 200, {'encontrado': False, 'disciplinas': [], 'fontes': fontes, 'aviso': 'Não achei a grade desse curso na internet. Abra o site da faculdade e cole as disciplinas.'}
-    dur = next((re.sub(r'(?i)^dura[çc][ãa]o\s*:?\s*', '', l) for l in linhas if re.match(r'(?i)dura[çc][ãa]o', l)), '')
-    return 200, {'encontrado': True, 'disciplinas': disc[:60], 'duracao': _txt(dur, 60), 'fontes': fontes,
-                 'aviso': 'Encontrado na internet. Confira na página da faculdade antes de usar com o aluno.' + ('' if fontes else ' A IA não indicou a página de origem; confira com mais cuidado.')}
+    try:
+        return 200, _buscar_grade_web(cfg, fac, curso)
+    except RuntimeError:
+        return 503, {'erro': 'Não consegui pesquisar agora. Tente de novo em instantes ou cole as disciplinas.'}
 
 
 _places_buscar_hook = lambda d: _places_buscar(d)    # testes podem trocar
