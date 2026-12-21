@@ -8,7 +8,7 @@ Cuidados: só acessa as URLs da lista (não aceita endereço vindo do navegador)
 nome genérico, faz 1 pedido por página, limita o tamanho da resposta e não segue redirecionamento para outro domínio.
 Muitos sites mostram o preço só por JavaScript ou em simulador: nesses casos a página aparece como "sem preço no HTML" e não gera alerta.
 
-Ligar a verificação semanal automática: CENTRAL_MONITOR=1 (CENTRAL_MONITOR_DIAS=7 por padrão)."""
+A verificação semanal automática vem LIGADA; para desligar use CENTRAL_MONITOR=0 (CENTRAL_MONITOR_DIAS=7 por padrão)."""
 import hashlib, json, os, re, sqlite3, sys, threading, time
 import urllib.request, urllib.error, urllib.parse, urllib.robotparser
 from html.parser import HTMLParser
@@ -188,8 +188,8 @@ def painel(db_path):
 
 
 def iniciar_agendador(db_path, resumir=None):
-    """Thread que verifica a cada CENTRAL_MONITOR_DIAS (padrão 7) dias. Só liga com CENTRAL_MONITOR=1."""
-    if os.getenv('CENTRAL_MONITOR', '') != '1':
+    """Thread que verifica a cada CENTRAL_MONITOR_DIAS (padrão 7) dias. Vem ligada; CENTRAL_MONITOR=0 desliga."""
+    if os.getenv('CENTRAL_MONITOR', '1') == '0':
         return None
     try:
         dias = max(1, int(os.getenv('CENTRAL_MONITOR_DIAS', '7')))

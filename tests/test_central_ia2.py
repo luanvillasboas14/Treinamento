@@ -165,9 +165,29 @@ class Monitor(Base):
         self.assertEqual(self.api('GET', 'monitor')[0], 200)
         self.assertEqual(self.api('POST', 'monitor/verificar')[0], 401)
 
-    def test_agendador_desligado_por_padrao(self):
+    def test_agendador_desligado_com_zero(self):
+        os.environ['CENTRAL_MONITOR'] = '0'
+        try:
+            self.assertIsNone(central_monitor.iniciar_agendador(self.db))
+        finally:
+            os.environ.pop('CENTRAL_MONITOR', None)
+
+    def test_agendador_vem_ligado_e_verifica_se_venceu(self):
+        import time
         os.environ.pop('CENTRAL_MONITOR', None)
-        self.assertIsNone(central_monitor.iniciar_agendador(self.db))
+        chamadas = []
+        original = central_monitor.verificar
+        central_monitor.verificar = lambda db_path, resumir=None, *a, **k: chamadas.append(db_path)
+        try:
+            t = central_monitor.iniciar_agendador(self.db)
+            self.assertIsNotNone(t)
+            for _ in range(50):
+                if chamadas:
+                    break
+                time.sleep(0.1)
+        finally:
+            central_monitor.verificar = original
+        self.assertEqual(chamadas, [self.db])
 
 
 if __name__ == '__main__':
