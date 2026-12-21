@@ -363,6 +363,7 @@ async function getApi(rota){try{const r=await fetch('/api/central/'+rota);return
 const ulLista=(a)=>a&&a.length?'<ul class="plain">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
 /* ---- 1. Comparar grades com IA ---- */
 function gradeIaHtml(b){
+ return '';
  const ja=b&&b.topics&&b.topics.length;
  return '<div class="card ia-box" id="ia-grade"><h3>Comparar as grades com IA</h3><p class="small thin">'+(ja?'Já temos alguns temas da '+esc(peer().nome_curto)+'. Se tiver a lista completa de disciplinas, cole abaixo.':'Ainda não temos a grade da '+esc(peer().nome_curto)+' para este curso. Toque em \"Buscar a grade na internet\" ou cole as disciplinas abaixo.')+' A IA mostra o que é igual, o que é diferente e o que falar para o aluno. Ela usa só os temas cadastrados e o texto colado.</p><textarea id="ia-grade-texto" maxlength="5000" rows="4" placeholder="Cole aqui as disciplinas da outra faculdade (uma por linha)"></textarea><div class="ia-row"><button class="btn" id="ia-grade-buscar" type="button">Buscar a grade na internet</button><button class="btn primary" id="ia-grade-gerar" type="button">Comparar com IA</button><span id="ia-grade-status" class="small" role="status"></span></div><div id="ia-grade-fonte" class="small thin"></div><div id="ia-grade-saida"></div></div>';
 }
