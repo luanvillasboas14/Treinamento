@@ -13,3 +13,12 @@ Roda dentro do mesmo serviço do Treinamento (`server.py`), sem serviço novo, s
 - Senha de supervisor errada repetida (10 vezes em 5 minutos, por IP) bloqueia o IP por 5 minutos. Atrás do proxy do Easypanel, mantenha `TRUST_PROXY=1` para contar por pessoa.
 - Toda gravação exige JSON da mesma origem, como o restante do servidor.
 - Não coloque dados pessoais de candidatos nos itens de treinamento.
+
+## IA na Quebra de objecoes (21/12/2026)
+
+A aba Quebra de objecoes tem uma caixa onde o consultor cola a objecao do aluno e a IA devolve a resposta ideal, a virada para a Cruzeiro, o fechamento e o que evitar. Cada cartao tambem tem o botao Melhorar com IA.
+
+- Rotas: GET /api/central/ia/status e POST /api/central/ia/responder (corpo JSON: objecao, canal, contexto, rascunho).
+- Usa a mesma chave e modelo da plataforma (OPENAI_API_KEY, OPENAI_MODEL, AI_PROVIDER). Com AI_PROVIDER=off a caixa avisa que a IA esta desativada.
+- Protecoes: limite por IP (6 por minuto, 40 por hora), limite diario geral (CENTRAL_IA_LIMITE_DIA, padrao 400), codigo opcional (CENTRAL_IA_CODIGO no cabecalho X-Central-Ia), a objecao vai como dado (nao como instrucao) e a resposta passa por uma checagem de promessas proibidas (preco que nao muda, 100% on-line, 1a mensalidade gratis como certeza).
+- Testes: tests/test_central_ia.py.

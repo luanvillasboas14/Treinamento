@@ -8,7 +8,7 @@
 @media print{#view-proposal.active #proposal-content>.card:first-child{display:none!important}body:has(#view-proposal.active) .topbar,body:has(#view-proposal.active) footer{display:none!important}.proposal-paper .copy-preview{max-height:none;overflow:visible;border:none;background:white;font-size:14px}.data-preview{max-height:none!important;overflow:visible!important}.tag{white-space:normal}}
 
 .context{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.context .courseField{grid-column:auto}.context .field{min-width:0}.price-range{font-size:13px;color:var(--muted)}.objection-intro{margin-bottom:14px}.grade-file{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f5f7fb}.grade-file strong{overflow-wrap:anywhere}.compact-list{padding-left:20px;margin:8px 0}.objection-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.objection-action{margin-top:10px}.comparison-kpi .kpi strong{font-size:clamp(19px,2.1vw,26px)}@media(max-width:760px){.context{grid-template-columns:1fr}.context .courseField{grid-column:1/-1}}
-</style><style>.promo-card{margin:15px 0;border-left:4px solid #1f8a5b}.promo-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.promo-head h3{margin:4px 0 8px;font-size:22px}.obj .say,.obj .close{padding:10px 12px;border-radius:9px;margin:8px 0}.obj .say{background:#eef4ff}.obj .pivot{padding:10px 12px;border-radius:9px;margin:8px 0;background:#fff6e0;border-left:4px solid #e0a100}.obj .pivot p{margin:4px 0 0}.obj .close{background:#e8f6ee}.obj .say p,.obj .close p{margin:4px 0 0}ul.plain{margin:8px 0;padding-left:20px}ul.plain li{margin:3px 0}</style></head><body><div class="shell">
+</style><style>.promo-card{margin:15px 0;border-left:4px solid #1f8a5b}.promo-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.promo-head h3{margin:4px 0 8px;font-size:22px}.obj .say,.obj .close{padding:10px 12px;border-radius:9px;margin:8px 0}.ia-box{margin:14px 0;border-left:4px solid #6b46c1}.ia-box textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;resize:vertical;margin:8px 0}.ia-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ia-row select{padding:9px;border:1px solid var(--line);border-radius:9px}.ia-out{margin-top:12px;display:grid;gap:8px}.ia-out .blk{padding:10px 12px;border-radius:9px;background:#f4f1fb}.ia-out .blk p{margin:4px 0;white-space:pre-wrap}.obj .say{background:#eef4ff}.obj .pivot{padding:10px 12px;border-radius:9px;margin:8px 0;background:#fff6e0;border-left:4px solid #e0a100}.obj .pivot p{margin:4px 0 0}.obj .close{background:#e8f6ee}.obj .say p,.obj .close p{margin:4px 0 0}ul.plain{margin:8px 0;padding-left:20px}ul.plain li{margin:3px 0}</style></head><body><div class="shell">
 <aside class="sidebar">
   <div class="brand"><div class="mark" aria-hidden="true">E</div><div><strong>EDUIT</strong><small>Inteligência Comercial</small></div></div>
   <nav aria-label="Menu principal">
@@ -41,7 +41,7 @@
   <div class="card filterbar no-print"><input class="filter" type="search" id="catalog-search" placeholder="Filtrar curso"><select class="filter" id="catalog-mode"><option value="">Todas as modalidades</option><option>EAD</option><option>Semipresencial</option><option>Híbrido</option><option>Pós-graduação</option></select><label class="checkline"><input type="checkbox" id="catalog-comparable"> Somente com referência de preço</label></div>
   <div class="table-wrap" id="catalog-table"></div>
 </section>
-<section class="view" id="view-objections"> <div class="section-head"><h2>Como responder e converter</h2></div> <p class="note">Selecione a faculdade concorrente e o curso acima. Cada cartão traz o que responder e como fechar. Valide as condições antes de enviar e termine sempre com a pergunta de avanço.</p> <div id="objections-context"></div><div id="objections"></div>
+<section class="view" id="view-objections"> <div class="section-head"><h2>Como responder e converter</h2></div> <p class="note">Selecione a faculdade concorrente e o curso acima. Cada cartão traz o que responder e como fechar. Valide as condições antes de enviar e termine sempre com a pergunta de avanço.</p> <div class="card ia-box" id="ia-box"><h3>Gerar resposta ideal com IA</h3><p class="small thin">Cole a objeção que o aluno falou. A IA usa o curso e a faculdade selecionados acima e devolve a resposta, a virada para a Cruzeiro e o fechamento. Revise antes de enviar.</p><textarea id="ia-objecao" maxlength="700" rows="3" placeholder="Ex.: A Uninter me passou R$ 198 por mês, a de vocês é mais cara e eu ainda não sei se EAD presta."></textarea><div class="ia-row"><select id="ia-canal" aria-label="Canal"><option value="whatsapp">WhatsApp (mensagem curta)</option><option value="ligacao">Ligação (roteiro falado)</option></select><button class="btn primary" id="ia-gerar" type="button">Gerar resposta ideal</button><span id="ia-status" class="small" role="status"></span></div><div id="ia-saida"></div></div><div id="objections-context"></div><div id="objections"></div>
 </section>
 <section class="view" id="view-academic">
   <div id="academic-content"></div>
@@ -307,7 +307,7 @@ function renderObjections(){
  pts.push('Rede de polos para provas e dúvidas e bolsas como: '+S.bolsas);
  const nunca=['Mensalidade que nunca muda (a lei permite reajuste anual e descontos costumam valer por semestre)','Graduação 100% on-line, sem nenhum momento presencial (as regras do MEC exigem avaliações presenciais)','1ª mensalidade de R$ 0 como certeza (depende de campanha, ingresso e polo)','Diploma em menos tempo, emprego ou reconhecimento específico sem evidência'];
  $('objections-context').innerHTML='<div class="card objection-intro"><h3>Por que seguir com a Cruzeiro: '+esc(courseTitle(c))+' contra a '+esc(x.nome_curto)+'</h3><ul class="plain">'+pts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul><p class="small thin">Referência do curso: Cruzeiro '+esc(m.cp==null?'a confirmar':fmt(m.cp))+' · '+esc(x.nome_curto)+' '+esc(range(m.xr,m.xmax))+' · '+esc(r.kind||'comparação pendente')+'. Confirme as condições antes de enviar.</p>'+source('Consultar oferta concorrente',r.url)+'</div><div class="card"><h3>Roteiro para virar a venda</h3><p class="small">1) Acolha a dúvida sem atacar a concorrente. 2) Pergunte a proposta completa. 3) Mostre as vantagens de seguir com a Cruzeiro. 4) Peça o próximo passo (inscrição, documento ou horário de retorno).</p></div><div class="note warn"><strong>Nunca prometa:</strong><ul class="plain">'+nunca.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>';
- $('objections').innerHTML='<div class="grid cols2">'+L.map((o,i)=>'<div class="card obj"><h3>'+esc(o.t)+'</h3><p class="small thin">'+esc(o.why)+'</p><div class="say"><strong>Responda</strong><p>'+esc(o.say)+'</p></div><div class="pivot"><strong>Vire para a Cruzeiro</strong><p>'+esc(o.pivot)+'</p></div><div class="close"><strong>Para fechar</strong><p>'+esc(o.close)+'</p></div><p class="note">'+esc('Evite: '+o.avoid)+'</p><button class="btn smallbtn" data-objection="'+i+'">Copiar resposta</button></div>').join('')+'</div>';
+ $('objections').innerHTML='<div class="grid cols2">'+L.map((o,i)=>'<div class="card obj"><h3>'+esc(o.t)+'</h3><p class="small thin">'+esc(o.why)+'</p><div class="say"><strong>Responda</strong><p>'+esc(o.say)+'</p></div><div class="pivot"><strong>Vire para a Cruzeiro</strong><p>'+esc(o.pivot)+'</p></div><div class="close"><strong>Para fechar</strong><p>'+esc(o.close)+'</p></div><p class="note">'+esc('Evite: '+o.avoid)+'</p><button class="btn smallbtn" data-objection="'+i+'">Copiar resposta</button> <button class="btn smallbtn" data-ia="'+i+'">Melhorar com IA</button></div>').join('')+'</div>';
 }
 function renderGrade(){
  const c=course(),x=peer(),pos=courseMode(c)==='Pós-graduação',ref=reference(c),a=!obsolete(c)&&!special(c)?findGrade('cruzeiro',c):null,b=!obsolete(c)&&!special(c)?findGrade(x.id,c):null, common=a&&b?a.topics.filter(t=>b.topics.some(s=>norm(t)===norm(s))):[];
@@ -326,7 +326,45 @@ const pageInfo={
 function navigate(t){if(!pageInfo[t])return;state.tab=t;for(const [k,[title,sub]] of Object.entries(pageInfo))$('view-'+k).classList.toggle('active',k===t);document.querySelectorAll('.nav').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('page-title').textContent=pageInfo[t][0];$('page-sub').textContent=pageInfo[t][1];if(t==='academic')renderAcademic();if(t==='poles')renderPoles();if(t==='grade')renderGrade();if(t==='objections')renderObjections();window.scrollTo(0,0)}
 function rerender(){renderCompare();if(state.tab!=='compare')navigate(state.tab)}
 function setCourse(k){if(!courses.some(c=>c.key===String(k)))return;state.course=String(k);$('course').value=state.course;$('course-search').value=courseTitle(course());rerender()}
-function init(){
+function iaContexto(){
+ const c=course(),x=peer(),m=comparison(c,x),f=czFacts(c),S=czStrengths(x),mec=CZ.mec||{},fatos=[];
+ if(f.promo!=null)fatos.push('Cruzeiro: mensalidade de tabela '+fmt(f.base)+', promoção de '+fmt(f.promo)+' por mês'+(f.off!=null?' ('+offTxt(f.off)+' de desconto)':''));
+ else if(f.pos)fatos.push('Curso de pós-graduação: preço varia por prazo; consultar a ficha');
+ fatos.push('Sem taxa de matrícula; a entrada é a 1ª mensalidade, que depende da campanha, do ingresso e do polo (R$ 0, 49, 79 ou 99 nas campanhas atuais; não prometer R$ 0)');
+ fatos.push('Parcelas: 12 por ano; 2ª mensalidade vence em 25/02/2027 e as demais no dia 10');
+ if(m.xr!=null)fatos.push('Referência publicada de '+x.nome_curto+': '+range(m.xr,m.xmax)+(m.cmp?' (mesma modalidade)':' (pode não ser comparável)'));
+ if(f.sem)fatos.push('Duração do curso na Cruzeiro: '+f.sem+' semestres');
+ fatos.push('Suporte: '+S.suporte);fatos.push('Time acadêmico: '+S.academico);
+ if(S.googCmp)fatos.push('Google: '+S.googCmp);
+ if(S.mec)fatos.push('MEC: '+S.mec+' (IGC edição 2023; CI-EaD de 2019)');
+ if(c.nota_mec)fatos.push('Nota do curso registrada: '+c.nota_mec);
+ fatos.push('Rede de '+((D.polos_operacao||[]).length)+' polos');
+ fatos.push('Bolsas e descontos: '+S.bolsas);
+ return{curso:courseTitle(c)+' ('+courseMode(c)+')',concorrente:x.nome_curto,fatos};
+}
+async function iaGerar(objecao,rascunho){
+ const st=$('ia-status'),out=$('ia-saida'),btn=$('ia-gerar');
+ if((objecao||'').trim().length<4){st.textContent='Escreva a objeção do aluno primeiro.';return}
+ btn.disabled=true;st.textContent='Gerando a resposta…';out.innerHTML='';
+ try{
+  const r=await fetch('/api/central/ia/responder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({objecao:objecao.trim(),canal:$('ia-canal').value,contexto:iaContexto(),rascunho:rascunho||''})});
+  let d=null;try{d=await r.json()}catch{}
+  if(!r.ok||!d||!d.resposta){st.textContent=(d&&d.erro)||'A IA só funciona na versão publicada da Central (com servidor).';return}
+  st.textContent='Pronto. Revise antes de enviar.';
+  const blk=(t,k)=>d[k]?'<div class="blk"><strong>'+t+'</strong><p>'+esc(d[k])+'</p></div>':'';
+  out.className='ia-out';
+  out.innerHTML=(d.tipo_objecao?'<p class="small">Tipo de objeção: <strong>'+esc(d.tipo_objecao)+'</strong></p>':'')+(d.alertas&&d.alertas.length?'<div class="note warn">'+d.alertas.map(esc).join('<br>')+'</div>':'')+blk('Responda','resposta')+blk('Vire para a Cruzeiro','vire_para_cruzeiro')+blk('Para fechar','fechamento')+(d.evite?'<p class="note">'+esc('Evite: '+d.evite)+'</p>':'')+'<div class="actions"><button class="btn smallbtn" id="ia-copiar" type="button">Copiar resposta</button><button class="btn smallbtn" id="ia-outra" type="button">Gerar outra versão</button></div>';
+  $('ia-copiar').addEventListener('click',()=>copy([d.resposta,d.vire_para_cruzeiro,d.fechamento].filter(Boolean).join('\n\n')));
+  $('ia-outra').addEventListener('click',()=>iaGerar(objecao,[d.resposta,d.vire_para_cruzeiro,d.fechamento].join(' ')));
+ }catch{st.textContent='Não consegui falar com a IA. Verifique a conexão e tente de novo.'}
+ finally{btn.disabled=false}
+}
+function iaIniciar(){
+ $('ia-gerar').addEventListener('click',()=>iaGerar($('ia-objecao').value,''));
+ $('ia-objecao').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();iaGerar($('ia-objecao').value,'')}});
+ $('objections').addEventListener('click',e=>{const b=e.target.closest('button[data-ia]');if(!b)return;const o=objectionData()[+b.dataset.ia];$('ia-objecao').value=o.t.replace(/[“”]/g,'');$('ia-box').scrollIntoView({behavior:'smooth',block:'start'});iaGerar(o.t.replace(/[“”]/g,''),[o.say,o.pivot,o.close].join(' '))});
+}function init(){
+ iaIniciar();
  $('course').innerHTML=courses.map(c=>'<option value="'+c.key+'">'+esc(c.curso+' · '+courseMode(c)+(obsolete(c)?' [validar antes de ofertar]':''))+'</option>').join('');
  $('course-options').innerHTML=courses.filter(c=>!obsolete(c)).map(c=>'<option value="'+esc(c.curso)+'"></option>').join('');
  $('competitor').innerHTML=peers.map(x=>'<option value="'+x.id+'">'+esc(x.nome)+'</option>').join('');
