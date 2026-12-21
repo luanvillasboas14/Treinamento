@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 ROOT=Path(__file__).resolve().parent
 if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))  # python -I (testes) não põe a pasta do script no caminho
-import trilha, central
+import trilha, central, central_monitor
 DB=Path(os.getenv('BWIPO_DB',str(ROOT/'dados'/'resultados.sqlite3')))
 AI_DB=Path(os.getenv('BWIPO_AI_DB',str(DB.parent/'ia.sqlite3')))
 PASSWORD=os.getenv('SUPERVISOR_PASSWORD','')
@@ -211,4 +211,4 @@ class Handler(BaseHTTPRequestHandler):
             cur=db.execute('INSERT OR IGNORE INTO attempts VALUES (?,?,?)',(aid,json.dumps(r,ensure_ascii=False),datetime.datetime.now(datetime.timezone.utc).isoformat()))
         self.reply(200,{'ok':True,'inserted':bool(cur.rowcount)})
 if __name__=='__main__':
-    port=int(os.getenv('PORT','8080')); print(f'Central Bwipo disponível na porta {port}',flush=True); ThreadingHTTPServer((os.getenv('HOST','0.0.0.0'),port),Handler).serve_forever()
+    port=int(os.getenv('PORT','8080')); print(f'Central Bwipo disponível na porta {port}',flush=True); central_monitor.iniciar_agendador(DB,central._monitor_resumir); ThreadingHTTPServer((os.getenv('HOST','0.0.0.0'),port),Handler).serve_forever()

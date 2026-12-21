@@ -1,0 +1,47 @@
+[
+    {
+        "instituicao":  "uninove",
+        "nome":  "Uninove: ofertas e regulamentos",
+        "url":  "https://www.uninove.br/ofertas"
+    },
+    {
+        "instituicao":  "uninove",
+        "nome":  "Uninove: curso de Administração",
+        "url":  "https://graduacao.uninove.br/?course=administracao"
+    },
+    {
+        "instituicao":  "fmu",
+        "nome":  "FMU: catálogo oficial de graduação",
+        "url":  "https://portal.fmu.br/cursos/graduacao/"
+    },
+    {
+        "instituicao":  "saojudas",
+        "nome":  "São Judas: catálogo oficial de graduação",
+        "url":  "https://www.usjt.br/cursos/graduacao/?modalidade=todos"
+    },
+    {
+        "instituicao":  "uniasselvi",
+        "nome":  "UNIASSELVI: catálogo oficial de cursos",
+        "url":  "https://portal.uniasselvi.com.br/areas/todos-os-cursos/"
+    },
+    {
+        "instituicao":  "anhanguera",
+        "nome":  "Anhanguera: valor da mensalidade",
+        "url":  "https://blog.anhanguera.com/valor-da-mensalidade/"
+    },
+    {
+        "instituicao":  "estacio",
+        "nome":  "EaD.com.br: Estácio Administração (terceiros)",
+        "url":  "https://www.ead.com.br/faculdades/estacio/cursos/administracao"
+    },
+    {
+        "instituicao":  "anhanguera",
+        "nome":  "EaD.com.br: Anhanguera Administração (terceiros)",
+        "url":  "https://www.ead.com.br/faculdades/anhanguera/cursos/administracao"
+    },
+    {
+        "instituicao":  "unip",
+        "nome":  "EaD.com.br: UNIP Administração (terceiros)",
+        "url":  "https://www.ead.com.br/faculdades/unip/cursos/administracao"
+    }
+]

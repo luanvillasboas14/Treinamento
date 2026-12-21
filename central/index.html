@@ -31,7 +31,7 @@
 </div>
 <section class="view active" id="view-compare">
   <div class="hero"><div><small>CRUZEIRO DO SUL VIRTUAL × CONCORRÊNCIA</small><h2 id="focus-title"></h2><p id="focus-sub"></p></div></div>
-  <div class="grid cols4" id="focus-kpis"></div> <div id="cz-promo"></div>
+  <div class="grid cols4" id="focus-kpis"></div> <div id="cz-promo"></div><div id="monitor-box"></div>
   <div class="section-head"><h2>Comparação do curso</h2><span id="equivalence"></span></div>
   <div class="grid cols2" id="focus-cards"></div>
   <div id="price-reading"></div>
@@ -41,7 +41,7 @@
   <div class="card filterbar no-print"><input class="filter" type="search" id="catalog-search" placeholder="Filtrar curso"><select class="filter" id="catalog-mode"><option value="">Todas as modalidades</option><option>EAD</option><option>Semipresencial</option><option>Híbrido</option><option>Pós-graduação</option></select><label class="checkline"><input type="checkbox" id="catalog-comparable"> Somente com referência de preço</label></div>
   <div class="table-wrap" id="catalog-table"></div>
 </section>
-<section class="view" id="view-objections"> <div class="section-head"><h2>Como responder e converter</h2></div> <p class="note">Selecione a faculdade concorrente e o curso acima. Cada cartão traz o que responder e como fechar. Valide as condições antes de enviar e termine sempre com a pergunta de avanço.</p> <div class="card ia-box" id="ia-box"><h3>Gerar resposta ideal com IA</h3><p class="small thin">Cole a objeção que o aluno falou. A IA usa o curso e a faculdade selecionados acima e devolve a resposta, a virada para a Cruzeiro e o fechamento. Revise antes de enviar.</p><textarea id="ia-objecao" maxlength="700" rows="3" placeholder="Ex.: A Uninter me passou R$ 198 por mês, a de vocês é mais cara e eu ainda não sei se EAD presta."></textarea><div class="ia-row"><select id="ia-canal" aria-label="Canal"><option value="whatsapp">WhatsApp (mensagem curta)</option><option value="ligacao">Ligação (roteiro falado)</option></select><button class="btn primary" id="ia-gerar" type="button">Gerar resposta ideal</button><span id="ia-status" class="small" role="status"></span></div><div id="ia-saida"></div></div><div id="objections-context"></div><div id="objections"></div>
+<section class="view" id="view-objections"> <div class="section-head"><h2>Como responder e converter</h2></div> <p class="note">Selecione a faculdade concorrente e o curso acima. Cada cartão traz o que responder e como fechar. Valide as condições antes de enviar e termine sempre com a pergunta de avanço.</p> <div class="card ia-box" id="ia-box"><h3>Gerar resposta ideal com IA</h3><p class="small thin">Cole a objeção que o aluno falou. A IA usa o curso e a faculdade selecionados acima e devolve a resposta, a virada para a Cruzeiro e o fechamento. Revise antes de enviar.</p><textarea id="ia-objecao" maxlength="700" rows="3" placeholder="Ex.: A Uninter me passou R$ 198 por mês, a de vocês é mais cara e eu ainda não sei se EAD presta."></textarea><div class="ia-row"><select id="ia-canal" aria-label="Canal"><option value="whatsapp">WhatsApp (mensagem curta)</option><option value="ligacao">Ligação (roteiro falado)</option></select><button class="btn primary" id="ia-gerar" type="button">Gerar resposta ideal</button><span id="ia-status" class="small" role="status"></span></div><div id="ia-saida"></div></div><div id="objections-context"></div><div id="objections"></div><div id="cartoes-salvos"></div><div id="radar-box"></div>
 </section>
 <section class="view" id="view-academic">
   <div id="academic-content"></div>
@@ -192,7 +192,7 @@ function renderCompare(){
  const xcfirst=r.first!=null?fmt(r.first)+' (vitrine)':x.primeira_mensalidade?.valor_min!=null?range(x.primeira_mensalidade.valor_min,x.primeira_mensalidade.valor_max)+' (referência geral)':'A confirmar';
  $('focus-cards').innerHTML='<div class="card compare-card"><h3>Cruzeiro do Sul Virtual '+label('Bwipo','blue')+'</h3>'+regular+posdetails+line('Modalidade',esc(mode))+source('Preço base consultado em '+verified.date+'. Preço promocional somente quando identificado na mensagem da ficha. Confirme validade, forma de ingresso e disponibilidade.')+(obsolete(c)?'<div class="note warn">Oferta bloqueada por orientação comercial até validação.</div>':'')+'</div><div class="card compare-card other"><h3>'+esc(x.nome)+' '+label(r.confidence==='oficial'?'Fonte oficial':r.confidence==='terceiros'?'Terceiros':'A confirmar',r.confidence==='oficial'?'good':'warn')+'</h3>'+line('Mensalidade de tabela',esc(range(r.table,r.tableMax)))+line('Preço de vitrine',esc(range(m.xr,m.xmax)))+(r.generic!=null?line('Piso de modalidades',esc(fmt(r.generic)+' — não comparável')):'')+line('1ª mensalidade',esc(xcfirst))+line('Duração',esc(fmtM(r.duration)))+line('Modalidades',esc(r.listed||(m.cmp?mode:'Não confirmada')))+line('Pontualidade / vencimento',esc(x.vencimento?.observacao||'Solicite condições por escrito'))+'<p class="note">'+esc(r.reason||'')+'</p>'+source(r.kind||'Referência de catálogo',r.url)+'</div>';
  $('price-reading').innerHTML='<div class="note '+(m.cl==='good'?'good':'warn')+'"><strong>'+esc(m.outcome)+'</strong> · '+esc(m.detail)+'</div>';
- $('summary').textContent=compareSummary();renderPromo();
+ $('summary').textContent=compareSummary();renderPromo();monitorRender();
  renderCatalog()
 }
 function renderCatalog(){
@@ -307,14 +307,15 @@ function renderObjections(){
  pts.push('Rede de polos para provas e dúvidas e bolsas como: '+S.bolsas);
  const nunca=['Mensalidade que nunca muda (a lei permite reajuste anual e descontos costumam valer por semestre)','Graduação 100% on-line, sem nenhum momento presencial (as regras do MEC exigem avaliações presenciais)','1ª mensalidade de R$ 0 como certeza (depende de campanha, ingresso e polo)','Diploma em menos tempo, emprego ou reconhecimento específico sem evidência'];
  $('objections-context').innerHTML='<div class="card objection-intro"><h3>Por que seguir com a Cruzeiro: '+esc(courseTitle(c))+' contra a '+esc(x.nome_curto)+'</h3><ul class="plain">'+pts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul><p class="small thin">Referência do curso: Cruzeiro '+esc(m.cp==null?'a confirmar':fmt(m.cp))+' · '+esc(x.nome_curto)+' '+esc(range(m.xr,m.xmax))+' · '+esc(r.kind||'comparação pendente')+'. Confirme as condições antes de enviar.</p>'+source('Consultar oferta concorrente',r.url)+'</div><div class="card"><h3>Roteiro para virar a venda</h3><p class="small">1) Acolha a dúvida sem atacar a concorrente. 2) Pergunte a proposta completa. 3) Mostre as vantagens de seguir com a Cruzeiro. 4) Peça o próximo passo (inscrição, documento ou horário de retorno).</p></div><div class="note warn"><strong>Nunca prometa:</strong><ul class="plain">'+nunca.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>';
- $('objections').innerHTML='<div class="grid cols2">'+L.map((o,i)=>'<div class="card obj"><h3>'+esc(o.t)+'</h3><p class="small thin">'+esc(o.why)+'</p><div class="say"><strong>Responda</strong><p>'+esc(o.say)+'</p></div><div class="pivot"><strong>Vire para a Cruzeiro</strong><p>'+esc(o.pivot)+'</p></div><div class="close"><strong>Para fechar</strong><p>'+esc(o.close)+'</p></div><p class="note">'+esc('Evite: '+o.avoid)+'</p><button class="btn smallbtn" data-objection="'+i+'">Copiar resposta</button> <button class="btn smallbtn" data-ia="'+i+'">Melhorar com IA</button></div>').join('')+'</div>';
+ $('objections').innerHTML='<div class="grid cols2">'+L.map((o,i)=>'<div class="card obj"><h3>'+esc(o.t)+'</h3><p class="small thin">'+esc(o.why)+'</p><div class="say"><strong>Responda</strong><p>'+esc(o.say)+'</p></div><div class="pivot"><strong>Vire para a Cruzeiro</strong><p>'+esc(o.pivot)+'</p></div><div class="close"><strong>Para fechar</strong><p>'+esc(o.close)+'</p></div><p class="note">'+esc('Evite: '+o.avoid)+'</p><button class="btn smallbtn" data-objection="'+i+'">Copiar resposta</button> <button class="btn smallbtn" data-ia="'+i+'">Melhorar com IA</button></div>').join('')+'</div>';radarRender();
 }
+function findGrade(id,c){return gradeRecords.find(r=>r.id===id&&norm(r.curso)===courseBase(c)&&r.mode===courseMode(c))}
 function renderGrade(){
  const c=course(),x=peer(),pos=courseMode(c)==='Pós-graduação',ref=reference(c),a=!obsolete(c)&&!special(c)?findGrade('cruzeiro',c):null,b=!obsolete(c)&&!special(c)?findGrade(x.id,c):null, common=a&&b?a.topics.filter(t=>b.topics.some(s=>norm(t)===norm(s))):[];
  const docs=pos?Object.entries(ref).sort((x,y)=>+x[0]-+y[0]):[['',ref]];
  const gradeFiles=docs.map(([term,d])=>'<div class="grade-file"><strong>'+esc(term?term+' meses · '+(d.sku||courseTitle(c)):(d.sku||courseTitle(c)))+'</strong><p class="thin">'+(d.gradeFile?esc(d.gradeFile)+'<br><small>Arquivo cadastrado no produto; conteúdo do PDF não foi aberto na ficha.</small>':d.gradeUrl?link(d.gradeUrl,'Abrir grade cadastrada')+'<br><small>O acesso depende da permissão do arquivo.</small>':d.verified?'Nenhum arquivo ou URL de grade localizado na ficha.':'Ficha ainda não conferida para a grade.')+'</p></div>').join('');
  const official=(r)=>r?'<p class="note">'+esc(r.status)+'</p>'+line('Duração',fmtM(r.months))+line('Carga horária',r.hours?esc(r.hours+' h'):'Não localizada')+'<div class="topics">'+r.topics.map(t=>label(t,common.some(z=>norm(z)===norm(t))?'good':'blue')).join('')+'</div>'+source('Referência pública · consulta '+r.date,r.url):'<p class="note warn">Matriz integral equivalente não localizada nesta base.</p>';
- $('grade-content').innerHTML='<div class="hero"><div><small>CURRÍCULO · '+esc(courseMode(c))+'</small><h2>'+esc(courseTitle(c))+'</h2><p>Veja o material de grade cadastrado no produto Cruzeiro e a referência disponível da concorrência.</p></div></div><div class="grid cols2 thin"><div class="card"><h3>Cruzeiro do Sul Virtual</h3>'+gradeFiles+'<p class="small">Para anexos em PDF, consulte Configurações → Produtos no Bwipo; o arquivo é associado ao envio do produto.</p>'+(a?'<h4 class="thin">Visão pública complementar</h4>'+official(a):'')+'</div><div class="card"><h3>'+esc(x.nome)+'</h3>'+official(b)+'</div></div><div class="note">'+(a&&b?common.length+' temas coincidentes nas referências públicas: '+esc(common.join(', ')||'nenhum termo idêntico')+'. ':'Não há duas matrizes integrais verificadas para declarar uma diferença de disciplinas. ')+'A existência do arquivo não confirma seu conteúdo; similaridade de temas não equivale a aproveitamento acadêmico.</div>';
+ $('grade-content').innerHTML='<div class="hero"><div><small>CURRÍCULO · '+esc(courseMode(c))+'</small><h2>'+esc(courseTitle(c))+'</h2><p>Veja o material de grade cadastrado no produto Cruzeiro e a referência disponível da concorrência.</p></div></div><div class="grid cols2 thin"><div class="card"><h3>Cruzeiro do Sul Virtual</h3>'+gradeFiles+'<p class="small">Para anexos em PDF, consulte Configurações → Produtos no Bwipo; o arquivo é associado ao envio do produto.</p>'+(a?'<h4 class="thin">Visão pública complementar</h4>'+official(a):'')+'</div><div class="card"><h3>'+esc(x.nome)+'</h3>'+official(b)+'</div></div><div class="note">'+(a&&b?common.length+' temas coincidentes nas referências públicas: '+esc(common.join(', ')||'nenhum termo idêntico')+'. ':'Não há duas matrizes integrais verificadas para declarar uma diferença de disciplinas. ')+'A existência do arquivo não confirma seu conteúdo; similaridade de temas não equivale a aproveitamento acadêmico.</div>'+gradeIaHtml(b);gradeIaBind(b);
 }
 const pageInfo={
  compare:['Comparador de cursos','Compare mensalidades e condições de outras faculdades.'],
@@ -326,6 +327,83 @@ const pageInfo={
 function navigate(t){if(!pageInfo[t])return;state.tab=t;for(const [k,[title,sub]] of Object.entries(pageInfo))$('view-'+k).classList.toggle('active',k===t);document.querySelectorAll('.nav').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('page-title').textContent=pageInfo[t][0];$('page-sub').textContent=pageInfo[t][1];if(t==='academic')renderAcademic();if(t==='poles')renderPoles();if(t==='grade')renderGrade();if(t==='objections')renderObjections();window.scrollTo(0,0)}
 function rerender(){renderCompare();if(state.tab!=='compare')navigate(state.tab)}
 function setCourse(k){if(!courses.some(c=>c.key===String(k)))return;state.course=String(k);$('course').value=state.course;$('course-search').value=courseTitle(course());rerender()}
+let iaCodigo='',adminSenha='',radarDados=null,cartoesDados=[],monitorDados=null;
+async function postIa(rota,corpo,admin,metodo){
+ const h={'Content-Type':'application/json'};
+ if(iaCodigo)h['X-Central-Ia']=iaCodigo;
+ if(admin){if(!adminSenha)adminSenha=window.prompt('Senha do supervisor:')||'';if(!adminSenha)return{r:{ok:false},d:{erro:'Senha do supervisor não informada.'}};h['X-Central-Admin']=adminSenha}
+ const go=()=>fetch('/api/central/'+rota,{method:metodo||'POST',headers:h,body:corpo===undefined?undefined:JSON.stringify(corpo)});
+ let r=await go(),d=null;try{d=await r.json()}catch{}
+ if(r.status===403&&d&&/Código/.test(d.erro||'')){const c=window.prompt('Código de acesso à IA:')||'';if(c){iaCodigo=c;h['X-Central-Ia']=c;r=await go();d=null;try{d=await r.json()}catch{}}}
+ if(admin&&r.status===401)adminSenha='';
+ return{r,d};
+}
+async function getApi(rota){try{const r=await fetch('/api/central/'+rota);return r.ok?await r.json():null}catch{return null}}
+const ulLista=(a)=>a&&a.length?'<ul class="plain">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+/* ---- 1. Comparar grades com IA ---- */
+function gradeIaHtml(b){
+ const ja=b&&b.topics&&b.topics.length;
+ return '<div class="card ia-box" id="ia-grade"><h3>Comparar as grades com IA</h3><p class="small thin">'+(ja?'Já temos os temas públicos da '+esc(peer().nome_curto)+' para este curso. Se tiver a lista completa de disciplinas, cole abaixo para uma comparação melhor.':'Ainda não temos a grade da '+esc(peer().nome_curto)+' para este curso. Abra a página do curso dela, copie a lista de disciplinas e cole abaixo.')+' A IA compara só o que for colado ou cadastrado aqui; ela não lê o PDF da grade da Cruzeiro.</p><textarea id="ia-grade-texto" maxlength="5000" rows="4" placeholder="Cole aqui as disciplinas ou a ementa da concorrente (uma por linha)"></textarea><div class="ia-row"><button class="btn primary" id="ia-grade-gerar" type="button">Comparar com IA</button><span id="ia-grade-status" class="small" role="status"></span></div><div id="ia-grade-saida"></div></div>';
+}
+function gradeIaBind(b){
+ const btn=$('ia-grade-gerar');if(!btn)return;
+ btn.addEventListener('click',async()=>{
+  const c=course(),x=peer(),st=$('ia-grade-status'),out=$('ia-grade-saida'),a=!obsolete(c)&&!special(c)?findGrade('cruzeiro',c):null,ref=reference(c),first=courseMode(c)==='Pós-graduação'?Object.values(ref)[0]||{}:ref;
+  const texto=$('ia-grade-texto').value.trim();
+  if(!texto&&!(b&&b.topics&&b.topics.length)){st.textContent='Cole as disciplinas da concorrente primeiro.';return}
+  btn.disabled=true;st.textContent='Comparando…';out.innerHTML='';
+  try{
+   const {r,d}=await postIa('ia/grades',{curso:courseTitle(c)+' ('+courseMode(c)+')',concorrente:x.nome_curto,cruzeiro:{descricao:c.descricao_csv||'',duracao:c.semestres?c.semestres+' semestres':'',topicos:a?a.topics:[],arquivo:first.gradeFile||''},concorrente_grade:{texto,topicos:b?b.topics:[],duracao:b?fmtM(b.months)+(b.hours?' · '+b.hours+' h':''):'',fonte:b?b.url:''}});
+   if(!r.ok||!d||!d.resumo){st.textContent=(d&&d.erro)||'A IA só funciona na versão publicada da Central (com servidor).';return}
+   st.textContent='Pronto. Confira na grade completa antes de afirmar algo ao aluno.';
+   const sec=(t,v)=>v&&(Array.isArray(v)?v.length:true)?'<div class="blk"><strong>'+t+'</strong>'+(Array.isArray(v)?ulLista(v):'<p>'+esc(v)+'</p>')+'</div>':'';
+   out.className='ia-out';
+   out.innerHTML=sec('Resumo',d.resumo)+sec('Em comum',d.em_comum)+sec('Só aparece na lista da Cruzeiro',d.diferenciais_cruzeiro)+sec('Conferir na grade da concorrente',d.pontos_a_verificar)+sec('Argumento para o aluno',d.argumento_de_venda)+sec('Pergunta para avançar',d.pergunta_ao_aluno)+(d.limitacoes?'<p class="note warn">'+esc('Limitações: '+d.limitacoes)+'</p>':'')+'<div class="actions"><button class="btn smallbtn" id="ia-grade-copiar" type="button">Copiar argumento</button></div>';
+   $('ia-grade-copiar').addEventListener('click',()=>copy([d.argumento_de_venda,d.pergunta_ao_aluno].filter(Boolean).join('\n\n')));
+  }catch{st.textContent='Não consegui falar com a IA. Verifique a conexão e tente de novo.'}
+  finally{btn.disabled=false}
+ });
+}
+/* ---- 4. Radar de objeções e cartões salvos ---- */
+async function radarCarregar(){radarDados=await getApi('radar');const c=await getApi('cartoes');cartoesDados=Array.isArray(c)?c:[];if($('radar-box'))radarRender()}
+function radarRender(){
+ const box=$('radar-box'),cs=$('cartoes-salvos');if(!box||!cs)return;
+ const x=peer();
+ if(!radarDados){box.innerHTML='';cs.innerHTML='';return}
+ const t=radarDados,mine=(t.por_concorrente_tipo||[]).filter(i=>i.concorrente===x.nome_curto).slice(0,5);
+ box.innerHTML='<div class="card"><h3>Radar de objeções</h3><p class="small thin">Objeções digitadas pelos consultores na caixa de IA (anônimas, sem nomes nem telefones). Mostra o que os alunos mais falam.</p>'+(t.total?'<p><strong>'+t.total+'</strong> objeções registradas.</p><div class="grid cols2"><div><h4 class="thin">Mais frequentes</h4>'+ulLista((t.por_tipo||[]).map(i=>i.tipo+' · '+i.n))+'</div><div><h4 class="thin">Sobre a '+esc(x.nome_curto)+'</h4>'+(mine.length?ulLista(mine.map(i=>i.tipo+' · '+i.n)):'<p class="small thin">Ainda sem registros sobre esta faculdade.</p>')+'</div></div>':'<p class="small thin">Ainda não há registros. Cada objeção gerada na caixa de IA entra aqui.</p>')+'<div class="actions"><button class="btn smallbtn" id="radar-gerar" type="button">Gerar cartões novos com IA (supervisor)</button></div><div id="radar-saida"></div></div>';
+ const mostrar=cartoesDados.filter(c=>c.concorrente==='geral'||c.concorrente===x.id);
+ cs.innerHTML=mostrar.length?'<div class="section-head"><h2>Cartões criados pelo radar</h2></div><div class="grid cols2">'+mostrar.map(c=>'<div class="card obj"><h3>'+esc(c.titulo)+'</h3><div class="say"><strong>Responda</strong><p>'+esc(c.resposta)+'</p></div>'+(c.vire?'<div class="pivot"><strong>Vire para a Cruzeiro</strong><p>'+esc(c.vire)+'</p></div>':'')+(c.fechamento?'<div class="close"><strong>Para fechar</strong><p>'+esc(c.fechamento)+'</p></div>':'')+(c.evite?'<p class="note">'+esc('Evite: '+c.evite)+'</p>':'')+'<button class="btn smallbtn" data-cartao-copiar="'+c.id+'">Copiar resposta</button> <button class="btn smallbtn" data-cartao-excluir="'+c.id+'">Excluir (supervisor)</button></div>').join('')+'</div>':'';
+ $('radar-gerar').addEventListener('click',radarGerar);
+}
+async function radarGerar(){
+ const out=$('radar-saida'),b=$('radar-gerar');b.disabled=true;out.innerHTML='<p class="small">Gerando cartões a partir do radar…</p>';
+ try{
+  const {r,d}=await postIa('radar/gerar',{concorrente:'',contexto:iaContexto()},true);
+  if(!r.ok||!d||!d.cartoes){out.innerHTML='<p class="note warn">'+esc((d&&d.erro)||'Não foi possível gerar agora.')+'</p>';return}
+  if(!d.cartoes.length){out.innerHTML='<p class="note">A IA não encontrou padrão novo para um cartão.</p>';return}
+  out.innerHTML='<p class="small">Baseado em '+d.baseado_em+' objeções. Revise e salve os que fizerem sentido.</p><div class="grid cols2">'+d.cartoes.map((c,i)=>'<div class="card obj"><h3>'+esc(c.titulo)+'</h3><div class="say"><strong>Responda</strong><p>'+esc(c.resposta)+'</p></div><div class="pivot"><strong>Vire para a Cruzeiro</strong><p>'+esc(c.vire_para_cruzeiro)+'</p></div><div class="close"><strong>Para fechar</strong><p>'+esc(c.fechamento)+'</p></div><p class="note">'+esc('Evite: '+c.evite)+'</p><button class="btn smallbtn" data-cartao-salvar="'+i+'">Salvar para todos</button></div>').join('')+'</div>';
+  out._cartoes=d.cartoes;
+ }finally{b.disabled=false}
+}
+/* ---- 8. Monitor de preços ---- */
+async function monitorCarregar(){monitorDados=await getApi('monitor');if($('monitor-box'))monitorRender()}
+function monitorRender(){
+ const box=$('monitor-box');if(!box)return;const m=monitorDados;
+ if(!m||(!m.alertas.length&&!m.ultima_verificacao&&!m.paginas_na_lista)){box.innerHTML='';return}
+ const x=peer(),dt=s=>s?new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'nunca';
+ const meus=m.alertas.filter(a=>a.instituicao===x.id),outros=m.alertas.filter(a=>a.instituicao!==x.id);
+ const item=a=>'<li><strong>'+esc(a.nome)+'</strong> · '+esc(dt(a.criado_em))+'<br>'+esc(a.resumo||'')+'<br>'+link(a.url,'Abrir página')+'</li>';
+ const comPreco=m.paginas.filter(p=>p.status==='ok').length;
+ box.innerHTML='<div class="card"><h3>Mudanças de preço nas concorrentes</h3><p class="small thin">Verificação automática de páginas públicas. Última: '+esc(dt(m.ultima_verificacao))+' · '+comPreco+' de '+m.paginas.length+' páginas mostram preço no HTML (as demais usam simulador ou formulário e não podem ser monitoradas). Confirme sempre na fonte antes de falar com o aluno.</p>'+(meus.length?'<h4 class="thin">'+esc(x.nome_curto)+'</h4><ul class="plain">'+meus.map(item).join('')+'</ul>':'<p class="small thin">Nenhuma mudança detectada para a '+esc(x.nome_curto)+'.</p>')+(outros.length?'<details><summary>Outras concorrentes ('+outros.length+')</summary><ul class="plain">'+outros.map(item).join('')+'</ul></details>':'')+'<div class="actions"><button class="btn smallbtn" id="monitor-verificar" type="button">Verificar agora (supervisor)</button></div><span id="monitor-status" class="small"></span></div>';
+ $('monitor-verificar').addEventListener('click',async()=>{const {r,d}=await postIa('monitor/verificar',{},true);$('monitor-status').textContent=(d&&(d.mensagem||d.erro))||'Falha ao iniciar.';if(r.ok||r.status===202)setTimeout(monitorCarregar,60000)});
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cartaoSalvar!=null){const out=$('radar-saida'),c=out._cartoes[+b.dataset.cartaoSalvar];const {r,d}=await postIa('cartoes',{concorrente:'geral',titulo:c.titulo,resposta:c.resposta,vire_para_cruzeiro:c.vire_para_cruzeiro,fechamento:c.fechamento,evite:c.evite},true);if(r.ok){b.disabled=true;b.textContent='Salvo';await radarCarregar()}else toast((d&&d.erro)||'Não foi possível salvar')}
+ if(b.dataset.cartaoCopiar!=null){const c=cartoesDados.find(z=>z.id===+b.dataset.cartaoCopiar);if(c)copy([c.resposta,c.vire,c.fechamento].filter(Boolean).join('\n\n'))}
+ if(b.dataset.cartaoExcluir!=null){if(!window.confirm('Excluir este cartão para todos?'))return;const {r,d}=await postIa('cartoes/'+b.dataset.cartaoExcluir,undefined,true,'DELETE');if(r.ok)await radarCarregar();else toast((d&&d.erro)||'Não foi possível excluir')}
+});
 function iaContexto(){
  const c=course(),x=peer(),m=comparison(c,x),f=czFacts(c),S=czStrengths(x),mec=CZ.mec||{},fatos=[];
  if(f.promo!=null)fatos.push('Cruzeiro: mensalidade de tabela '+fmt(f.base)+', promoção de '+fmt(f.promo)+' por mês'+(f.off!=null?' ('+offTxt(f.off)+' de desconto)':''));
@@ -347,10 +425,9 @@ async function iaGerar(objecao,rascunho){
  if((objecao||'').trim().length<4){st.textContent='Escreva a objeção do aluno primeiro.';return}
  btn.disabled=true;st.textContent='Gerando a resposta…';out.innerHTML='';
  try{
-  const r=await fetch('/api/central/ia/responder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({objecao:objecao.trim(),canal:$('ia-canal').value,contexto:iaContexto(),rascunho:rascunho||''})});
-  let d=null;try{d=await r.json()}catch{}
+  const {r,d}=await postIa('ia/responder',{objecao:objecao.trim(),canal:$('ia-canal').value,contexto:iaContexto(),rascunho:rascunho||''});
   if(!r.ok||!d||!d.resposta){st.textContent=(d&&d.erro)||'A IA só funciona na versão publicada da Central (com servidor).';return}
-  st.textContent='Pronto. Revise antes de enviar.';
+  st.textContent='Pronto. Revise antes de enviar.';if(!rascunho)radarCarregar();
   const blk=(t,k)=>d[k]?'<div class="blk"><strong>'+t+'</strong><p>'+esc(d[k])+'</p></div>':'';
   out.className='ia-out';
   out.innerHTML=(d.tipo_objecao?'<p class="small">Tipo de objeção: <strong>'+esc(d.tipo_objecao)+'</strong></p>':'')+(d.alertas&&d.alertas.length?'<div class="note warn">'+d.alertas.map(esc).join('<br>')+'</div>':'')+blk('Responda','resposta')+blk('Vire para a Cruzeiro','vire_para_cruzeiro')+blk('Para fechar','fechamento')+(d.evite?'<p class="note">'+esc('Evite: '+d.evite)+'</p>':'')+'<div class="actions"><button class="btn smallbtn" id="ia-copiar" type="button">Copiar resposta</button><button class="btn smallbtn" id="ia-outra" type="button">Gerar outra versão</button></div>';
@@ -364,7 +441,7 @@ function iaIniciar(){
  $('ia-objecao').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();iaGerar($('ia-objecao').value,'')}});
  $('objections').addEventListener('click',e=>{const b=e.target.closest('button[data-ia]');if(!b)return;const o=objectionData()[+b.dataset.ia];$('ia-objecao').value=o.t.replace(/[“”]/g,'');$('ia-box').scrollIntoView({behavior:'smooth',block:'start'});iaGerar(o.t.replace(/[“”]/g,''),[o.say,o.pivot,o.close].join(' '))});
 }function init(){
- iaIniciar();
+ iaIniciar();radarCarregar();monitorCarregar();
  $('course').innerHTML=courses.map(c=>'<option value="'+c.key+'">'+esc(c.curso+' · '+courseMode(c)+(obsolete(c)?' [validar antes de ofertar]':''))+'</option>').join('');
  $('course-options').innerHTML=courses.filter(c=>!obsolete(c)).map(c=>'<option value="'+esc(c.curso)+'"></option>').join('');
  $('competitor').innerHTML=peers.map(x=>'<option value="'+x.id+'">'+esc(x.nome)+'</option>').join('');
