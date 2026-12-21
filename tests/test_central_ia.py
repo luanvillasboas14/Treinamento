@@ -78,7 +78,7 @@ class CentralIA(unittest.TestCase):
         self.assertEqual(st, 503); self.assertNotIn('sk-', json.dumps(d))
 
     def test_mensagens_separam_credito_de_limite(self):
-        for cod, trecho in (('sem_creditos', 'sem créditos'), ('limite', 'não é falta de crédito'), ('modelo', 'OPENAI_MODEL')):
+        for cod, trecho in (('sem_creditos', 'sem créditos'), ('limite', 'não é falta de crédito'), ('modelo', 'CENTRAL_IA_MODELO')):
             def falha(p, c=cod): raise RuntimeError(c)
             central._transporte = falha
             st, d = self.chama(); self.assertEqual(st, 503); self.assertIn(trecho, d['erro'])

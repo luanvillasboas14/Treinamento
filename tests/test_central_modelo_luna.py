@@ -20,7 +20,7 @@ class ModeloLuna(unittest.TestCase):
         cfg.api_key = 'sk-teste-falso'
         central._ia_chamar(cfg, 'teste', {'type': 'object', 'additionalProperties': False, 'required': ['a'], 'properties': {'a': {'type': 'string'}}}, 'sistema', 'usuario', 50)
         self.assertEqual(vistos, [central.MODELO_CENTRAL])
-        self.assertEqual(central.MODELO_CENTRAL, 'luna')
+        self.assertEqual(central.MODELO_CENTRAL, 'gpt-6-luna')
 
     def test_script_de_pesquisa_nao_roda_com_openai(self):
         import subprocess

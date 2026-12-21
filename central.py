@@ -101,8 +101,8 @@ def _rows(cur):
 
 
 # ---------------- IA: resposta ideal para a objeção do aluno ----------------
-# Modelo: a Central usa SOMENTE o modelo 'luna' da OpenAI (CENTRAL_IA_MODELO), nunca o OPENAI_MODEL da plataforma.
-MODELO_CENTRAL = (os.getenv('CENTRAL_IA_MODELO') or 'luna').strip() or 'luna'
+# Modelo: a Central usa SOMENTE o GPT-6 Luna da OpenAI (id padrão gpt-6-luna; se o id real for outro, ajuste CENTRAL_IA_MODELO) (CENTRAL_IA_MODELO), nunca o OPENAI_MODEL da plataforma.
+MODELO_CENTRAL = (os.getenv('CENTRAL_IA_MODELO') or 'gpt-6-luna').strip() or 'gpt-6-luna'
 # Usa a mesma chave/modelo da plataforma (OPENAI_API_KEY, OPENAI_MODEL, AI_PROVIDER). Como a Central é pública,
 # há limite por IP (IA_POR_MINUTO / IA_POR_HORA), limite diário geral (CENTRAL_IA_LIMITE_DIA) e código opcional
 # (CENTRAL_IA_CODIGO, enviado no cabeçalho X-Central-Ia). A objeção digitada é tratada como DADO, nunca como instrução.
@@ -222,7 +222,7 @@ _ERROS_IA = {
     'chave': 'A chave da IA do servidor foi recusada. Avise o supervisor.',
     'sem_creditos': 'A conta da OpenAI está sem créditos. Avise o supervisor.',
     'limite': 'A OpenAI limitou as chamadas por alguns instantes (limite de uso por minuto, não é falta de crédito). Tente de novo em 30 segundos.',
-    'modelo': 'A OpenAI recusou o pedido: o modelo configurado (OPENAI_MODEL) pode não existir ou não estar liberado para esta chave. Avise o supervisor.',
+    'modelo': 'A OpenAI recusou o pedido: o modelo da Central (CENTRAL_IA_MODELO, padrão gpt-6-luna) pode ter o nome errado ou não estar liberado para esta chave. Avise o supervisor.',
     'timeout': 'A IA demorou para responder. Tente de novo.'}
 
 

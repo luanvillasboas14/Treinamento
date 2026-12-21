@@ -19,7 +19,7 @@ Roda dentro do mesmo serviço do Treinamento (`server.py`), sem serviço novo, s
 A aba Quebra de objecoes tem uma caixa onde o consultor cola a objecao do aluno e a IA devolve a resposta ideal, a virada para a Cruzeiro, o fechamento e o que evitar. Cada cartao tambem tem o botao Melhorar com IA.
 
 - Rotas: GET /api/central/ia/status e POST /api/central/ia/responder (corpo JSON: objecao, canal, contexto, rascunho).
-- Usa a mesma chave da plataforma (OPENAI_API_KEY, AI_PROVIDER), mas o modelo e sempre o luna (CENTRAL_IA_MODELO, padrao luna); OPENAI_MODEL nao vale para a Central. A OpenAI nao e usada para pesquisar dados; scripts/pesquisar_grades.py so roda com --mock. Com AI_PROVIDER=off a caixa avisa que a IA esta desativada.
+- Usa a mesma chave da plataforma (OPENAI_API_KEY, AI_PROVIDER), mas o modelo e sempre o GPT-6 Luna (CENTRAL_IA_MODELO, padrao gpt-6-luna); OPENAI_MODEL nao vale para a Central. A OpenAI nao e usada para pesquisar dados; scripts/pesquisar_grades.py so roda com --mock. Com AI_PROVIDER=off a caixa avisa que a IA esta desativada.
 - Protecoes: limite por IP (6 por minuto, 40 por hora), limite diario geral (CENTRAL_IA_LIMITE_DIA, padrao 400), codigo opcional (CENTRAL_IA_CODIGO no cabecalho X-Central-Ia), a objecao vai como dado (nao como instrucao) e a resposta passa por uma checagem de promessas proibidas (preco que nao muda, 100% on-line, 1a mensalidade gratis como certeza).
 - Testes: tests/test_central_ia.py.
 
