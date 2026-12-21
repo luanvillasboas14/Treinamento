@@ -120,6 +120,23 @@ class Polos(Base):
         self.places(self.LUGAR); central._transporte = lambda p: ia(**SAIDA)
         self.assertEqual(self.api('POST', 'ia/polos', self.corpo(pesquisar=False))[0], 200); self.assertEqual(self.chamadas, [])
 
+    def test_roteiro_de_fechamento_e_respostas_chegam_limpos(self):
+        s = dict(SAIDA, roteiro_de_fechamento=['Reconheça a dúvida', 'Mostre a nota', 'Peça a decisão'] + ['x'] * 5,
+                 se_ele_disser=[{'fala_do_aluno': 'Vou pensar', 'resposta': 'Claro, o que falta decidir?'}, {'fala_do_aluno': 'a', 'resposta': ''}, 'lixo'])
+        central._transporte = lambda p: ia(**s)
+        st, d = self.api('POST', 'ia/polos', self.corpo(pesquisar=False))
+        self.assertEqual(len(d['roteiro_de_fechamento']), 5); self.assertEqual(d['roteiro_de_fechamento'][0], 'Reconheça a dúvida')
+        self.assertEqual(d['se_ele_disser'], [{'fala_do_aluno': 'Vou pensar', 'resposta': 'Claro, o que falta decidir?'}])
+
+    def test_prompt_pede_virar_para_fechar_sem_falsa_urgencia(self):
+        self.assertIn('virar o aluno para fechar a matrícula', central.PROMPT_POLOS); self.assertIn('Sem falsa urgência', central.PROMPT_POLOS)
+        self.assertIn('se_ele_disser', central.SCHEMA_POLOS['required'])
+
+    def test_alerta_tambem_no_roteiro_de_fechamento(self):
+        central._transporte = lambda p: ia(**dict(SAIDA, roteiro_de_fechamento=['Diga que a primeira mensalidade é grátis.']))
+        st, d = self.api('POST', 'ia/polos', self.corpo(pesquisar=False))
+        self.assertTrue(d['alertas'])
+
     def test_prompt_proibe_falar_mal_da_cruzeiro(self):
         self.assertIn('NÃO fale mal da Cruzeiro', central.PROMPT_POLOS)
         self.assertIn('NÃO é atendido pela nossa operação', central.PROMPT_POLOS)
@@ -138,6 +155,43 @@ class Polos(Base):
         central._transporte = lambda p: ia(**SAIDA); self.web(lambda p: {'output_text': 'x'})
         r = [self.api('POST', 'ia/polos', self.corpo(), ip='7.7.7.7')[0] for _ in range(central.IA_POR_MINUTO + 1)]
         self.assertEqual(r[-1], 429)
+
+
+class BuscaGrade(Base):
+    def corpo(self, **kw):
+        c = {'curso': 'Administração', 'faculdade': 'Estácio'}; c.update(kw); return c
+
+    def tearDown(self):
+        central._transporte_web = None
+        super().tearDown()
+
+    def test_extrai_disciplinas_duracao_e_fonte(self):
+        pedidos = []
+        central._transporte_web = lambda p: (pedidos.append(p), {'output_text': 'Marketing\n- Finanças\n1. Gestão de Pessoas\nDuração: 8 semestres\nFonte: https://estacio.br/adm'})[1]
+        st, d = self.api('POST', 'ia/grade_buscar', self.corpo())
+        self.assertEqual(st, 200); self.assertTrue(d['encontrado'])
+        self.assertEqual(d['disciplinas'], ['Marketing', 'Finanças', 'Gestão de Pessoas']); self.assertEqual(d['duracao'], '8 semestres')
+        self.assertEqual(d['fontes'], ['https://estacio.br/adm']); self.assertIn('Confira', d['aviso'])
+        self.assertEqual(pedidos[0]['tools'], [{'type': 'web_search_preview'}]); self.assertIn('<curso>Administração (EAD)</curso>', pedidos[0]['input'])
+
+    def test_nao_encontrado_ou_poucas_linhas_nao_vira_grade(self):
+        for txt in ('não encontrado', 'Marketing\nFonte: https://x.com'):
+            central._transporte_web = lambda p, t=txt: {'output_text': t}
+            st, d = self.api('POST', 'ia/grade_buscar', self.corpo(), ip='2.2.2.%d' % len(txt))
+            self.assertEqual(st, 200); self.assertFalse(d['encontrado']); self.assertEqual(d['disciplinas'], [])
+
+    def test_falha_da_pesquisa_e_entrada_invalida(self):
+        def cai(p):
+            raise RuntimeError('timeout')
+        central._transporte_web = cai
+        self.assertEqual(self.api('POST', 'ia/grade_buscar', self.corpo())[0], 503)
+        self.assertEqual(self.api('POST', 'ia/grade_buscar', self.corpo(curso=''))[0], 400)
+
+    def test_modo_mock_e_desligado(self):
+        os.environ['AI_PROVIDER'] = 'mock'
+        st, d = self.api('POST', 'ia/grade_buscar', self.corpo()); self.assertTrue(d['encontrado'])
+        os.environ['AI_PROVIDER'] = 'off'
+        self.assertEqual(self.api('POST', 'ia/grade_buscar', self.corpo())[0], 503)
 
 
 if __name__ == '__main__':

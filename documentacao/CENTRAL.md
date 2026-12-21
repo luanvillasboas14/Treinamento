@@ -37,3 +37,8 @@ Aba "Comparar polos": compara um polo NOSSO (com pelo menos 150 avaliacoes no Go
 ### Google Maps na aba Comparar polos
 
 Com GOOGLE_PLACES_API_KEY definida, a aba busca o outro polo pela API oficial do Google (Places API New, Text Search com campos de avaliacao): traz nota, numero total de avaliacoes, link do Maps e ate 5 avaliacoes publicas (amostra que o Google devolve). So aceita resultado cujo nome tenha "Cruzeiro do Sul". As avaliacoes vao para a IA como dado e aparecem na tela com autor e data; a IA resume o que dizem do atendimento. Sem a chave (ou se o Google nao achar), a aba cai para a pesquisa na internet e para a nota digitada pelo consultor. Nao se raspa o site do Google Maps (contra os termos do Google e instavel). A chave nunca e registrada em log. A API e paga por uso (ha cota gratuita mensal; confira a tabela do Google).
+
+### Virar para fechar (polos) e buscar grades na internet
+
+- Comparar polos: a resposta traz tambem "Roteiro para fechar com a gente" (3 a 4 passos) e "Se ele disser..." (3 falas provaveis e respostas), sem falsa urgencia.
+- Comparador de grades: botao "Buscar a grade na internet" (POST /api/central/ia/grade_buscar, pesquisa web da OpenAI). Preenche a caixa com as disciplinas, mostra duracao e fonte e pede conferencia na pagina da faculdade. Se nao achar, avisa para colar manualmente. Nao grava nada: a grade achada serve para a comparacao daquele momento.
